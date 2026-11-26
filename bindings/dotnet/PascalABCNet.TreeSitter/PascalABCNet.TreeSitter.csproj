@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>PascalABCNet.TreeSitter</AssemblyName>
+    <RootNamespace>PascalABCNet.TreeSitter</RootNamespace>
+    <PackageId>PascalABCNet.TreeSitter</PackageId>
+    <Version>0.1.0</Version>
+    <Title>.NET bindings and PascalABC.NET grammar for tree-sitter</Title>
+    <Description>Tree-sitter parser for PascalABC.NET plus .NET bindings (fork of TreeSitter.DotNet by Marius Greuel)</Description>
+    <Authors>PascalABC.NET team</Authors>
+    <Copyright>Copyright (c) 2026 PascalABC.NET team; bindings Copyright (c) 2025 Marius Greuel</Copyright>
+    <PackageTags>treesitter;tree-sitter;parser;pascal;pascalabcnet;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/PascalABC.NET/tree-sitter-pascalabcnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/PascalABC.NET/tree-sitter-pascalabcnet.git</RepositoryUrl>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <!-- Вендоренные исходники биндингов TreeSitter.DotNet (namespace TreeSitter) -->
+  <ItemGroup>
+    <Compile Include="..\vendor\tree-sitter-dotnet\src\*.cs" LinkBase="vendor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="True" PackagePath="\" />
+    <!-- Нативка: tree-sitter runtime + парсер PascalABC.NET по RID (build/runtimes/<rid>/native) -->
+    <None Include="..\..\..\build\runtimes\**\*" Pack="True" PackagePath="runtimes\%(RecursiveDir)" Visible="false" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+tree-sitter-pascalabcnet использует сторонний код (все — MIT):
+
+1. grammar.js — произведён от грамматики tree-sitter-pascal
+   https://github.com/Isopod/tree-sitter-pascal
+   Copyright (c) 2018 Benjamin Gray
+   Расширена конструкциями PascalABC.NET.
+
+2. bindings/dotnet/vendor/tree-sitter-dotnet — .NET-биндинги tree-sitter
+   https://github.com/mariusgreuel/tree-sitter-dotnet-bindings
+   Copyright (c) 2025 Marius Greuel
+   Вендорены без изменений API (адаптирован один тест — см.
+   bindings/dotnet/vendor/tree-sitter-dotnet/FORK-ADAPTATIONS.md).
+
+3. external/* — git-субмодули (tree-sitter runtime и грамматики-фикстуры),
+   каждая со своей лицензией в своём репозитории.

@@ -1,0 +1,97 @@
+# tree-sitter-pascalabcnet
+
+Tree-sitter грамматика языка PascalABC.NET + .NET-биндинги + нативный парсер.
+
+Используется для быстрого отказоустойчивого разбора исходников PascalABC.NET
+(в т.ч. неполных, в процессе редактирования) — например, в LLM-плагине
+full-line completion для LSP-сервера PascalABC.NET.
+
+Грамматика произведена от [Isopod/tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal)
+(MIT) и расширена конструкциями PascalABC.NET: стрелочные лямбды `x -> x + 1`,
+функциональные типы `T1->T2`, `match` с деструкторами, `foreach`, `auto class`,
+`extensionmethod`, кортежи, null-safe доступ `a?.b` и др.
+
+## Структура
+
+    grammar.js                  грамматика (единственный источник истины)
+    src/                        parser.c (сгенерирован), scanner.c (внешний токен lambdaArrow)
+    test/corpus/                корпусные тесты (tree-sitter test)
+    external/                   субмодули: tree-sitter runtime + грамматики-фикстуры
+    native/                     сборка нативки для Linux/macOS (Makefile)
+    scripts/build-native.cmd    сборка нативки для Windows
+    bindings/dotnet/
+      PascalABCNet.TreeSitter/          NuGet-пакет: биндинги + фасад + нативка
+      PascalABCNet.TreeSitter.Tests/    smoke-тесты + вендорные тесты биндингов
+      PascalABCNet.TreeSitter.TestSuite/ харнес разбора TestSuite основного репо
+      vendor/tree-sitter-dotnet/        вендор биндингов (см. FORK-ADAPTATIONS.md)
+
+## Сборка
+
+Нативные библиотеки (Windows, нужен VS с C++ Tools):
+
+    scripts\build-native.cmd --with-fixtures
+
+Linux/macOS:
+
+    make -C native all fixtures
+
+Результат — `build/runtimes/<rid>/native/`: `tree-sitter` (runtime),
+`tree-sitter-pascalabcnet` (парсер) и фикстуры для тестов. Флаг fixtures
+нужен только для тестов; для продуктивной сборки достаточно `all`/без флага.
+
+Перегенерация parser.c после правки grammar.js (нужен Node.js, ~6 минут):
+
+    npm install
+    npx tree-sitter generate
+
+Важно: компиляция нативки — с `/utf-8` (Windows): в grammar.js есть
+юникодные литералы (`→`), без флага MSVC их манглит.
+
+## Тесты
+
+Три яруса:
+
+1. Корпусные (`test/corpus/`) — `npx tree-sitter test`. Корпус фиксирует
+   ТЕКУЩЕЕ поведение парсера (включая известные дыры — см. ниже): любая
+   правка грамматики, меняющая дерево, краснеет здесь и требует осознанного
+   обновления ожидаемого дерева (`npx tree-sitter test -u` для чистых
+   разборов). Примеры в корпусе взяты из TestSuite основного репозитория.
+2. Тесты биндингов — `dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests`.
+   Вендорные тесты TreeSitter.DotNet (marshaling узлов, деревьев, квери) на
+   грамматиках-фикстурах (JavaScript, C, JSON, Python, HTML, Rust, bash, C++,
+   TypeScript, TSX) + smoke-тесты фасада PascalAbcnetLanguage.
+3. TestSuite-харнес — программы для тестов берутся из папки TestSuite
+   основного репозитория pascalabcnet/pascalabcnet:
+
+       dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- <путь к TestSuite>
+
+   Считает статистику разбора по всем .pas (OK / ERROR / MISSING / падения).
+   Режим baseline: ошибки разбора — рабочий список по доработке грамматики,
+   код выхода 0; `--strict` — любой ERROR-узел даёт код выхода 1.
+
+## Использование из C#
+
+Пакет `PascalABCNet.TreeSitter` (нативка + биндинги, зависимость на внешние
+пакеты не нужна):
+
+    using PascalABCNet.TreeSitter;
+
+    using var language = PascalAbcnetLanguage.Load();
+    using var parser = new TreeSitter.Parser(language);
+    using var tree = parser.Parse("var f := (x, y) -> x + y;");
+    Console.WriteLine(tree.RootNode.Expression);
+
+## Известные проблемы грамматики (рабочий список)
+
+Зафиксированы в корпусе как текущее поведение:
+
+- тело лямбды в форме statement съедает ';' объявления —
+  `var f := x -> x + y;` даёт (MISSING ";");
+- `procedure(x) -> if ...` (лямбда с телом-оператором) — ERROR;
+- `new class(...)` (анонимный класс) — ERROR;
+- `match` с деструкторами `Type(var x)` — ERROR;
+- `extensionmethod` + короткое тело `:= expr` — (MISSING ";").
+
+## Лицензия
+
+MIT — см. LICENSE и NOTICE.

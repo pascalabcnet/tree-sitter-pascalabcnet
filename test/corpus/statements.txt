@@ -1,0 +1,62 @@
+================================================================================
+if / then / else
+================================================================================
+begin
+  if a > 0 then Print(1) else Print(2);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (ifElse (kIf) condition: (exprBinary lhs: (identifier) operator: (kGt) rhs: (literalNumber)) (kThen) then: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kElse) else: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (kEnd)) (kEndDot)))
+
+================================================================================
+while / repeat
+================================================================================
+begin
+  while a > 0 do a := a - 1;
+  repeat a := a + 1 until a = 10;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (while (kWhile) condition: (exprBinary lhs: (identifier) operator: (kGt) rhs: (literalNumber)) (kDo) body: (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kSub) rhs: (literalNumber)))) (repeat (kRepeat) body: (statements (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (literalNumber)))) (kUntil) condition: (exprBinary lhs: (identifier) operator: (kEq) rhs: (literalNumber))) (kEnd)) (kEndDot)))
+
+================================================================================
+case / of
+================================================================================
+begin
+  case x of
+    1: Print(1);
+    2, 3: Print(2);
+  else Print(0);
+  end;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (case (kCase) (identifier) (kOf) (caseCase label: (caseLabel (literalNumber)) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (caseCase label: (caseLabel (literalNumber) (literalNumber)) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (kElse) (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kEnd)) (kEnd)) (kEndDot)))
+
+================================================================================
+foreach (TestSuite: class2.pas и др.)
+================================================================================
+begin
+  foreach var x in l do Print(x);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (identifier) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+
+================================================================================
+match с деструкторами (TestSuite: intellisense_tests/match1.pas)
+================================================================================
+begin
+  match x with
+  Line(var ll): Println('Line');
+  Circle(var c): Println('Circle');
+  end;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (identifier) (ERROR (identifier))))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (identifier) (ERROR)))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (kEnd)) (kEnd)) (kEndDot)))

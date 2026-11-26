@@ -1,0 +1,76 @@
+================================================================================
+лямбда одним параметром (TestSuite: CompilationSamples/LambdaIf.pas)
+================================================================================
+begin
+  p := procedure(x) -> if True then Print(x);
+end.
+
+--------------------------------------------------------------------------------
+
+(ERROR (kBegin) (identifier) (kAssign) (kProcedure) (lambdaDeclArgs (identifier)) (lambdaArrow) (kIf) (kTrue) (kThen) (exprCall entity: (identifier) args: (exprArgs (identifier))) (ERROR (kEnd)) (kDot))
+
+================================================================================
+лямбда в вызове (TestSuite: anonymous_class_generic_lambda.pas)
+================================================================================
+begin
+  CheckProjection(x -> (new class(value := x)).value.Length);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (statement (exprCall entity: (identifier) args: (exprArgs (lambdaAbc args: (identifier) (lambdaArrow) body: (exprDot lhs: (exprDot lhs: (exprParens (exprNewAnon (kNew) (kClass) fieldName: (identifier) (kAssign) fieldValue: (identifier))) operator: (kDot) rhs: (identifier)) operator: (kDot) rhs: (identifier)))))) (kEnd)) (kEndDot)))
+
+================================================================================
+лямбда с несколькими параметрами
+================================================================================
+begin
+  f := (x, y) -> x + y;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) args: (identifier) (lambdaArrow) body: (statement (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier))))) (kEnd)) (kEndDot)))
+
+================================================================================
+лямбда без параметров
+================================================================================
+begin
+  f := () -> 42;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc (lambdaArrow) body: (statement (literalNumber)))) (kEnd)) (kEndDot)))
+
+================================================================================
+лямбда с юникодной стрелкой
+================================================================================
+begin
+  f := x → x * x;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) (lambdaArrow) body: (statement (exprBinary lhs: (identifier) operator: (kMul) rhs: (identifier))))) (kEnd)) (kEndDot)))
+
+================================================================================
+лямбда с блоком
+================================================================================
+begin
+  h := function(x: integer) -> begin Result := x + 1; end;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambda (kFunction) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) body: (lambdaArrow) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (literalNumber))) (kEnd)))) (kEnd)) (kEndDot)))
+
+================================================================================
+функциональный тип T1->T2 (TestSuite: anonymous_class_generic_lambda.pas)
+================================================================================
+procedure CheckProjection(projection: integer -> integer);
+begin
+end;
+
+--------------------------------------------------------------------------------
+
+(root (defProc header: (declProc (kProcedure) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typerefFunc from: (identifier) (kArrow) to: (type (typeref (identifier)))))))) body: (block (kBegin) (kEnd))))

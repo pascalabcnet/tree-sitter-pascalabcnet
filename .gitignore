@@ -1,0 +1,11 @@
+node_modules/
+build/
+**/bin/
+**/obj/
+
+*.obj
+*.exp
+*.lib
+*.pdb
+*.user
+*.suo

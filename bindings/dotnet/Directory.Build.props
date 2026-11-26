@@ -1,0 +1,20 @@
+<Project>
+
+  <!-- Общее для всех dotnet-проектов в bindings/dotnet -->
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- RID нативных библиотек по умолчанию; переопределяется -p:NativeRid=... -->
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">win-x64</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">linux-x64</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</NativeRid>
+    <NativeDir>$(MSBuildThisFileDirectory)..\..\build\runtimes\$(NativeRid)\native\</NativeDir>
+  </PropertyGroup>
+
+  <!-- Нативка кладётся рядом со сборкой (так её видит загрузчик биндингов) -->
+  <ItemGroup>
+    <None Include="$(NativeDir)*.*" Condition="Exists('$(NativeDir)')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

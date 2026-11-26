@@ -1,0 +1,54 @@
+================================================================================
+вычитание и сравнение (не стрелка)
+================================================================================
+begin
+  i := a[1] - 1 > 0;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (exprBinary lhs: (exprSubscript entity: (identifier) args: (subscriptArgs (literalNumber))) operator: (kSub) rhs: (literalNumber)) operator: (kGt) rhs: (literalNumber))) (kEnd)) (kEndDot)))
+
+================================================================================
+диапазон в цикле
+================================================================================
+begin
+  for i := 1..10 do Print(i);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (for (kFor) start: (assignment lhs: (identifier) operator: (kAssign) rhs: (exprRange from: (literalNumber) to: (literalNumber))) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+
+================================================================================
+null-safe доступ (a?.b)
+================================================================================
+begin
+  x := a?.b;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNullDot lhs: (identifier) operator: (kQuestionDot) rhs: (identifier))) (kEnd)) (kEndDot)))
+
+================================================================================
+приоритеты арифметики
+================================================================================
+begin
+  z := 1 + 2 * 3 - 4 / 5;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (exprBinary lhs: (literalNumber) operator: (kAdd) rhs: (exprBinary lhs: (literalNumber) operator: (kMul) rhs: (literalNumber))) operator: (kSub) rhs: (exprBinary lhs: (literalNumber) operator: (kFdiv) rhs: (literalNumber)))) (kEnd)) (kEndDot)))
+
+================================================================================
+анонимный класс (TestSuite: anonymous_class_generic_lambda.pas)
+================================================================================
+begin
+  o := new class(x, f := x);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNewAnon (kNew) (kClass) fieldName: (identifier) (ERROR) (kAssign) fieldValue: (identifier))) (kEnd)) (kEndDot)))

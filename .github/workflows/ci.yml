@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  grammar:
+    name: Грамматика (generate + корпус)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: src/parser.c соответствует grammar.js
+        run: |
+          npx tree-sitter generate
+          git diff --exit-code src/
+      - name: Корпусные тесты
+        run: npx tree-sitter test
+
+  test:
+    name: Нативка + тесты (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Сборка нативных библиотек (Windows)
+        if: runner.os == 'Windows'
+        run: scripts\build-native.cmd --with-fixtures
+      - name: Сборка нативных библиотек (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: make -C native all fixtures
+      - name: Тесты биндингов и smoke-тесты
+        run: dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests -c Release
+      - name: TestSuite основного репозитория
+        uses: actions/checkout@v4
+        with:
+          repository: pascalabcnet/pascalabcnet
+          path: external/TestSuite-src
+          sparse-checkout: TestSuite
+          sparse-checkout-cone-mode: false
+      - name: Харнес TestSuite (baseline)
+        run: dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- external/TestSuite-src/TestSuite
+      - name: Нативные библиотеки (артефакты)
+        uses: actions/upload-artifact@v4
+        with:
+          name: natives-${{ matrix.os }}
+          path: build/runtimes/
+
+  pack:
+    name: NuGet-пакет
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Скачать нативные библиотеки всех платформ
+        uses: actions/download-artifact@v4
+        with:
+          pattern: natives-*
+          path: build/runtimes
+          merge-multiple: true
+      - name: dotnet pack
+        run: dotnet pack bindings/dotnet/PascalABCNet.TreeSitter -c Release -o out
+      - name: Пакет (артефакт)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: out/*.nupkg
