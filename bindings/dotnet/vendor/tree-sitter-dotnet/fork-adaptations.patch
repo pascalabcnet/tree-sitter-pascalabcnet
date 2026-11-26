@@ -1,0 +1,54 @@
+diff --git a/tests/LanguageTests.cs b/tests/LanguageTests.cs
+index 51ec45b..1006b6f 100644
+--- a/tests/LanguageTests.cs
++++ b/tests/LanguageTests.cs
+@@ -143,46 +143,18 @@ public class LanguageTests
+     [TestMethod]
+     public void LoadsLanguagesCorrectly()
+     {
++        // FORK ADAPTATION: в этом репозитории собираются только грамматика
++        // PascalABC.NET и тестовые фикстуры, а не полный набор из TreeSitter.DotNet.
+         List<string> languageNames = [
+-            "Agda",
+-            "bash",
++            "PascalAbcnet",
+             "C",
+-            "C++",
+-            "cpp",
+-            "C#",
+-            "c-sharp",
+-            "CSS",
+-            "embedded-template",
+-            "Go",
+-            "Haskell",
+             "HTML",
+-            "Java",
+             "JavaScript",
+-            "JSDoc",
+             "JSON",
+-            "Julia",
+-            "PHP",
+             "Python",
+-            "QL",
+-            "Razor",
+-            "Ruby",
+             "Rust",
+-            "Scala",
+-            "TSX",
+-            "TypeScript",
+-            "Verilog",
+         ];
+ 
+-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+-        {
+-            languageNames.AddRange([
+-                "OCaml",
+-                "Swift",
+-                "TOML",
+-                "TSQ",
+-            ]);
+-        }
+-
+         foreach (var languageName in languageNames)
+         {
+             using Language language = new(languageName);
