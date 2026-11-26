@@ -28,9 +28,14 @@ endif
 BUILD_DIR := ../build/runtimes/$(RID)/native
 CC ?= cc
 CFLAGS ?= -O2 -fPIC -std=c11
+# Feature-test-макросы обязательны при -std=c11 на glibc (как у апстрима
+# tree-sitter): иначе fdopen (POSIX) и le16toh/be16toh (endian.h) скрыты.
+CFLAGS += -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE
 
 TS_DIR := ../external/tree-sitter
 TS_INC := -I$(TS_DIR)/lib/include -I$(TS_DIR)/lib/src
+# Как у апстрима: runtime экспортирует только API (через TS_PUBLIC)
+TS_CFLAGS := $(CFLAGS) -fvisibility=hidden
 
 # Исходники tree-sitter runtime (без lib.c — это амальгамация)
 TS_SRCS := alloc get_changed_ranges language lexer node parser point query \
@@ -52,7 +57,7 @@ $(BUILD_DIR):
 	mkdir -p $@
 
 $(BUILD_DIR)/$(LIBPFX)tree-sitter.$(SOEXT): $(TS_SRCS) | $(BUILD_DIR)
-	$(CC) $(CFLAGS) -shared $(TS_INC) $(TS_SRCS) -o $@
+	$(CC) $(TS_CFLAGS) -shared $(TS_INC) $(TS_SRCS) -o $@
 
 $(BUILD_DIR)/$(LIBPFX)tree-sitter-pascalabcnet.$(SOEXT): ../src/parser.c ../src/scanner.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -shared -I../src ../src/parser.c ../src/scanner.c -o $@
