@@ -1,4 +1,16 @@
-tree-sitter-pascalabcnet использует сторонний код (все — MIT):
+Лицензирование tree-sitter-pascalabcnet
+
+- Собственный код проекта (расширения грамматики PascalABC.NET, scanner.c,
+  фасад PascalAbcnetLanguage, скрипты, CI, тесты) — GNU LGPL версии 3
+  (текст в LICENSE). Авторские права — PascalABC.NET team and contributors.
+- Порции на условиях MIT (право использования на условиях MIT сохраняется
+  неизменно) — перечислены в LICENSE-MIT-THIRD-PARTY вместе с полным
+  текстом лицензии MIT.
+
+Над добавлениями конструкций PascalABC.NET в грамматику ранее работал
+Данил Гордиенко.
+
+Сторонний код (все — MIT, либо лицензия своего репозитория для субмодулей):
 
 1. grammar.js — произведён от грамматики tree-sitter-pascal
    https://github.com/Isopod/tree-sitter-pascal
@@ -8,11 +20,8 @@ tree-sitter-pascalabcnet использует сторонний код (все 
 2. bindings/dotnet/vendor/tree-sitter-dotnet — .NET-биндинги tree-sitter
    https://github.com/mariusgreuel/tree-sitter-dotnet-bindings
    Copyright (c) 2025 Marius Greuel
-   Вендорены без изменений API (адаптирован один тест — см.
+   Вендор с минимальными адаптациями (см.
    bindings/dotnet/vendor/tree-sitter-dotnet/FORK-ADAPTATIONS.md).
 
 3. external/* — git-субмодули (tree-sitter runtime и грамматики-фикстуры),
    каждая со своей лицензией в своём репозитории.
-
-Над добавлениями конструкций PascalABC.NET в грамматику ранее работал
-Данил Гордиенко.

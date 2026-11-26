@@ -2,7 +2,7 @@
   "name": "tree-sitter-pascalabcnet",
   "version": "0.1.0",
   "description": "Tree-sitter grammar for PascalABC.NET",
-  "license": "MIT",
+  "license": "LGPL-3.0-only",
   "private": true,
   "devDependencies": {
     "tree-sitter-cli": "^0.25.0"

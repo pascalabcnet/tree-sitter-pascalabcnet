@@ -11,7 +11,7 @@
   ],
   "metadata": {
     "version": "0.1.0",
-    "license": "MIT",
+    "license": "LGPL-3.0-only",
     "description": "Tree-sitter grammar for PascalABC.NET",
     "links": {
       "repository": "https://github.com/PascalABC.NET/tree-sitter-pascalabcnet"

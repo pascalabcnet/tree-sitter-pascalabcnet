@@ -38,7 +38,7 @@ Linux/macOS:
 
 Результат — `build/runtimes/<rid>/native/`: `tree-sitter` (runtime),
 `tree-sitter-pascalabcnet` (парсер) и фикстуры для тестов. Флаг fixtures
-нужен только для тестов; для продуктивной сборки достаточно `all`/без флага.
+нужен только для тестов; для релизной сборки достаточно `all`/без флага.
 
 Перегенерация parser.c после правки grammar.js (нужен Node.js, ~6 минут):
 
@@ -95,4 +95,8 @@ Linux/macOS:
 
 ## Лицензия
 
-MIT — см. LICENSE и NOTICE.
+Собственный код — GNU LGPL версии 3 (текст в LICENSE). Порции на условиях MIT
+(грамматика-основа от Benjamin Gray, биндинги от Marius Greuel, tree-sitter
+runtime) сохраняют право использования на условиях MIT — перечислены в
+LICENSE-MIT-THIRD-PARTY, подробности в NOTICE. Над добавлениями конструкций
+PascalABC.NET ранее работал Данил Гордиенко.
