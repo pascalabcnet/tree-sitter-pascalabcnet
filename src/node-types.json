@@ -4092,6 +4092,152 @@
     }
   },
   {
+    "type": "declSubrange",
+    "named": true,
+    "fields": {
+      "from": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeBinary",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      },
+      "to": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeBinary",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "declType",
     "named": true,
     "fields": {
@@ -19568,6 +19714,434 @@
     }
   },
   {
+    "type": "subrangeBinary",
+    "named": true,
+    "fields": {
+      "lhs": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeBinary",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "kAdd",
+            "named": true
+          },
+          {
+            "type": "kAnd",
+            "named": true
+          },
+          {
+            "type": "kDiv",
+            "named": true
+          },
+          {
+            "type": "kFdiv",
+            "named": true
+          },
+          {
+            "type": "kMod",
+            "named": true
+          },
+          {
+            "type": "kMul",
+            "named": true
+          },
+          {
+            "type": "kOr",
+            "named": true
+          },
+          {
+            "type": "kShl",
+            "named": true
+          },
+          {
+            "type": "kShr",
+            "named": true
+          },
+          {
+            "type": "kSub",
+            "named": true
+          },
+          {
+            "type": "kXor",
+            "named": true
+          }
+        ]
+      },
+      "rhs": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeBinary",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "subrangeCall",
+    "named": true,
+    "fields": {
+      "args": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeBinary",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      },
+      "entity": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "subrangeUnary",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "subrangeCall",
+            "named": true
+          },
+          {
+            "type": "subrangeUnary",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "kAdd",
+            "named": true
+          },
+          {
+            "type": "kSub",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "subscriptArgs",
     "named": true,
     "fields": {},
@@ -20008,6 +20582,10 @@
         },
         {
           "type": "declString",
+          "named": true
+        },
+        {
+          "type": "declSubrange",
           "named": true
         },
         {

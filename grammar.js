@@ -1042,6 +1042,9 @@ module.exports = grammar({
 			// PascalABC.NET
 			$.declSequence,
 			$.typerefFunc,
+			// Поддиапазонный тип: 1..10, 'a'..'z', one..three, false..true
+			// (ABCPascal.y: simple_type: range_expr tkDotDot range_expr — diapason)
+			$.declSubrange,
 		)),
 
 		// PascalABC.NET: sequence of T — ленивая последовательность элементов
@@ -1176,6 +1179,40 @@ module.exports = grammar({
 		range:           $ => seq(
 			$._expr, '..', $._expr
 		),
+
+		// Поддиапазонный тип (diapason): 1..10, 'a'..'z' (ABCPascal.y: simple_type)
+		declSubrange:    $ => seq(
+			field('from', $._subrangeExpr), '..',
+			field('to', $._subrangeExpr)
+		),
+		// Константные выражения границ (ABCPascal.y: range_expr/range_term/range_factor)
+		_subrangeExpr:   $ => choice(
+			$._subrangeFactor,
+			$.subrangeBinary,
+		),
+		subrangeBinary:  $ => choice(
+			// const_addop: + - or xor
+			op.infix(1, $._subrangeExpr, $.kAdd, $._subrangeExpr),
+			op.infix(1, $._subrangeExpr, $.kSub, $._subrangeExpr),
+			op.infix(1, $._subrangeExpr, $.kOr,  $._subrangeExpr),
+			op.infix(1, $._subrangeExpr, $.kXor, $._subrangeExpr),
+			// const_mulop: * / div mod shl shr and
+			op.infix(2, $._subrangeExpr, $.kMul,  $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kFdiv, $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kDiv,  $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kMod,  $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kShl,  $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kShr,  $._subrangeExpr),
+			op.infix(2, $._subrangeExpr, $.kAnd,  $._subrangeExpr),
+		),
+		_subrangeFactor: $ => choice(
+			$._literal,
+			$._typeref,
+			$.subrangeUnary,
+			$.subrangeCall,
+		),
+		subrangeUnary:   $ => op.prefix(3, choice($.kAdd, $.kSub), $._subrangeFactor), // -5..5
+		subrangeCall:    $ => op.args(3, $._subrangeFactor, '(', delimited($._subrangeExpr), ')'), // f(1)..f(2)
 
 		// DEFINITIONS --------------------------------------------------------
 

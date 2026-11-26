@@ -101,3 +101,20 @@ type
 
 --------------------------------------------------------------------------------
 (root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPrivate) (declField (kStatic) name: (identifier) (kAssign) initValue: (identifier))) (declSection (kPublic) (declField (kStatic) name: (identifier) type: (type (typeref (identifier))) defaultValue: (kAssign) initValue: (literalNumber))) (declSection (kPublic) (defProcShort (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kStatic) (kAsync) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kAsync) (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit)))) (declSection (kPrivate) (defProc header: (declProc (kStatic) (kFunction) name: (identifier) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber)) (kEnd)))) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (identifier) (kWrite) setter: (identifier))) (kEnd))) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) (kDefault) defaultValue: (exprParens (identifier)))) (kEnd)))))
+================================================================================
+поддиапазонный тип 1..3 / 'a'..'z' (TestSuite: dynarrays1.pas)
+================================================================================
+type
+  TSet3 = set of 1..3;
+  TCharRange = 'a'..'z';
+
+var
+  x: 1..10;
+  y: one..three;
+  z: 1+2..MaxInt div 2;
+
+begin
+end.
+
+--------------------------------------------------------------------------------
+(root (bareProgram (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declSet (kSet) (kOf) (type (declSubrange from: (literalNumber) to: (literalNumber)))))) (declType name: (identifier) (kEq) type: (type (declSubrange from: (literalString) to: (literalString))))) (declVars (kVar) (declVar name: (identifier) type: (type (declSubrange from: (literalNumber) to: (literalNumber)))) (declVar name: (identifier) type: (type (declSubrange from: (identifier) to: (identifier)))) (declVar name: (identifier) type: (type (declSubrange from: (subrangeBinary lhs: (literalNumber) operator: (kAdd) rhs: (literalNumber)) to: (subrangeBinary lhs: (identifier) operator: (kDiv) rhs: (literalNumber)))))) (block (kBegin) (kEnd)) (kEndDot)))
