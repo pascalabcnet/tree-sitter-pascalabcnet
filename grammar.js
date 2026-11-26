@@ -1247,6 +1247,15 @@ module.exports = grammar({
 			$.kInternal, $.kPublic, $.kProtected, $.kPrivate
 		),
 
+		// PascalABC.NET атрибуты классов
+		_classAttribute: $ => choice(
+			$.kSealed,
+			$.kPartial,
+			$.kAbstract,
+			$.kAuto,
+			$.kStatic
+		),
+
 		_declarations:   $ => repeat1(choice(
 			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
 			alias($.declProcFwd, $.declProc),
@@ -1397,23 +1406,14 @@ module.exports = grammar({
 		declMetaClass:   $ => seq($.kClass, $.kOf, $.typeref),
 
 		declClass:       $ => seq(
-			optional($.kPacked),
-			// PascalABC.NET: auto class / auto record — автокласс
-			// Документация: type Person = auto class name: string; end;
-			// auto — модификатор, добавляет конструктор и ToString автоматически
-			optional($.kAuto),
+			// PascalABC.NET атрибуты класса
+			repeat($._classAttribute),
 			choice(
 				$.kClass, $.kRecord, $.kObject,
 				...enable_if(objc,
 					$.kObjcclass, $.kObjccategory, $.kObjcprotocol
 				)
 			),
-			optional(choice(
-				$.kAbstract, $.kSealed, $.kPartial, // PascalABC.NET: partial
-				...enable_if(objc,
-					seq($.kExternal, optional(seq($.kName, $._expr)))
-				)
-			)),
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			// PascalABC.NET: where T: constraint
 			optional($.whereClause),

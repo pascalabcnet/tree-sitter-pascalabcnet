@@ -8797,6 +8797,31 @@
         }
       ]
     },
+    "_classAttribute": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kSealed"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kPartial"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kAbstract"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kAuto"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kStatic"
+        }
+      ]
+    },
     "_declarations": {
       "type": "REPEAT1",
       "content": {
@@ -10111,28 +10136,11 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kPacked"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kAuto"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_classAttribute"
+          }
         },
         {
           "type": "CHOICE",
@@ -10160,61 +10168,6 @@
             {
               "type": "SYMBOL",
               "name": "kObjcprotocol"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kAbstract"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kSealed"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kPartial"
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kExternal"
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SEQ",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "kName"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_expr"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
             }
           ]
         },

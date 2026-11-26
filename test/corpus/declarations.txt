@@ -34,14 +34,14 @@ end;
 class с полями и методами
 ================================================================================
 type
-  TPoint = class
+  TPoint = abstract sealed static auto partial class
     x, y: integer;
     function Len: integer;
   end;
 
 --------------------------------------------------------------------------------
 
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declField name: (identifier) name: (identifier) type: (type (typeref (identifier)))) (declProc (kFunction) name: (identifier) type: (type (typeref (identifier)))) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kAbstract) (kSealed) (kStatic) (kAuto) (kPartial) (kClass) (declField name: (identifier) name: (identifier) type: (type (typeref (identifier)))) (declProc (kFunction) name: (identifier) type: (type (typeref (identifier)))) (kEnd)))))
 
 ================================================================================
 unit interface / implementation
