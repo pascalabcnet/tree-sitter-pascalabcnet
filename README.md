@@ -9,7 +9,8 @@ full-line completion для LSP-сервера PascalABC.NET.
 Грамматика произведена от [Isopod/tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal)
 (MIT) и расширена конструкциями PascalABC.NET: стрелочные лямбды `x -> x + 1`,
 функциональные типы `T1->T2`, `match` с деструкторами, `foreach`, `auto class`,
-`extensionmethod`, кортежи, null-safe доступ `a?.b` и др.
+`extensionmethod`, кортежи, null-safe доступ `a?.b` и др. Над добавлениями
+конструкций PascalABC.NET ранее работал Данил Гордиенко.
 
 ## Структура
 
