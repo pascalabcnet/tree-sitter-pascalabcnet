@@ -13,8 +13,8 @@
     <PackageTags>treesitter;tree-sitter;parser;pascal;pascalabcnet;dotnet</PackageTags>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/PascalABC.NET/tree-sitter-pascalabcnet</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/PascalABC.NET/tree-sitter-pascalabcnet.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/pascalabcnet/tree-sitter-pascalabcnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pascalabcnet/tree-sitter-pascalabcnet.git</RepositoryUrl>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
   </PropertyGroup>
 
