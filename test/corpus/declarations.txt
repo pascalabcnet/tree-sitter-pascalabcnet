@@ -73,3 +73,19 @@ function MyPairwise<T>(Self: sequence of T); extensionmethod
 --------------------------------------------------------------------------------
 
 (root (defProc header: (declProc (kFunction) name: (genericTpl entity: (identifier) (kLt) args: (genericArgs (genericArg name: (identifier))) (kGt)) args: (declArgs (declArg name: (identifier) type: (type (declSequence (kSequence) (kOf) (type (typeref (identifier))))))) attribute: (procAttribute (kExtensionmethod)) (MISSING ";")) body: (kAssign) shortBody: (exprCall entity: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) args: (exprArgs (lambdaAbc args: (identifier) (lambdaArrow) body: (identifier)))) (MISSING ";")))
+
+================================================================================
+internal modifier (found in TestSuite abstract1.pas)
+================================================================================
+
+type TClass = class
+internal procedure Test(a : integer);
+end;
+   
+begin
+
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kInternal) (declProc (kProcedure) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))))) (kEnd)))) (block (kBegin) (kEnd)) (kEndDot)))

@@ -1244,7 +1244,7 @@ module.exports = grammar({
 		// DECLARATIONS -------------------------------------------------------
 
 		_visibility:     $ => choice(
-			$.kPublished, $.kPublic, $.kProtected, $.kPrivate
+			$.kInternal, $.kPublic, $.kProtected, $.kPrivate
 		),
 
 		_declarations:   $ => repeat1(choice(
@@ -1844,7 +1844,7 @@ module.exports = grammar({
 		kOperator:         $ => /operator/i,
 		kReference:        $ => /reference/i,
 
-		kPublished:        $ => /published/i,
+		kInternal:        $ => /internal/i,
 		kPublic:           $ => /public/i,
 		kProtected:        $ => /protected/i,
 		kPrivate:          $ => /private/i,

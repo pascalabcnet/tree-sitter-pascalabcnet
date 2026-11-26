@@ -8781,7 +8781,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "kPublished"
+          "name": "kInternal"
         },
         {
           "type": "SYMBOL",
@@ -13653,9 +13653,9 @@
       "value": "reference",
       "flags": "i"
     },
-    "kPublished": {
+    "kInternal": {
       "type": "PATTERN",
-      "value": "published",
+      "value": "internal",
       "flags": "i"
     },
     "kPublic": {

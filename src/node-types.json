@@ -3996,6 +3996,10 @@
           "named": true
         },
         {
+          "type": "kInternal",
+          "named": true
+        },
+        {
           "type": "kOptional",
           "named": true
         },
@@ -4009,10 +4013,6 @@
         },
         {
           "type": "kPublic",
-          "named": true
-        },
-        {
-          "type": "kPublished",
           "named": true
         },
         {
@@ -21983,6 +21983,10 @@
     "named": true
   },
   {
+    "type": "kInternal",
+    "named": true
+  },
+  {
     "type": "kInterrupt",
     "named": true
   },
@@ -22184,10 +22188,6 @@
   },
   {
     "type": "kPublic",
-    "named": true
-  },
-  {
-    "type": "kPublished",
     "named": true
   },
   {
