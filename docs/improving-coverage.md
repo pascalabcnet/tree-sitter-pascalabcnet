@@ -107,6 +107,13 @@ MISSING-узлы, дописывает диапазоны позиций и ст
     using var tree = PascalAbcnetLanguage.Parse(code);
     Console.WriteLine(tree.RootNode.Expression);
 
+Одна команда из корня репозитория (dotnet 10+; фрагмент — аргументом,
+файлом .pas или из stdin):
+
+    dotnet run scripts/dump-tree.cs -- '<код>'
+    dotnet run scripts/dump-tree.cs -- path/to/File.pas
+    echo '<код>' | dotnet run scripts/dump-tree.cs
+
 ## Известные дыры (тренировочный список)
 
 Зафиксированы в корпусе как текущее поведение — хороший первый материал:
