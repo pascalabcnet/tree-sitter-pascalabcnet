@@ -2401,6 +2401,10 @@
           "named": true
         },
         {
+          "type": "kStatic",
+          "named": true
+        },
+        {
           "type": "rttiAttributes",
           "named": true
         }
@@ -2837,6 +2841,10 @@
         },
         {
           "type": "kProcedure",
+          "named": true
+        },
+        {
+          "type": "kStatic",
           "named": true
         },
         {
@@ -3771,6 +3779,10 @@
         },
         {
           "type": "kRead",
+          "named": true
+        },
+        {
+          "type": "kStatic",
           "named": true
         },
         {
@@ -5354,6 +5366,10 @@
         },
         {
           "type": "kProcedure",
+          "named": true
+        },
+        {
+          "type": "kStatic",
           "named": true
         },
         {

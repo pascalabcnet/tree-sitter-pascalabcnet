@@ -1211,8 +1211,7 @@ module.exports = grammar({
 		// используем отдельный путь: заголовок без ';', сразу ':= expr ;'
 		defProcShort:    $ => seq(
 			...enable_if(fpc, optional($.kGeneric)),
-			optional($.kClass),
-			optional($.kAsync),
+			optional($._procModifiers),
 			choice(
 				seq(
 					choice($.kProcedure, $.kFunction, $.kConstructor, $.kDestructor),
@@ -1254,6 +1253,17 @@ module.exports = grammar({
 			$.kAbstract,
 			$.kAuto,
 			$.kStatic
+		),
+
+		// PascalABC.NET: static/class — модификатор статического члена класса.
+		_classOrStatic: $ => choice($.kClass, $.kStatic),
+
+		// PascalABC.NET: class|static и async — в произвольном порядке
+		_procModifiers: $ => choice(
+			$._classOrStatic,
+			$.kAsync,
+			seq($.kAsync, $._classOrStatic),
+			seq($._classOrStatic, $.kAsync)
 		),
 
 		_declarations:   $ => repeat1(choice(
@@ -1464,7 +1474,7 @@ module.exports = grammar({
 			seq(
 				...enable_if(rtti, optional($.rttiAttributes)),
 				// PascalABC.NET: class var / static — статическое поле
-				optional($.kClass),
+				optional($._classOrStatic),
 				// PascalABC.NET: event — поле-событие (делегат)
 				optional($.kEvent),
 				field('name', delimited1($.identifier)),
@@ -1481,7 +1491,7 @@ module.exports = grammar({
 			// albedo := v4(1, 0, 0, 0);
 			seq(
 				...enable_if(rtti, optional($.rttiAttributes)),
-				optional($.kClass),
+				optional($._classOrStatic),
 				field('name', $.identifier),
 				$.kAssign,
 				field('initValue', $._expr),
@@ -1491,7 +1501,7 @@ module.exports = grammar({
 
 		declProp:        $ => seq(
 			...enable_if(rtti, optional($.rttiAttributes)),
-			optional($.kClass),
+			optional($._classOrStatic),
 			// PascalABC.NET: auto property X: T — автосвойство без геттера/сеттера
 			optional($.kAuto),
 			$.kProperty,
@@ -1547,8 +1557,7 @@ module.exports = grammar({
 
 		_declProc:       $ => seq(
     			...enable_if(fpc, optional($.kGeneric)),
-    			optional($.kClass),
-    			optional($.kAsync),
+    			optional($._procModifiers),
     			choice($.kProcedure, $.kFunction, $.kConstructor, $.kDestructor),
     			field('name', prec(1, choice(
         			$._genericName,
@@ -1568,7 +1577,7 @@ module.exports = grammar({
 		),
 
 		_declOperator:   $ => seq(
-			optional($.kClass),
+			optional($._procModifiers),
 			$.kOperator,
 			field('name', $._operatorName),
 			field('args', optional($.declArgs)),

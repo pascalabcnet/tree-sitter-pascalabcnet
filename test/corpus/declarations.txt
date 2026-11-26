@@ -15,9 +15,7 @@ begin
 end.
 
 --------------------------------------------------------------------------------
-
 (root (program (kProgram) (moduleName (identifier)) (declConsts (kConst) (declConst name: (identifier) defaultValue: (defaultValue (kEq) (literalNumber)))) (declVars (kVar) (declVar name: (identifier) type: (type (typeref (identifier)))) (declVar name: (identifier) type: (type (declString (kString))))) (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))
-
 ================================================================================
 procedure / function
 ================================================================================
@@ -27,9 +25,7 @@ begin
 end;
 
 --------------------------------------------------------------------------------
-
 (root (defProc header: (declProc (kFunction) name: (identifier) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier))) (kEnd))))
-
 ================================================================================
 class с полями и методами
 ================================================================================
@@ -40,9 +36,7 @@ type
   end;
 
 --------------------------------------------------------------------------------
-
 (root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kAbstract) (kSealed) (kStatic) (kAuto) (kPartial) (kClass) (declField name: (identifier) name: (identifier) type: (type (typeref (identifier)))) (declProc (kFunction) name: (identifier) type: (type (typeref (identifier)))) (kEnd)))))
-
 ================================================================================
 unit interface / implementation
 ================================================================================
@@ -61,9 +55,7 @@ end;
 end.
 
 --------------------------------------------------------------------------------
-
 (root (unit (kUnit) (moduleName (identifier)) (interface (kInterface) (declProc (kProcedure) name: (identifier))) (implementation (kImplementation) (defProc header: (declProc (kProcedure) name: (identifier)) body: (block (kBegin) (kEnd)))) (kEnd) (kEndDot)))
-
 ================================================================================
 extensionmethod (TestSuite: anonymous_class_generic_lambda.pas)
 ================================================================================
@@ -71,9 +63,7 @@ function MyPairwise<T>(Self: sequence of T); extensionmethod
   := Self.Select(x -> x);
 
 --------------------------------------------------------------------------------
-
 (root (defProc header: (declProc (kFunction) name: (genericTpl entity: (identifier) (kLt) args: (genericArgs (genericArg name: (identifier))) (kGt)) args: (declArgs (declArg name: (identifier) type: (type (declSequence (kSequence) (kOf) (type (typeref (identifier))))))) attribute: (procAttribute (kExtensionmethod)) (MISSING ";")) body: (kAssign) shortBody: (exprCall entity: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) args: (exprArgs (lambdaAbc args: (identifier) (lambdaArrow) body: (identifier)))) (MISSING ";")))
-
 ================================================================================
 internal modifier (found in TestSuite abstract1.pas)
 ================================================================================
@@ -87,5 +77,27 @@ begin
 end.
 
 --------------------------------------------------------------------------------
-
 (root (bareProgram (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kInternal) (declProc (kProcedure) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))))) (kEnd)))) (block (kBegin) (kEnd)) (kEndDot)))
+================================================================================
+static-модификатор членов класса/записи (TestSuite: OpenCL.pas, constructor2.pas)
+================================================================================
+type
+  T1 = class
+    private static x := init_x;
+    public static y: integer := 5;
+    public static procedure p := exit;
+    static async procedure a1 := exit;
+    async static procedure a2 := exit;
+    private static function f: integer;
+    begin
+      Result := 1;
+    end;
+    public static property P: integer read GetP write SetP;
+  end;
+
+  T2 = record
+    public static property Zero: T2 read default(T2);
+  end;
+
+--------------------------------------------------------------------------------
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPrivate) (declField (kStatic) name: (identifier) (kAssign) initValue: (identifier))) (declSection (kPublic) (declField (kStatic) name: (identifier) type: (type (typeref (identifier))) defaultValue: (kAssign) initValue: (literalNumber))) (declSection (kPublic) (defProcShort (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kStatic) (kAsync) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kAsync) (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit)))) (declSection (kPrivate) (defProc header: (declProc (kStatic) (kFunction) name: (identifier) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber)) (kEnd)))) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (identifier) (kWrite) setter: (identifier))) (kEnd))) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) (kDefault) defaultValue: (exprParens (identifier)))) (kEnd)))))

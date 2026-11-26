@@ -8557,19 +8557,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "kClass"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kAsync"
+              "name": "_procModifiers"
             },
             {
               "type": "BLANK"
@@ -8819,6 +8807,58 @@
         {
           "type": "SYMBOL",
           "name": "kStatic"
+        }
+      ]
+    },
+    "_classOrStatic": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kClass"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kStatic"
+        }
+      ]
+    },
+    "_procModifiers": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_classOrStatic"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kAsync"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "kAsync"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_classOrStatic"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_classOrStatic"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "kAsync"
+            }
+          ]
         }
       ]
     },
@@ -10664,7 +10704,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "kClass"
+                  "name": "_classOrStatic"
                 },
                 {
                   "type": "BLANK"
@@ -10800,7 +10840,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "kClass"
+                  "name": "_classOrStatic"
                 },
                 {
                   "type": "BLANK"
@@ -10855,7 +10895,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "kClass"
+              "name": "_classOrStatic"
             },
             {
               "type": "BLANK"
@@ -11490,19 +11530,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "kClass"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kAsync"
+              "name": "_procModifiers"
             },
             {
               "type": "BLANK"
@@ -11663,7 +11691,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "kClass"
+              "name": "_procModifiers"
             },
             {
               "type": "BLANK"
