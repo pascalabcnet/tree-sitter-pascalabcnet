@@ -1267,7 +1267,8 @@ module.exports = grammar({
 			optional(seq(':', field('type', choice($.type, $.tupleTypeRef)))),
 			optional($.whereClause),
 			$.kAssign,
-			field('shortBody', $._expr),
+			// ABCPascal.y: короткая procedure принимает unlabelled_stmt (в т.ч. присваивание)
+			field('shortBody', choice($._expr, $.assignment)),
 			';'
 		),
 

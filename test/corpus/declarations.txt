@@ -118,3 +118,17 @@ end.
 
 --------------------------------------------------------------------------------
 (root (bareProgram (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declSet (kSet) (kOf) (type (declSubrange from: (literalNumber) to: (literalNumber)))))) (declType name: (identifier) (kEq) type: (type (declSubrange from: (literalString) to: (literalString))))) (declVars (kVar) (declVar name: (identifier) type: (type (declSubrange from: (literalNumber) to: (literalNumber)))) (declVar name: (identifier) type: (type (declSubrange from: (identifier) to: (identifier)))) (declVar name: (identifier) type: (type (declSubrange from: (subrangeBinary lhs: (literalNumber) operator: (kAdd) rhs: (literalNumber)) to: (subrangeBinary lhs: (identifier) operator: (kDiv) rhs: (literalNumber)))))) (block (kBegin) (kEnd)) (kEndDot)))
+
+================================================================================
+короткая procedure с присваиванием в теле (TestSuite: constructor1.pas, CompilationSamples/TupleVarInLambda.pas)
+================================================================================
+
+type
+  t1 = class
+    public procedure Dispose := c += 1;
+  end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPublic) (defProcShort (kProcedure) name: (identifier) (kAssign) shortBody: (assignment lhs: (identifier) operator: (kAssignAdd) rhs: (literalNumber)))) (kEnd)))))
+

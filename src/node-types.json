@@ -5314,6 +5314,10 @@
         "required": true,
         "types": [
           {
+            "type": "assignment",
+            "named": true
+          },
+          {
             "type": "exprAmpersandCall",
             "named": true
           },
