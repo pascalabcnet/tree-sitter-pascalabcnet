@@ -23,6 +23,21 @@
 двадцать правил с единицами. Один контекст часто объясняет десятки
 «плохих» файлов целиком.
 
+Флаги харнеса:
+
+- `--stat-nodes` — суммарное число ERROR и MISSING узлов (метрика
+  «ошибочные узлы» из раздела выше);
+- `--list-all` — печатать все проблемные файлы (по умолчанию первые 25);
+- `--out <файл>` — записать полный список «путь<TAB>статус» в файл;
+  два прогона с разными DLL + diff списков показывают точные переходы
+  «файл X: MISSING -> CLEAN» и отсутствие регрессий;
+- `--native <dll>` — грузить грамматику из указанной DLL (сравнение
+  версий без подмены файлов). В шапке печатаются путь и md5 реально
+  загруженной библиотеки. ВАЖНО: без флага харнес грузит DLL рядом со
+  своей сборкой (bin/.../net10.0/ или её runtimes/), а НЕ из
+  build/runtimes — для замера свежесобранной грамматики всегда указывайте
+  `--native build/runtimes/win-x64/native/tree-sitter-pascalabcnet.dll`.
+
 ## Шаг 1. Локализовать на конкретном файле
 
     npx tree-sitter parse -c path/to/File.pas
@@ -88,10 +103,12 @@ T1->T2); юникодная стрелка — кодовая точка 0x2192.
 ## Шаг 7. Пересобрать нативку и замерить
 
     scripts\build-native.cmd        # без --with-fixtures, быстрее
-    dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- <TestSuite> --by-context
+    dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- <TestSuite> --by-context --stat-nodes --native build/runtimes/win-x64/native/tree-sitter-pascalabcnet.dll
 
 Числа должны улучшиться; повторный `--by-context` показывает, освободился
-ли контекст целиком.
+ли контекст целиком. Для проверки «не сломалось ли» сравните полные списки
+проблемных файлов до и после (`--out` + diff): файлов, ставших чистыми,
+должно быть больше нуля, а файлов, ухудшившихся, — ноль.
 
 ## Шаг 8. Закоммитить
 

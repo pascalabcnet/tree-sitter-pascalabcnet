@@ -46,9 +46,15 @@ if (nativePath != null)
         return 2;
     }
     nativePath = full;
-    NativeLibrary.SetDllImportResolver(typeof(Parser).Assembly, (name, asm, path) =>
-        name == PascalAbcnetLanguage.LibraryName ? NativeLibrary.Load(full) : IntPtr.Zero);
+    // Вендерский лоader (TreeSitter.NativeLibrary) для корневого имени берёт
+    // файл из его каталога — явная загрузка не нужна.
 }
+
+// Грамматика: либо из --native DLL (путь поддерживается вендерским лоадером:
+// для корневого имени файл берётся из его каталога), либо стандартная загрузка.
+global::TreeSitter.Language LoadGrammar() => nativePath != null
+    ? new global::TreeSitter.Language(nativePath, PascalAbcnetLanguage.FunctionName)
+    : PascalAbcnetLanguage.Load();
 
 var loadedPath = nativePath ?? Path.Combine(Path.GetDirectoryName(typeof(PascalAbcnetLanguage).Assembly.Location)!, PascalAbcnetLanguage.LibraryName + ".dll");
 Console.WriteLine($"Грамматика: {(nativePath ?? "по умолчанию (рядом со сборкой)")}");
@@ -71,7 +77,7 @@ var filesByContext = new ConcurrentDictionary<string, int>();
 
 Parallel.ForEach(files,
     new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount },
-    () => new Parser(PascalAbcnetLanguage.Load()),
+    () => new Parser(LoadGrammar()),
     (file, state, parser) =>
     {
         var rel = Path.GetRelativePath(dir, file);
