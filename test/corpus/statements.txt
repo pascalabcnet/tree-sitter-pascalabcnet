@@ -48,6 +48,18 @@ end.
 (root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (identifier) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
 
 ================================================================================
+foreach с типом переменной без var (TestSuite: DynArr1.pas, CompilationSamples/ArrayLib.pas)
+================================================================================
+
+begin
+  foreach x: integer in a do Print(x);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (foreach (kForeach) varName: (identifier) varType: (typeref (identifier)) (kIn) iterable: (identifier) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+
+================================================================================
 match с деструкторами (TestSuite: intellisense_tests/match1.pas)
 ================================================================================
 begin

@@ -179,7 +179,11 @@ function statements(trailing) {
 					optional(seq(':', field('varType', $.typeref)))
 				),
 				// PascalABC.NET: foreach var (a,b) in dict do — деструктуризация
-				seq($.kVar, '(', field('varName', delimited1($.identifier)), ')')
+				seq($.kVar, '(', field('varName', delimited1($.identifier)), ')'),
+				// PascalABC.NET: foreach x: integer in arr do
+				// (ABCPascal.y: identifier optional_type_specification;
+				//  форма без типа парсится как _expr)
+				seq(field('varName', $.identifier), ':', field('varType', $.typeref))
 			)),
 			$.kIn,
 			field('iterable', $._expr),
