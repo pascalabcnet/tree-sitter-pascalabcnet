@@ -139,5 +139,5 @@ MISSING-узлы, дописывает диапазоны позиций и ст
   (`var f := x -> x + y;` → MISSING);
 - `procedure(x) -> if ...` (лямбда с телом-оператором) — ERROR;
 - `new class(...)` (анонимный класс) — ERROR;
-- `match` с деструкторами `Type(var x)` — ERROR;
+- `is` с деструктором `Type(var x)` — ERROR (деструкторы в `match` работают);
 - `extensionmethod` + короткое тело `:= expr` — MISSING.

@@ -16142,6 +16142,26 @@
             "named": true
           }
         ]
+      },
+      "varName": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "varType": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -16266,6 +16286,10 @@
         },
         {
           "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "kVar",
           "named": true
         },
         {

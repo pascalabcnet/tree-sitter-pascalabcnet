@@ -850,16 +850,28 @@ module.exports = grammar({
 		),
 
 		// TypeName(a, b) — деструктор; prec(1) чтобы выигрывал у exprCall
-		// Поля могут быть: идентификатор, wildcard _, литерал, выражение
+		// Поля могут быть: var x / var x: T / x: T (ABCPascal.y:
+		// pattern_out_param_optional_var), wildcard _, литерал, выражение
 		matchPatternDeconstr:   $ => prec(1, seq(
 			field('type', $.identifier),
 			'(',
 			optional(seq(
-				choice($.matchPatternWild, $._expr),
-				repeat(prec(2, seq(',', choice($.matchPatternWild, $._expr))))
+				$._matchPatternParam,
+				repeat(prec(2, seq(',', $._matchPatternParam)))
 			)),
 			')'
 		)),
+
+		// Параметр деструктора (без обёртки-узла, как в ABCPascal.y)
+		_matchPatternParam: $ => choice(
+			$.matchPatternWild,
+			// var x / var x: T — привязка
+			seq($.kVar, field('varName', $.identifier),
+				optional(seq(':', field('varType', $.typeref)))),
+			// x: T — привязка с типом без var
+			seq(field('varName', $.identifier), ':', field('varType', $.typeref)),
+			$._expr
+		),
 
 		// PascalABC.NET: null-safe доступ к полю  a?.b
 		// Тот же приоритет что и exprDot (5)
