@@ -618,6 +618,9 @@ module.exports = grammar({
 				))
 			),
 			$.identifier,
+			// ABCPascal.y: non_reserved — new можно использовать как
+			// имя (New(p) — вызов процедуры указателей, x := new)
+			alias($.kNew, $.identifier),
 			$._literal,  $.inherited, $.exprDot,
 			$.exprBrackets, $.exprParens, $.exprSubscript, $.exprCall,
 			alias($.exprDeref, $.exprUnary),
@@ -708,12 +711,16 @@ module.exports = grammar({
 			field('name', $.identifier), ':', field('value', $._expr)
 		),
 
-		// PascalABC.NET: ident&(T1, T2) — явное инстанциирование generic как выражение
+		// PascalABC.NET: ident&(T1, T2), ident&<T1, T2>, A.B&<T> — явное
+		// инстанциирование generic как выражение (ABCPascal.y:
+		// variable tkAmpersend template_type_params, const_variable аналогично)
 		// Например: var x := Pair&(integer,string).Create(1,'a')
 		exprAmpersandCall: $ => prec.left(5, seq(
-			field('entity', $.identifier), '&', '(',
-			field('typeArgs', delimited1($._typeref)),
-			')'
+			field('entity', $._ref), '&',
+			choice(
+				seq('(', field('typeArgs', delimited1($._typeref)), ')'),
+				seq($.kLt, field('typeArgs', delimited1($._typeref)), $.kGt),
+			)
 		)),
 
 		// PascalABC.NET: x -> expr  — лямбда с одним параметром без типа
@@ -741,7 +748,8 @@ module.exports = grammar({
 		),
 
 		// PascalABC.NET: анонимный тип  new class(Field1 := val1, Field2 := val2)
-		exprNewAnon:       $ => seq(
+		// prec(6) как у exprNew: new class(...) побеждает _ref (new как имя)
+		exprNewAnon:       $ => prec(6, seq(
 			$.kNew, $.kClass, '(',
 			delimited(seq(
 				field('fieldName', $.identifier),
@@ -749,7 +757,7 @@ module.exports = grammar({
 				field('fieldValue', $._expr)
 			)),
 			')'
-		),
+		)),
 
 		// PascalABC.NET: await expr — ожидание асинхронного результата
 		exprAwait:         $ => prec.right(6, seq(
@@ -951,6 +959,8 @@ module.exports = grammar({
 		// template. Then the existing node is simply "renamed". Because of
 		// this, we can't have an extra node in only one of the branches.
 		//
+		// PascalABC.NET: B&<integer> — явное инстанцирование generic в выражении
+		// (ABCPascal.y: variable tkAmpersend template_type_params) — см. exprAmpersandCall
 		exprTpl:         $ => op.args(5, $._ref, $.kLt, delimited1($._expr, ',', 5),  $.kGt),
 		// PascalABC.NET: индексатор поддерживает срезы a[1:5], a[::2], a[1:10:2]
 		exprSubscript:   $ => op.args(5, $._ref, '[', $.subscriptArgs, ']'),

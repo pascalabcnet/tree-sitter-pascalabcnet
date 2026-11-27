@@ -5938,11 +5938,147 @@
     "named": true,
     "fields": {
       "entity": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprRecordConst",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
             "named": true
           }
         ]
@@ -5981,6 +6117,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
+          "named": true
+        }
+      ]
     }
   },
   {

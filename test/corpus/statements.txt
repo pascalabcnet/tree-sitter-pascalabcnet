@@ -60,3 +60,17 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (identifier) (ERROR (identifier))))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (identifier) (ERROR)))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (kEnd)) (kEnd)) (kEndDot)))
+
+================================================================================
+new как вызов процедуры / идентификатор (TestSuite: pointers1.pas, Pointer3.pas)
+================================================================================
+
+begin
+  New(p);
+  Dispose(p);
+  x := new;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (statement (exprCall entity: (identifier) args: (exprArgs (identifier)))) (statement (exprCall entity: (identifier) args: (exprArgs (identifier)))) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))

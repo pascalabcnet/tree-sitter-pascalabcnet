@@ -52,3 +52,15 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNewAnon (kNew) (kClass) fieldName: (identifier) (ERROR) (kAssign) fieldValue: (identifier))) (kEnd)) (kEndDot)))
+
+================================================================================
+явное инстанцирование generic B&<T> (TestSuite: boxing5.pas, AccessToFieldBaseInPropInGenClass1.pas)
+================================================================================
+
+begin
+  var b1 := B&<integer>.Create;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprDot lhs: (exprAmpersandCall entity: (identifier) (kLt) typeArgs: (identifier) (kGt)) operator: (kDot) rhs: (identifier))) (kEnd)) (kEndDot)))
