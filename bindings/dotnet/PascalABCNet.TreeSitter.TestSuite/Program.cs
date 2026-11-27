@@ -7,23 +7,54 @@
 // выхода 0 (ошибки разбора — рабочий список по доработке грамматики);
 // --strict: любой ERROR-узел даёт код выхода 1;
 // --by-context: топ контекстов ERROR-узлов (ближайший не-ERROR родитель)
-// с числом узлов и файлов — локализация «что чинить первой».
+// с числом узлов и файлов — локализация «что чинить первой»;
+// --stat-nodes: суммарное число ERROR и MISSING узлов (метрика руководства);
+// --list-all: печатать все проблемные файлы (иначе первые 25);
+// --out <файл>: записать полный список «путь<TAB>статус» в файл (для diff);
+// --native <dll>: грузить грамматику из указанной DLL (сравнение версий).
 
 using System.Collections.Concurrent;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using PascalABCNet.TreeSitter;
 using Parser = TreeSitter.Parser;
 
-var dirArg = args.FirstOrDefault(a => !a.StartsWith("--"));
+var strict = args.Contains("--strict");
+var byContext = args.Contains("--by-context");
+var statNodes = args.Contains("--stat-nodes");
+var listAll = args.Contains("--list-all");
+var outFile = OptionValue("--out");
+var nativePath = OptionValue("--native");
+
+var dirArg = args.Where((a, i) => !a.StartsWith("--") && (i == 0 || !IsOptionWithValue(args[i - 1]))).FirstOrDefault();
 var dir = dirArg ?? Environment.GetEnvironmentVariable("TESTSUITE_DIR");
 if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))
 {
-    Console.Error.WriteLine("Использование: TestSuiteHarness <каталог TestSuite> [--strict]");
+    Console.Error.WriteLine("Использование: TestSuiteHarness <каталог TestSuite> [--strict] [--by-context] [--stat-nodes]");
+    Console.Error.WriteLine("                  [--list-all] [--out <файл>] [--native <dll>]");
     Console.Error.WriteLine("  (или задайте TESTSUITE_DIR)");
     return 2;
 }
 
-var strict = args.Contains("--strict");
-var byContext = args.Contains("--by-context");
+if (nativePath != null)
+{
+    var full = Path.GetFullPath(nativePath);
+    if (!File.Exists(full))
+    {
+        Console.Error.WriteLine($"--native: файл не найден: {full}");
+        return 2;
+    }
+    nativePath = full;
+    NativeLibrary.SetDllImportResolver(typeof(Parser).Assembly, (name, asm, path) =>
+        name == PascalAbcnetLanguage.LibraryName ? NativeLibrary.Load(full) : IntPtr.Zero);
+}
+
+var loadedPath = nativePath ?? Path.Combine(Path.GetDirectoryName(typeof(PascalAbcnetLanguage).Assembly.Location)!, PascalAbcnetLanguage.LibraryName + ".dll");
+Console.WriteLine($"Грамматика: {(nativePath ?? "по умолчанию (рядом со сборкой)")}");
+if (File.Exists(loadedPath))
+    Console.WriteLine($"DLL: {loadedPath} (md5 {Md5(loadedPath)})");
+
 var files = Directory.EnumerateFiles(dir, "*.pas", SearchOption.AllDirectories).OrderBy(f => f).ToList();
 Console.WriteLine($"TestSuite: {dir}");
 Console.WriteLine($"Файлов .pas: {files.Count}");
@@ -32,7 +63,9 @@ var ok = 0;
 var withErrors = 0;
 var withMissing = 0;
 var crashed = 0;
-var failures = new ConcurrentBag<string>();
+long errorNodes = 0;
+long missingNodes = 0;
+var failures = new ConcurrentBag<(string Path, string Status)>();
 var errorNodesByContext = new ConcurrentDictionary<string, long>();
 var filesByContext = new ConcurrentDictionary<string, int>();
 
@@ -41,6 +74,7 @@ Parallel.ForEach(files,
     () => new Parser(PascalAbcnetLanguage.Load()),
     (file, state, parser) =>
     {
+        var rel = Path.GetRelativePath(dir, file);
         try
         {
             using var tree = parser.Parse(File.ReadAllText(file))!;
@@ -53,15 +87,21 @@ Parallel.ForEach(files,
                     filesByContext.AddOrUpdate(kv.Key, 1, (_, old) => old + 1);
                 }
             }
+            if (statNodes)
+            {
+                var (e, m) = CountErrorAndMissing(tree.RootNode);
+                Interlocked.Add(ref errorNodes, e);
+                Interlocked.Add(ref missingNodes, m);
+            }
             if (expr.Contains("(ERROR"))
             {
                 Interlocked.Increment(ref withErrors);
-                failures.Add($"{Path.GetRelativePath(dir, file)}: ERROR");
+                failures.Add((rel, "ERROR"));
             }
             else if (expr.Contains("(MISSING"))
             {
                 Interlocked.Increment(ref withMissing);
-                failures.Add($"{Path.GetRelativePath(dir, file)}: MISSING");
+                failures.Add((rel, "MISSING"));
             }
             else
             {
@@ -71,26 +111,41 @@ Parallel.ForEach(files,
         catch (Exception e)
         {
             Interlocked.Increment(ref crashed);
-            failures.Add($"{Path.GetRelativePath(dir, file)}: CRASH {e.GetType().Name}: {e.Message}");
+            failures.Add((rel, $"CRASH {e.GetType().Name}: {e.Message}"));
         }
         return parser;
     },
     parser => parser.Dispose());
+
+var sorted = failures.OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
+
+if (outFile != null)
+{
+    File.WriteAllLines(outFile, sorted.Select(f => $"{f.Path}\t{f.Status}"));
+    Console.WriteLine($"Полный список записан: {Path.GetFullPath(outFile)} ({sorted.Count} строк)");
+}
 
 Console.WriteLine();
 Console.WriteLine($"OK (чистое дерево):        {ok}");
 Console.WriteLine($"ERROR-узлы:                {withErrors}");
 Console.WriteLine($"MISSING-узлы (без ERROR):  {withMissing}");
 Console.WriteLine($"Падения разбора:           {crashed}");
+if (statNodes)
+{
+    Console.WriteLine();
+    Console.WriteLine($"Узлов ERROR:               {errorNodes}");
+    Console.WriteLine($"Узлов MISSING:             {missingNodes}");
+}
 
-if (!failures.IsEmpty)
+if (sorted.Count > 0 && outFile == null)
 {
     Console.WriteLine();
     Console.WriteLine("Файлы с проблемами:");
-    foreach (var f in failures.OrderBy(f => f).Take(25))
-        Console.WriteLine("  " + f);
-    if (failures.Count > 25)
-        Console.WriteLine($"  ... и ещё {failures.Count - 25}");
+    var shown = listAll ? sorted : sorted.Take(25).ToList();
+    foreach (var f in shown)
+        Console.WriteLine($"  {f.Path}: {f.Status}");
+    if (!listAll && sorted.Count > 25)
+        Console.WriteLine($"  ... и ещё {sorted.Count - 25} (--list-all или --out <файл>)");
 }
 
 if (byContext && !errorNodesByContext.IsEmpty)
@@ -125,6 +180,22 @@ Console.WriteLine();
 Console.WriteLine(strict ? "OK (--strict)" : "OK (baseline-режим)");
 return 0;
 
+// Значение опции вида "--name value"; null, если опции нет.
+string? OptionValue(string name)
+{
+    var i = Array.IndexOf(args, name);
+    return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+}
+
+bool IsOptionWithValue(string arg) => arg is "--out" or "--native";
+
+static string Md5(string path)
+{
+    using var md5 = MD5.Create();
+    using var fs = File.OpenRead(path);
+    return Convert.ToHexString(md5.ComputeHash(fs)).ToLowerInvariant();
+}
+
 // Контексты ERROR-узлов: для каждого ERROR — тип ближайшего не-ERROR
 // предка (то есть правило грамматики, внутри которого разбор сломался).
 static Dictionary<string, int> CountErrorContexts(global::TreeSitter.Node root)
@@ -146,4 +217,22 @@ static Dictionary<string, int> CountErrorContexts(global::TreeSitter.Node root)
             stack.Push((children[i], childCtx));
     }
     return result;
+}
+
+// Число ERROR и MISSING узлов в дереве.
+static (long Error, long Missing) CountErrorAndMissing(global::TreeSitter.Node root)
+{
+    long e = 0, m = 0;
+    var stack = new Stack<global::TreeSitter.Node>();
+    stack.Push(root);
+    while (stack.Count > 0)
+    {
+        var node = stack.Pop();
+        if (node.IsError) e++;
+        if (node.IsMissing) m++;
+        var children = node.Children;
+        for (int i = 0; i < children.Count; i++)
+            stack.Push(children[i]);
+    }
+    return (e, m);
 }

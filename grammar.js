@@ -1207,9 +1207,9 @@ module.exports = grammar({
 		),
 		_subrangeFactor: $ => choice(
 			$._literal,
-			$._typeref,
+			$._typeref, // расширено относительно ABCPascal.y (любой тип)
 			$.subrangeUnary,
-			$.subrangeCall,
+			$.subrangeCall, // допускается так же, как в ABCPascal.y, хотя по сути не требуется
 		),
 		subrangeUnary:   $ => op.prefix(3, choice($.kAdd, $.kSub), $._subrangeFactor), // -5..5
 		subrangeCall:    $ => op.args(3, $._subrangeFactor, '(', delimited($._subrangeExpr), ')'), // f(1)..f(2)
@@ -1257,6 +1257,7 @@ module.exports = grammar({
 						seq($._typeref, $.kDot, $.identifier)
 					))),
 				),
+
 				// PascalABC.NET: operator +(a, b: Vec3) := ...
 				seq(
 					$.kOperator,

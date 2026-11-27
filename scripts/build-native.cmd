@@ -16,6 +16,7 @@ set "VCVARS="
 for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find VC\Auxiliary\Build\vcvars64.bat`) do set "VCVARS=%%i"
 if not defined VCVARS (echo [build] vcvars64.bat не найден & exit /b 1)
 call "%VCVARS%" >nul
+where cl >nul 2>&1 || (echo [build] cl.exe не найден после vcvars64.bat & exit /b 1)
 
 rem 1) tree-sitter runtime (13 исходников lib/src, без lib.c-амальгамации)
 cl /nologo /O2 /utf-8 /LD /I external\tree-sitter\lib\include /I external\tree-sitter\lib\src ^
@@ -59,4 +60,5 @@ if "%~1"=="--with-fixtures" (
 )
 
 del /q *.obj *.exp *.lib 2>nul
+if not exist "%OUT%\tree-sitter-pascalabcnet.dll" (echo [build] DLL не создана: %OUT%\tree-sitter-pascalabcnet.dll & exit /b 1)
 echo [build] OK: нативные библиотеки в %CD%\%OUT%
