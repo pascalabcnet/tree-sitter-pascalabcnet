@@ -909,6 +909,8 @@ module.exports = grammar({
 			$.lambdaArrow,
 			// PascalABC.NET: тело может быть expr, block (begin...end),
 			// или statement (case...end, if...then, for...do и т.д.)
+			// ИЗВЕСТНАЯ ДЫРА: statement-тело потребляет ';' (см. README);
+			// fix требует разрешения конфликтов statementTr x expr-продолжений
 			field('body', choice($._expr, tr($, 'block'), $._statement))
 		)),
 
