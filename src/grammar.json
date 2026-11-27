@@ -14901,7 +14901,7 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[&]?[a-zA-Z_\\u0400-\\u04FF][0-9_a-zA-Z\\u0400-\\u04FF]*"
+      "value": "[&]?[!]?[a-zA-Z_\\u0400-\\u04FF][0-9_a-zA-Z\\u0400-\\u04FF]*"
     },
     "_space": {
       "type": "PATTERN",

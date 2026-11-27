@@ -233,3 +233,16 @@ function operator+(a, b: integer) := a + b;
 
 (root (defProcShort (kFunction) name: (operatorNameIdent (kOperator) (operatorName (kAdd))) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) (kAssign) shortBody: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier))))
 
+================================================================================
+имя с префиксом ! (TestSuite: CompilationSamples/SPythonSystem.pas)
+================================================================================
+
+function !format(x: integer): integer;
+begin
+  Result := x;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (defProc header: (declProc (kFunction) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))))
+

@@ -2039,7 +2039,8 @@ module.exports = grammar({
 		kExtensionmethod:  $ => /extensionmethod/i,
 
 		// PascalABC.NET: кириллические идентификаторы (ВерныхОтветов, Оценка, ...)
-		identifier:        $ => /[&]?[a-zA-Z_\u0400-\u04FF][0-9_a-zA-Z\u0400-\u04FF]*/,
+		// ABCPascal.lex: [&]?[!]?{ID} — префиксы & и ! ({$HiddenIdents}: !format)
+		identifier:        $ => /[&]?[!]?[a-zA-Z_\u0400-\u04FF][0-9_a-zA-Z\u0400-\u04FF]*/,
 
 	  	_space:            $ => /[\s\r\n\t]+/,
 		pp:                $ => /\{\$[^}]*\}/,
