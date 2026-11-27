@@ -1571,15 +1571,27 @@ module.exports = grammar({
 			// PascalABC.NET: auto property X: T — автосвойство без геттера/сеттера
 			optional($.kAuto),
 			$.kProperty,
-			field('name', $.identifier),
+			// ABCPascal.y: func_name — имя может быть квалифицированным:
+			// property I1.X: byte read 2; (явная реализация интерфейса)
+			field('name', prec(1, choice(
+				$._genericName,
+				seq($._typeref, $.kDot, $.identifier)
+			))),
 			field('args', optional($.declPropArgs)),
 			':',
 			field('type', $.type),
+			// ABCPascal.y: optional_property_initialization — auto property X: T := value
+			optional(seq($.kAssign, field('initValue', $._expr))),
 			repeat(choice(
 				seq($.kIndex, field('index', $._expr)),
 				...enable_if(delphi, seq($.kDispId, field('dispid', $._expr))),
-				seq($.kRead, field('getter', optional($.identifier))),
-				seq($.kWrite, field('setter', optional($.identifier))),
+				// ABCPascal.y: read optional_read_expr — геттер-выражение
+				// (wrappee.Count, 2, T(object(2)), a[i, j])
+				seq($.kRead, field('getter', optional($._expr))),
+				// ABCPascal.y: write unlabelled_stmt — сеттер-оператор
+				seq($.kWrite, field('setter', optional(choice(
+					$.identifier, $.assignment, tr($, 'block')
+				)))),
 				seq($.kImplements, field('implements', delimited($._expr))),
 				seq($.kDefault, field('defaultValue', $._expr)),
 				seq($.kStored, field('stored', $._expr)),

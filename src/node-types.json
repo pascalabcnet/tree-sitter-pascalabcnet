@@ -3255,7 +3255,147 @@
         "required": false,
         "types": [
           {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprRecordConst",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTernary",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
             "named": true
           }
         ]
@@ -3564,12 +3704,194 @@
           }
         ]
       },
+      "initValue": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprRecordConst",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTernary",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          }
+        ]
+      },
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "genericDot",
+            "named": true
+          },
+          {
+            "type": "genericTpl",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "kDot",
+            "named": true
+          },
+          {
+            "type": "typerefAmpersand",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
             "named": true
           }
         ]
@@ -3578,6 +3900,14 @@
         "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -3749,6 +4079,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
         {
           "type": "kAuto",
           "named": true
