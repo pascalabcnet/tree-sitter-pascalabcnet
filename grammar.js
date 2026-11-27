@@ -1250,12 +1250,25 @@ module.exports = grammar({
 			...enable_if(fpc, optional($.kGeneric)),
 			optional($._procModifiers),
 			choice(
+				// ABCPascal.y: proc_name обязателен для procedure/function,
+				// имя может быть оператором: function operator+(a,b: T) := ...
 				seq(
-					choice($.kProcedure, $.kFunction, $.kConstructor, $.kDestructor),
+					choice($.kProcedure, $.kFunction),
 					field('name', prec(1, choice(
 						$._genericName,
-						seq($._typeref, $.kDot, $.identifier)
+						seq($._typeref, $.kDot, $.identifier),
+						$.operatorNameIdent
 					))),
+				),
+
+				// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
+				// необязательно: constructor(args) := stmt;
+				seq(
+					choice($.kConstructor, $.kDestructor),
+					optional(field('name', prec(1, choice(
+						$._genericName,
+						seq($._typeref, $.kDot, $.identifier)
+					)))),
 				),
 
 				// PascalABC.NET: operator +(a, b: Vec3) := ...
@@ -1595,13 +1608,30 @@ module.exports = grammar({
 		// Stuff for procedure / function / operator declarations
 
 		_declProc:       $ => seq(
-    			...enable_if(fpc, optional($.kGeneric)),
-    			optional($._procModifiers),
-    			choice($.kProcedure, $.kFunction, $.kConstructor, $.kDestructor),
-    			field('name', prec(1, choice(
-        			$._genericName,
-        			seq($._typeref, $.kDot, $.identifier)
-    			))),
+   				...enable_if(fpc, optional($.kGeneric)),
+   				optional($._procModifiers),
+   				choice(
+   					// ABCPascal.y: proc_name обязателен для procedure/function;
+   					// имя может быть оператором: function operator+(a, b: T): T
+   					// (ABCPascal.y: func_meth_name_ident включает operator_name_ident)
+   					seq(
+   						choice($.kProcedure, $.kFunction),
+   						field('name', prec(1, choice(
+       						$._genericName,
+       						seq($._typeref, $.kDot, $.identifier),
+       						$.operatorNameIdent
+   						))),
+   					),
+   					// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
+   					// необязательно: constructor(args); begin...end;
+   					seq(
+   						choice($.kConstructor, $.kDestructor),
+   						optional(field('name', prec(1, choice(
+       						$._genericName,
+       						seq($._typeref, $.kDot, $.identifier)
+   						)))),
+   					),
+   				),
     			field('args', optional($.declArgs)),
     			optional(seq(
         			':',
@@ -1648,6 +1678,16 @@ module.exports = grammar({
 			/implicit/i, /explicit/i,
 			$.kOr, $.kXor, $.kAnd, $.kShl, $.kShr, $.kNot,
 			$.kIn,
+		),
+
+		// PascalABC.NET: имя метода-оператора (ABCPascal.y: operator_name_ident):
+		// class function operator+(a, b: Frac): Frac;
+		// с template-аргументами (ABCPascal.y: operator_name_ident template_arguments):
+		// function operator implicit<T>(f: System.Func<T>): System.Action;
+		operatorNameIdent: $ => seq(
+			$.kOperator,
+			$.operatorName,
+			optional(seq($.kLt, $.genericArgs, $.kGt)),
 		),
 
 		declArgs:        $ => seq('(', delimited($.declArg, ';'), ')'),

@@ -132,3 +132,104 @@ type
 
 (root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPublic) (defProcShort (kProcedure) name: (identifier) (kAssign) shortBody: (assignment lhs: (identifier) operator: (kAssignAdd) rhs: (literalNumber)))) (kEnd)))))
 
+================================================================================
+конструктор без имени с телом (TestSuite: class1.pas, records5.pas)
+================================================================================
+
+type TRec = record
+  a: integer;
+  constructor(a: integer);
+  begin
+    self.a := a;
+  end;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProc header: (declProc (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd)))))
+
+================================================================================
+конструктор без имени и параметров (TestSuite: class1.pas)
+================================================================================
+
+type TDerClass = class(TBaseClass)
+  constructor;
+  begin
+    inherited;
+  end;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) parent: (typeref (identifier)) (defProc header: (declProc (kConstructor)) body: (block (kBegin) (statement (inherited (kInherited))) (kEnd))) (kEnd)))))
+
+================================================================================
+class constructor (TestSuite: CompilationSamples/ClassConstructor.pas)
+================================================================================
+
+type TPerson = class
+  class constructor;
+  begin
+  end;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (defProc header: (declProc (kClass) (kConstructor)) body: (block (kBegin) (kEnd))) (kEnd)))))
+
+================================================================================
+имя-оператор в function/procedure (TestSuite: CompilationSamples/FracOperatorOverload.pas)
+================================================================================
+
+type Frac = record
+  class function operator+(a, b: Frac): Frac;
+  begin
+    Result := a;
+  end;
+  class procedure operator+=(var a: Frac; b: Frac);
+  begin
+    a := b;
+  end;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (defProc header: (declProc (kClass) (kFunction) name: (operatorNameIdent (kOperator) (operatorName (kAdd))) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (defProc header: (declProc (kClass) (kProcedure) name: (operatorNameIdent (kOperator) (operatorName (kAssignAdd))) args: (declArgs (declArg (kVar) name: (identifier) type: (type (typeref (identifier)))) (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd)))))
+
+================================================================================
+короткий конструктор без имени (TestSuite: records9.pas, foreach9.pas)
+================================================================================
+
+type TRec = record
+  x: integer;
+  constructor(x: integer) := self.x := x;
+  constructor := x := 2;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProcShort (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) (kAssign) shortBody: (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier))) (defProcShort (kConstructor) (kAssign) shortBody: (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber))) (kEnd)))))
+
+================================================================================
+имя-оператор с template-аргументами (TestSuite: implicitexplicit3.pas)
+================================================================================
+
+function operator implicit<T>(f: integer): integer; extensionmethod;
+begin
+  Result := f;
+end;
+
+--------------------------------------------------------------------------------
+
+(root (defProc header: (declProc (kFunction) name: (operatorNameIdent (kOperator) (operatorName) (kLt) (genericArgs (genericArg name: (identifier))) (kGt)) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier))) attribute: (procAttribute (kExtensionmethod))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))))
+
+================================================================================
+короткая function с именем-оператором (TestSuite: CompilationSamples/OperatorOverloading.pas)
+================================================================================
+
+function operator+(a, b: integer) := a + b;
+
+--------------------------------------------------------------------------------
+
+(root (defProcShort (kFunction) name: (operatorNameIdent (kOperator) (operatorName (kAdd))) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) (kAssign) shortBody: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier))))
+

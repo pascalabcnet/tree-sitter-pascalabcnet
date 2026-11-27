@@ -2734,7 +2734,7 @@
       },
       "name": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "genericDot",
@@ -2754,6 +2754,10 @@
           },
           {
             "type": "operatorName",
+            "named": true
+          },
+          {
+            "type": "operatorNameIdent",
             "named": true
           },
           {
@@ -5265,7 +5269,7 @@
       },
       "name": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "genericDot",
@@ -5285,6 +5289,10 @@
           },
           {
             "type": "operatorName",
+            "named": true
+          },
+          {
+            "type": "operatorNameIdent",
             "named": true
           },
           {
@@ -16997,6 +17005,37 @@
         },
         {
           "type": "kXor",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "operatorNameIdent",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "genericArgs",
+          "named": true
+        },
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
+          "named": true
+        },
+        {
+          "type": "kOperator",
+          "named": true
+        },
+        {
+          "type": "operatorName",
           "named": true
         }
       ]

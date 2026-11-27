@@ -9127,14 +9127,6 @@
                     {
                       "type": "SYMBOL",
                       "name": "kFunction"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kConstructor"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kDestructor"
                     }
                   ]
                 },
@@ -9167,10 +9159,74 @@
                               "name": "identifier"
                             }
                           ]
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "operatorNameIdent"
                         }
                       ]
                     }
                   }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kConstructor"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kDestructor"
+                    }
+                  ]
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "name",
+                      "content": {
+                        "type": "PREC",
+                        "value": 1,
+                        "content": {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "_genericName"
+                            },
+                            {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_typeref"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "kDot"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "identifier"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 }
               ]
             },
@@ -12097,56 +12153,122 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "kProcedure"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kFunction"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kConstructor"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kDestructor"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "PREC",
-            "value": 1,
-            "content": {
-              "type": "CHOICE",
+              "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "_genericName"
-                },
-                {
-                  "type": "SEQ",
+                  "type": "CHOICE",
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "_typeref"
+                      "name": "kProcedure"
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "kDot"
+                      "name": "kFunction"
+                    }
+                  ]
+                },
+                {
+                  "type": "FIELD",
+                  "name": "name",
+                  "content": {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_genericName"
+                        },
+                        {
+                          "type": "SEQ",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "_typeref"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "kDot"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "identifier"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "operatorNameIdent"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kConstructor"
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "identifier"
+                      "name": "kDestructor"
+                    }
+                  ]
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "name",
+                      "content": {
+                        "type": "PREC",
+                        "value": 1,
+                        "content": {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "_genericName"
+                            },
+                            {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_typeref"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "kDot"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "identifier"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "BLANK"
                     }
                   ]
                 }
               ]
             }
-          }
+          ]
         },
         {
           "type": "FIELD",
@@ -12510,6 +12632,44 @@
         {
           "type": "SYMBOL",
           "name": "kIn"
+        }
+      ]
+    },
+    "operatorNameIdent": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kOperator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "operatorName"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kLt"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "genericArgs"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kGt"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
