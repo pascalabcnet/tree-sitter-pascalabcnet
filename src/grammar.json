@@ -591,14 +591,6 @@
         }
       ]
     },
-    "nestedIf": {
-      "type": "PREC",
-      "value": 1,
-      "content": {
-        "type": "SYMBOL",
-        "name": "if"
-      }
-    },
     "ifElse": {
       "type": "PREC_RIGHT",
       "value": 1,
@@ -1985,14 +1977,6 @@
           }
         }
       ]
-    },
-    "nestedIfTr": {
-      "type": "PREC",
-      "value": 1,
-      "content": {
-        "type": "SYMBOL",
-        "name": "if"
-      }
     },
     "ifElseTr": {
       "type": "PREC_RIGHT",
@@ -7194,10 +7178,6 @@
             },
             {
               "type": "SYMBOL",
-              "name": "declMetaClass"
-            },
-            {
-              "type": "SYMBOL",
               "name": "declEnum"
             },
             {
@@ -9250,7 +9230,58 @@
               ]
             },
             {
-              "type": "BLANK"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "usesItem"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kExport"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "exports",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "REPEAT1",
+                            "content": {
+                              "type": "PREC",
+                              "value": 0,
+                              "content": {
+                                "type": "SEQ",
+                                "members": [
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "identifier"
+                                  },
+                                  {
+                                    "type": "STRING",
+                                    "value": ","
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "identifier"
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -9264,8 +9295,12 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "moduleName"
+          "type": "FIELD",
+          "name": "module",
+          "content": {
+            "type": "SYMBOL",
+            "name": "moduleName"
+          }
         },
         {
           "type": "CHOICE",
@@ -9278,8 +9313,12 @@
                   "name": "kIn"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "literalString"
+                  "type": "FIELD",
+                  "name": "path",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "literalString"
+                  }
                 }
               ]
             },
@@ -10129,23 +10168,6 @@
           }
         ]
       }
-    },
-    "declMetaClass": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "kClass"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kOf"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "typeref"
-        }
-      ]
     },
     "declClass": {
       "type": "SEQ",
@@ -11923,17 +11945,8 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kName"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kIndex"
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "kName"
                 },
                 {
                   "type": "SYMBOL",
@@ -12202,11 +12215,6 @@
     "kLabel": {
       "type": "PATTERN",
       "value": "label",
-      "flags": "i"
-    },
-    "kExports": {
-      "type": "PATTERN",
-      "value": "exports",
       "flags": "i"
     },
     "kProperty": {

@@ -2212,29 +2212,6 @@
     }
   },
   {
-    "type": "declMetaClass",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "kClass",
-          "named": true
-        },
-        {
-          "type": "kOf",
-          "named": true
-        },
-        {
-          "type": "typeref",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "declProc",
     "named": true,
     "fields": {
@@ -3361,11 +3338,30 @@
   {
     "type": "declUses",
     "named": true,
-    "fields": {},
+    "fields": {
+      "exports": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "kExport",
+          "named": true
+        },
         {
           "type": "kUses",
           "named": true
@@ -15649,10 +15645,6 @@
           "named": true
         },
         {
-          "type": "kIndex",
-          "named": true
-        },
-        {
           "type": "kName",
           "named": true
         },
@@ -18525,10 +18517,6 @@
           "named": true
         },
         {
-          "type": "declMetaClass",
-          "named": true
-        },
-        {
           "type": "declProcRef",
           "named": true
         },
@@ -18996,21 +18984,34 @@
   {
     "type": "usesItem",
     "named": true,
-    "fields": {},
+    "fields": {
+      "module": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "moduleName",
+            "named": true
+          }
+        ]
+      },
+      "path": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "literalString",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
         {
           "type": "kIn",
-          "named": true
-        },
-        {
-          "type": "literalString",
-          "named": true
-        },
-        {
-          "type": "moduleName",
           "named": true
         }
       ]
@@ -20031,6 +20032,10 @@
   },
   {
     "type": "kExit",
+    "named": true
+  },
+  {
+    "type": "kExport",
     "named": true
   },
   {

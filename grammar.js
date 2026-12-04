@@ -102,8 +102,6 @@ function statements(trailing) {
 			field('then', lastStatement($))
 		)],
 
-		[rn('nestedIf'),    $ => prec(1,$.if)],
-
 		[rn('ifElse'),      $ => prec.right(1, seq(
 			$.kIf, field('condition', $._expr), $.kThen,
 			field('then', optional(choice(tr($,'_statement'), $.if))),
@@ -957,7 +955,6 @@ module.exports = grammar({
 
 		type:            $ => pp($,choice(
 			$.typeref,
-			$.declMetaClass,
 			$.declEnum,
 			$.declSet,
 			$.declArray,
@@ -1251,9 +1248,25 @@ module.exports = grammar({
 
 		// Declaration sections
 
-		// FPC/Delphi/PascalABC.NET: uses Unit1, Unit2 in '..\path\Unit2.pas';
-		declUses:        $ => seq($.kUses, delimited($.usesItem), ';'),
-		usesItem:        $ => seq($.moduleName, optional(seq($.kIn, $.literalString))),
+		declUses: $ => seq(
+			$.kUses,
+			choice(
+				// 1. Стандартный список модулей: uses Unit1, Unit2 in 'path\Unit2.pas';
+				delimited1($.usesItem),
+				// 2. Реэкспорт символов из одного модуля: uses GraphWPF export Font, Colors;
+				seq(
+					$.usesItem,
+					$.kExport,
+					field('exports', delimited1($.identifier))
+				)
+			),
+			';'
+		),
+
+		usesItem: $ => seq(
+			field('module', $.moduleName),
+			optional(seq($.kIn, field('path', $.literalString)))
+		),
 
 		declTypes:       $ => prec.right(seq(
 			$.kType,
@@ -1364,8 +1377,6 @@ module.exports = grammar({
 				field('type', $.typeref),
 			))
 		)),
-
-		declMetaClass:   $ => seq($.kClass, $.kOf, $.typeref),
 
 		declClass:       $ => seq(
 			// PascalABC.NET атрибуты класса
@@ -1592,14 +1603,13 @@ module.exports = grammar({
 		),
 
 		rttiAttributes:  $ => repeat1(seq(
-			// Note: "Identifier:" is for tagging parameters of procedures (Delphi)
 			'[', optional(seq($.identifier, ':')), delimited($._ref), ']'
 		)),
 
 		procExternal:    $ => seq(
 			$.kExternal,
 			optional($._expr),
-			optional(seq(choice($.kName, $.kIndex), $._expr)),
+			optional(seq($.kName, $._expr)),
 			';'
 		),
 
@@ -1645,7 +1655,6 @@ module.exports = grammar({
 		kOut:              $ => /out/i,
 		kType:             $ => /type/i,
 		kLabel:            $ => /label/i,
-		kExports:          $ => /exports/i,
 
 		kProperty:         $ => /property/i,
 		kRead:             $ => /read/i,
