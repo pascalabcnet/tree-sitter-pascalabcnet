@@ -279,8 +279,7 @@ function statements(trailing) {
 
 		[rn('goto'),        $ => seq($.kGoto, $.identifier, ...semicolon)],
 
-		[rn('_statement'),   $ => choice(
-			...semicolon,
+		[rn('_nonEmptyStatement'), $ => choice(
 			seq($.assignment, ...semicolon),
 			seq($.varDef, ...semicolon),
 			alias($[rn('statement')], $.statement),
@@ -290,16 +289,21 @@ function statements(trailing) {
 			alias($[rn('repeat')],    $.repeat),
 			alias($[rn('for')],       $.for),
 			alias($[rn('foreach')],   $.foreach),
-			alias($[rn('loop')],      $.loop),      // PascalABC.NET
-			alias($[rn('lock')],      $.lock),      // PascalABC.NET
-			alias($[rn('yield')],     $.yield),     // PascalABC.NET
-			alias($[rn('match')],     $.match),     // PascalABC.NET
+			alias($[rn('loop')],      $.loop),
+			alias($[rn('lock')],      $.lock),
+			alias($[rn('yield')],     $.yield),
+			alias($[rn('match')],     $.match),
 			alias($[rn('try')],       $.try),
 			alias($[rn('case')],      $.case),
 			alias($[rn('block')],     $.block),
 			alias($[rn('with')],      $.with),
 			alias($[rn('raise')],     $.raise),
 			alias($[rn('goto')],      $.goto)
+		)],
+
+		[rn('_statement'), $ => choice(
+			...semicolon,
+			$[rn('_nonEmptyStatement')]
 		)],
 
 	]);
@@ -1157,11 +1161,12 @@ module.exports = grammar({
 			)
 		),
 
-		// PascalABC.NET: короткая функция без ; после заголовка:
+		// PascalABC.NET: короткие процедуры, функции, конструкторы и операторы:
 		//   function f(x: real) := exp(x) - 4;
+		//   procedure p1 := try ... except ... end;
 		// _declProc требует ';' в конце заголовка, поэтому для короткой формы
 		// используем отдельный путь: заголовок без ';', сразу ':= expr ;'
-		defProcShort:    $ => seq(
+		defProcShort: $ => seq(
 			optional($._procModifiers),
 			choice(
 				// ABCPascal.y: proc_name обязателен для procedure/function,
@@ -1194,9 +1199,9 @@ module.exports = grammar({
 			field('args', optional($.declArgs)),
 			optional(seq(':', field('type', choice($.type, $.tupleTypeRef)))),
 			$.kAssign,
-			// ABCPascal.y: короткая procedure принимает unlabelled_stmt (в т.ч. присваивание)
-			field('shortBody', choice($._expr, $.assignment)),
-			';'
+			// _nonEmptyStatement уже включает точку с запятой ';' в конце
+			// каждого оператора (в т.ч. expr;, assignment;, try...end;)
+			field('shortBody', $._nonEmptyStatement)
 		),
 
 		declProcFwd:     $ => seq(

@@ -4045,151 +4045,87 @@
         ]
       },
       "shortBody": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": ";",
+            "named": false
+          },
           {
             "type": "assignment",
             "named": true
           },
           {
-            "type": "exprAmpersandCall",
+            "type": "block",
             "named": true
           },
           {
-            "type": "exprAwait",
+            "type": "case",
             "named": true
           },
           {
-            "type": "exprBinary",
+            "type": "for",
             "named": true
           },
           {
-            "type": "exprBrackets",
+            "type": "foreach",
             "named": true
           },
           {
-            "type": "exprCall",
+            "type": "goto",
             "named": true
           },
           {
-            "type": "exprDefault",
+            "type": "if",
             "named": true
           },
           {
-            "type": "exprDot",
+            "type": "ifElse",
             "named": true
           },
           {
-            "type": "exprExit",
+            "type": "lock",
             "named": true
           },
           {
-            "type": "exprIfThen",
+            "type": "loop",
             "named": true
           },
           {
-            "type": "exprNew",
+            "type": "match",
             "named": true
           },
           {
-            "type": "exprNewAnon",
+            "type": "raise",
             "named": true
           },
           {
-            "type": "exprNullDot",
+            "type": "repeat",
             "named": true
           },
           {
-            "type": "exprNullSubscript",
+            "type": "statement",
             "named": true
           },
           {
-            "type": "exprParens",
+            "type": "try",
             "named": true
           },
           {
-            "type": "exprRange",
+            "type": "varDef",
             "named": true
           },
           {
-            "type": "exprRecordConst",
+            "type": "while",
             "named": true
           },
           {
-            "type": "exprSizeof",
+            "type": "with",
             "named": true
           },
           {
-            "type": "exprSubscript",
-            "named": true
-          },
-          {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTpl",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
-            "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
+            "type": "yield",
             "named": true
           }
         ]
