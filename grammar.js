@@ -1193,7 +1193,6 @@ module.exports = grammar({
 			),
 			field('args', optional($.declArgs)),
 			optional(seq(':', field('type', choice($.type, $.tupleTypeRef)))),
-			optional($.whereClause),
 			$.kAssign,
 			// ABCPascal.y: короткая procedure принимает unlabelled_stmt (в т.ч. присваивание)
 			field('shortBody', choice($._expr, $.assignment)),
@@ -1386,8 +1385,8 @@ module.exports = grammar({
 				$.kRecord
 			),
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
-			// PascalABC.NET: where T: constraint
-			optional($.whereClause),
+			// PascalABC.NET: where T: constraint;
+			optional(seq($.whereClause, ';')),
 			optional($._declClass)
 		),
 
@@ -1511,11 +1510,10 @@ module.exports = grammar({
         			// или сложным типом (array of T, array[,] of Color)
         			field('type', choice($.type, $.tupleTypeRef)),
     			)),
-    			field('assign', optional($.defaultValue)),
-    			optional($.whereClause),
-    			';',
-   			 repeat($._procAttribute)
-		),
+				';',
+    			repeat($._procAttribute),
+    			optional(seq($.whereClause, ';'))
+			),
 
 		_declOperator:   $ => seq(
 			optional($._procModifiers),
@@ -1524,7 +1522,6 @@ module.exports = grammar({
 			field('args', optional($.declArgs)),
 			':',
 			field('type', $.type),
-			field('assign', optional($.defaultValue)),
 			';',
 			repeat($._procAttribute)
 		),

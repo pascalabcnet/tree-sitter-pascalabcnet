@@ -287,3 +287,27 @@ type
 
 (root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declProp (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier))) (declProp (kProperty) name: (identifier) args: (declPropArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier))) (kRead) getter: (exprSubscript entity: (identifier) args: (subscriptArgs (identifier) (identifier))) (kWrite) setter: (block (kBegin) (assignment lhs: (exprSubscript entity: (identifier) args: (subscriptArgs (identifier) (identifier))) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd)))))
 
+================================================================================
+where clause у класса
+================================================================================
+
+type A<T> = class where T: record;
+  
+end;
+
+--------------------------------------------------------------------------------
+
+(root (declTypes (kType) (declType name: (genericTpl entity: (identifier) (kLt) args: (genericArgs (genericArg name: (identifier))) (kGt)) (kEq) type: (declClass (kClass) (whereClause (kWhere) param: (identifier) constraints: (whereConstraint (kRecord))) (kEnd)))))
+
+================================================================================
+where clause у функции (TestSuite: 2363.pas)
+================================================================================
+
+procedure p1<T>; where T: record;
+begin
+
+end;
+
+--------------------------------------------------------------------------------
+
+(root (defProc header: (declProc (kProcedure) name: (genericTpl entity: (identifier) (kLt) args: (genericArgs (genericArg name: (identifier))) (kGt)) (whereClause (kWhere) param: (identifier) constraints: (whereConstraint (kRecord)))) body: (block (kBegin) (kEnd))))
