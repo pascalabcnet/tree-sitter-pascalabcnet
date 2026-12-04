@@ -515,10 +515,6 @@
           "named": true
         },
         {
-          "type": "declExports",
-          "named": true
-        },
-        {
           "type": "declLabels",
           "named": true
         },
@@ -1457,10 +1453,6 @@
           "named": true
         },
         {
-          "type": "kConstref",
-          "named": true
-        },
-        {
           "type": "kOut",
           "named": true
         },
@@ -1623,10 +1615,6 @@
           "named": true
         },
         {
-          "type": "kPacked",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -1718,10 +1706,6 @@
         },
         {
           "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declVariant",
           "named": true
         },
         {
@@ -1873,192 +1857,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "declExport",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "exprAmpersandCall",
-          "named": true
-        },
-        {
-          "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
-          "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
-          "named": true
-        },
-        {
-          "type": "exprDot",
-          "named": true
-        },
-        {
-          "type": "exprExit",
-          "named": true
-        },
-        {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
-          "named": true
-        },
-        {
-          "type": "exprNullDot",
-          "named": true
-        },
-        {
-          "type": "exprNullSubscript",
-          "named": true
-        },
-        {
-          "type": "exprParens",
-          "named": true
-        },
-        {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
-          "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTpl",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
-          "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
-          "named": true
-        },
-        {
-          "type": "genericDot",
-          "named": true
-        },
-        {
-          "type": "genericTpl",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "inherited",
-          "named": true
-        },
-        {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kIndex",
-          "named": true
-        },
-        {
-          "type": "kName",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "declExports",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "declExport",
-          "named": true
-        },
-        {
-          "type": "kExports",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -2301,108 +2099,6 @@
     }
   },
   {
-    "type": "declHelper",
-    "named": true,
-    "fields": {
-      "parent": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "typeref",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "declConsts",
-          "named": true
-        },
-        {
-          "type": "declField",
-          "named": true
-        },
-        {
-          "type": "declProc",
-          "named": true
-        },
-        {
-          "type": "declProp",
-          "named": true
-        },
-        {
-          "type": "declSection",
-          "named": true
-        },
-        {
-          "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declVariant",
-          "named": true
-        },
-        {
-          "type": "declVars",
-          "named": true
-        },
-        {
-          "type": "defProc",
-          "named": true
-        },
-        {
-          "type": "defProcShort",
-          "named": true
-        },
-        {
-          "type": "kClass",
-          "named": true
-        },
-        {
-          "type": "kEnd",
-          "named": true
-        },
-        {
-          "type": "kFor",
-          "named": true
-        },
-        {
-          "type": "kHelper",
-          "named": true
-        },
-        {
-          "type": "kRecord",
-          "named": true
-        },
-        {
-          "type": "kType",
-          "named": true
-        },
-        {
-          "type": "typeref",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "declIntf",
     "named": true,
     "fields": {
@@ -2455,10 +2151,6 @@
         },
         {
           "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declVariant",
           "named": true
         },
         {
@@ -3236,10 +2928,6 @@
         {
           "type": "kPublic",
           "named": true
-        },
-        {
-          "type": "kStrict",
-          "named": true
         }
       ]
     }
@@ -3619,10 +3307,6 @@
         "types": [
           {
             "type": "declClass",
-            "named": true
-          },
-          {
-            "type": "declHelper",
             "named": true
           },
           {
@@ -4066,77 +3750,6 @@
     }
   },
   {
-    "type": "declVariant",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": ":",
-            "named": false
-          },
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "typeref",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "declVariantClause",
-          "named": true
-        },
-        {
-          "type": "kCase",
-          "named": true
-        },
-        {
-          "type": "kOf",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "declVariantClause",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "caseLabel",
-          "named": true
-        },
-        {
-          "type": "declField",
-          "named": true
-        },
-        {
-          "type": "declVariant",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "declVars",
     "named": true,
     "fields": {},
@@ -4201,10 +3814,6 @@
           },
           {
             "type": "declConsts",
-            "named": true
-          },
-          {
-            "type": "declExports",
             "named": true
           },
           {
@@ -12250,10 +11859,6 @@
           "named": true
         },
         {
-          "type": "declExports",
-          "named": true
-        },
-        {
           "type": "declLabels",
           "named": true
         },
@@ -12484,10 +12089,6 @@
       "types": [
         {
           "type": "declConsts",
-          "named": true
-        },
-        {
-          "type": "declExports",
           "named": true
         },
         {
@@ -12738,10 +12339,6 @@
           },
           {
             "type": "declConsts",
-            "named": true
-          },
-          {
-            "type": "declExports",
             "named": true
           },
           {
@@ -13384,10 +12981,6 @@
         },
         {
           "type": "declConsts",
-          "named": true
-        },
-        {
-          "type": "declExports",
           "named": true
         },
         {
@@ -16119,10 +15712,6 @@
           "named": true
         },
         {
-          "type": "declExports",
-          "named": true
-        },
-        {
           "type": "declLabels",
           "named": true
         },
@@ -17023,10 +16612,6 @@
           "named": true
         },
         {
-          "type": "declExports",
-          "named": true
-        },
-        {
           "type": "declLabels",
           "named": true
         },
@@ -17341,10 +16926,6 @@
         },
         {
           "type": "declConsts",
-          "named": true
-        },
-        {
-          "type": "declExports",
           "named": true
         },
         {
@@ -20401,10 +19982,6 @@
     "named": true
   },
   {
-    "type": "kConstref",
-    "named": true
-  },
-  {
     "type": "kConstructor",
     "named": true
   },
@@ -20454,10 +20031,6 @@
   },
   {
     "type": "kExit",
-    "named": true
-  },
-  {
-    "type": "kExports",
     "named": true
   },
   {
@@ -20514,10 +20087,6 @@
   },
   {
     "type": "kGte",
-    "named": true
-  },
-  {
-    "type": "kHelper",
     "named": true
   },
   {
@@ -20645,10 +20214,6 @@
     "named": true
   },
   {
-    "type": "kPacked",
-    "named": true
-  },
-  {
     "type": "kParams",
     "named": true
   },
@@ -20746,10 +20311,6 @@
   },
   {
     "type": "kStep",
-    "named": true
-  },
-  {
-    "type": "kStrict",
     "named": true
   },
   {

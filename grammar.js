@@ -509,14 +509,6 @@ module.exports = grammar({
 		statements:      $ => $._statements,
 		statementsTr:    $ => $._statementsTr,
 
-		asmBody: $ => repeat1(choice(
-			///([a-zA-Z0-9_]+([eE][nN][dD])|[eE][nN][dD][a-zA-Z0-9_]+|([^eE]|[eE][^nN]|[eE][nN][^dD]))+/,
-			$.identifier,       // Identifiers
-			/[0-9a-fA-F]/,      // Numbers
-			/[.,:;+\-*\[\]<>&%$]/, // Punctuation
-			/\([^*]|\)/         // Parentheses that are not comments
-		)),
-
 		// EXPRESSIONS ---------------------------------------------------------
 
 		_expr:           $ => choice(
@@ -1045,8 +1037,6 @@ module.exports = grammar({
 			$.identifier, $.genericDot, $.genericTpl
 		),
 
-		// PascalABC.NET: имя метода расширения типа  integer.IsEven  или  TList<T>.Add
-		extensionMethodName: $ => seq($._typeref, $.kDot, $.identifier),
 		genericArgs:     $ => delimited1($.genericArg, ';'),
 		genericArg:      $ => seq(
 			field('name', delimited1($.identifier)),
@@ -1149,7 +1139,7 @@ module.exports = grammar({
 		_definition:     $ => choice(
 			$.declTypes, $.declVars, $.declConsts, $.defProc,
 			alias($.declProcFwd, $.declProc),
-			$.declLabels, $.declUses, $.declExports,
+			$.declLabels, $.declUses,
 			// PascalABC.NET: function f(x) := expr; без ; после заголовка
 			$.defProcShort,
 			// Not actually valid syntax, but helps the parser recover:
@@ -1248,7 +1238,7 @@ module.exports = grammar({
 		_declarations:   $ => repeat1(choice(
 			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
 			alias($.declProcFwd, $.declProc),
-			$.declUses, $.declLabels, $.declExports
+			$.declUses, $.declLabels
 		)),
 		_classDeclarations: $ => repeat1(choice(
 			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
@@ -1264,7 +1254,6 @@ module.exports = grammar({
 		// FPC/Delphi/PascalABC.NET: uses Unit1, Unit2 in '..\path\Unit2.pas';
 		declUses:        $ => seq($.kUses, delimited($.usesItem), ';'),
 		usesItem:        $ => seq($.moduleName, optional(seq($.kIn, $.literalString))),
-		declExports:     $ => seq($.kExports, delimited($.declExport), ';'),
 
 		declTypes:       $ => prec.right(seq(
 			$.kType,
@@ -1301,10 +1290,9 @@ module.exports = grammar({
 			field('type',
 				choice(
 					seq(optional($.kType), $.type),
-					choice($.type),
+					$.type,
 					$.declClass,
-					$.declIntf,
-					$.declHelper,
+					$.declIntf
 				)
 			),
 			';'
@@ -1347,15 +1335,12 @@ module.exports = grammar({
 		declLabels:      $ => seq($.kLabel, delimited1($.declLabel), ';'),
 		declLabel:       $ => field('name', $.identifier),
 
-		declExport:      $ => seq($._genericName, repeat(seq(choice($.kName, $.kIndex), $._expr))),
-
 		// Type declarations
 
 		declEnum:        $ => seq('(', delimited1($.declEnumValue), ')'),
 		declEnumValue:   $ => seq(field('name', $.identifier), field('value', optional($.defaultValue))),
 		declSet:         $ => seq($.kSet, $.kOf, $.type),
 		declArray:       $ => seq(
-			optional($.kPacked),
 			$.kArray,
 			// PascalABC.NET: array [,] of T, array [,,] of T — многомерные динамические
 			// Обычный статический: array [1..10] of T
@@ -1401,25 +1386,16 @@ module.exports = grammar({
 			optional($._declClass)
 		),
 
-		declHelper:      $ => seq(
-			choice($.kClass, $.kRecord, $.kType), $.kHelper,
-			field('parent', optional(seq('(',delimited($.typeref),')'))),
-			$.kFor, $.typeref,
-			$._declClass
-		),
-
 		// Stuff for class/record/interface declarations
 
 		_declClass:      $ => seq(
 			optional($._declFields),
 			optional($._classDeclarations),
 			repeat($.declSection),
-			optional($.declVariant),
 			$.kEnd
 		),
 
 		declSection:     $ => seq(
-			optional($.kStrict),
 			$._visibility,
 			optional($._declFields),
 			optional($._classDeclarations)
@@ -1490,34 +1466,6 @@ module.exports = grammar({
 		),
 
 		declPropArgs:    $ => seq('[', delimited($.declArg, ';'), ']'),
-
-		// Variant records
-
-		declVariant:     $ => prec.right(seq(
-			$.kCase,
-			field('name', optional(seq($.identifier, ':'))),
-			field('type', $.typeref), $.kOf,
-			delimited1($.declVariantClause, ';'),
-			optional(';'),
-		)),
-
-		declVariantClause: $ => seq(
-			$.caseLabel,
-			'(',
-			choice(
-				seq(delimited(alias($.declVariantField, $.declField), ';'), optional(seq(';', $.declVariant))),
-				seq($.declVariant),
-			),
-			optional(';'),
-			')',
-		),
-
-		declVariantField: $ => seq(
-			field('name', delimited1($.identifier)),
-			':',
-			field('type', $.type),
-			field('defaultValue', optional($.defaultValue))
-		),
 
 		// Stuff for procedure / function / operator declarations
 
@@ -1608,7 +1556,7 @@ module.exports = grammar({
 				// PascalABC.NET: атрибут на параметре [NotNull] var x: T
 				optional($.rttiAttributes),
 				// PascalABC.NET: params — массив переменного числа аргументов
-				choice($.kVar, $.kConst, $.kOut, $.kConstref, $.kParams),
+				choice($.kVar, $.kConst, $.kOut, $.kParams),
 				field('name', delimited1($.identifier)),
 				optional(seq(
 					':', field('type', $.type),
@@ -1683,7 +1631,6 @@ module.exports = grammar({
 		kUnit:             $ => /unit/i,
 		kUses:             $ => /uses/i,
 		kInterface:        $ => /interface/i,
-		kDispInterface:    $ => /dispinterface/i,
 		kImplementation:   $ => /implementation/i,
 		kInitialization:   $ => /initialization/i,
 		kFinalization:     $ => /finalization/i,
@@ -1693,37 +1640,26 @@ module.exports = grammar({
 		kEnd:              $ => /end/i,
 
 		kVar:              $ => /var/i,
-		kThreadvar:        $ => /threadvar/i,
 		kConst:            $ => /const/i,
-		kConstref:         $ => /constref/i,
 		kResourcestring:   $ => /resourcestring/i,
 		kOut:              $ => /out/i,
 		kType:             $ => /type/i,
 		kLabel:            $ => /label/i,
 		kExports:          $ => /exports/i,
 
-		kAbsolute:         $ => /absolute/i,
-
 		kProperty:         $ => /property/i,
 		kRead:             $ => /read/i,
 		kWrite:            $ => /write/i,
-		kImplements:       $ => /implements/i,
 		kDefault:          $ => /default/i,
-		kNodefault:        $ => /nodefault/i,
-		kStored:           $ => /stored/i,
 		kIndex:            $ => token(prec(1, /index/i)),
-		kDispId:           $ => /dispid/i,
 
 		kClass:            $ => /class/i,
-		kInterface:        $ => /interface/i,
 		kRecord:           $ => /record/i,
 		kArray:            $ => /array/i,
 		kFile:             $ => /file/i,
 		kString:           $ => /string/i,
 		kSet:              $ => /set/i,
 		kOf:               $ => /of/i,
-		kHelper:           $ => /helper/i,
-		kPacked:           $ => /packed/i,
 
 		kDot:              $ => '.',
 		kLt:               $ => '<',
@@ -1784,71 +1720,29 @@ module.exports = grammar({
 		kConstructor:      $ => /constructor/i,
 		kDestructor:       $ => /destructor/i,
 		kOperator:         $ => /operator/i,
-		kReference:        $ => /reference/i,
 
 		kInternal:        $ => /internal/i,
 		kPublic:           $ => /public/i,
 		kProtected:        $ => /protected/i,
 		kPrivate:          $ => /private/i,
-		kStrict:           $ => /strict/i,
-		kRequired:         $ => /required/i,
-		kOptional:         $ => /optional/i,
 
 		kForward:          $ => /forward/i,
 
 		kStatic:           $ => /static/i,
 		kVirtual:          $ => /virtual/i,
 		kAbstract:         $ => /abstract/i,
-		kDynamic:          $ => /dynamic/i,
 		kOverride:         $ => /override/i,
 		kOverload:         $ => /overload/i,
 		kReintroduce:      $ => /reintroduce/i,
 		kInherited:        $ => /inherited/i,
-		kInline:           $ => /inline/i,
 
-		kStdcall:          $ => /stdcall/i,
-		kCdecl:            $ => /cdecl/i,
-		kCppdecl:          $ => /cppdecl/i,
-		kPascal:           $ => /pascal/i,
-		kRegister:         $ => /register/i,
-		kMwpascal:         $ => /mwpascal/i,
 		kExternal:         $ => /external/i,
 		kName:             $ => /name/i,
-		kMessage:          $ => /message/i,
-		kDeprecated:       $ => /deprecated/i,
-		kExperimental:     $ => /experimental/i,
-		kPlatform:         $ => /platform/i,
-		kUnimplemented:    $ => /unimplemented/i,
-		kCvar:             $ => /cvar/i,
 		kExport:           $ => /export/i,
-		kFar:              $ => /far/i,
-		kNear:             $ => /near/i,
-		kSafecall:         $ => /safecall/i,
-		kAssembler:        $ => /assembler/i,
-		kNostackframe:     $ => /nostackframe/i,
-		kInterrupt:        $ => /interrupt/i,
-		kNoreturn:         $ => /noreturn/i,
-		kIocheck:          $ => /iocheck/i,
-		kLocal:            $ => /local/i,
-		kHardfloat:        $ => /hardfloat/i,
-		kSoftfloat:        $ => /softfloat/i,
-		kMs_abi_default:   $ => /ms_abi_default/i,
-		kMs_abi_cdecl:     $ => /ms_abi_cdecl/i,
-		kSaveregisters:    $ => /saveregisters/i,
-		kSysv_abi_default: $ => /sysv_abi_default/i,
-		kSysv_abi_cdecl:   $ => /sysv_abi_cdecl/i,
-		kVectorcall:       $ => /vectorcall/i,
-		kVarargs:          $ => /varargs/i,
-		kWinapi:           $ => /winapi/i,
-		kAlias:            $ => /alias/i,
 
 		kNil:              $ => /nil/i,
 		kTrue:             $ => /true/i,
 		kFalse:            $ => /false/i,
-
-		kIfdef:            $ => /ifdef/i,
-		kIfndef:           $ => /ifndef/i,
-		kEndif:            $ => /endif/i,
 
 		// PascalABC.NET keywords
 		kForeach:          $ => /foreach/i,
