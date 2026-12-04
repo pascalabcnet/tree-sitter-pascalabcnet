@@ -1,19 +1,9 @@
 // Feature flags
 
-// Support extended RTTI attributes, e.g.
-//     [MyAttr(42)]
-//     procedure Foo;
-const rtti        = true;
-// Support Delphi's anonymous procedures & functions.
-const lambda      = true;
-// Support fpc-specific features.
-const fpc         = true;
 // Support delphi-specific features.
 const delphi      = true;
 // Support FPC PasCocoa extensions (for objective c interopability)
 const objc        = true;
-// Support generic types.
-const templates   = delphi || fpc;
 // Try to support preprocessor better.
 const use_pp      = true;
 
@@ -283,12 +273,6 @@ function statements(trailing) {
 			$.kEnd, ...semicolon
 		)],
 
-		[rn('asm'),         $ => seq(
-			$.kAsm,
-			optional($.asmBody),
-			$.kEnd, ...semicolon
-		)],
-
 		[rn('with'),        $ => seq(
 			$.kWith, delimited1(field('entity', $._expr)), $.kDo,
 			field('body', lastStatement($))
@@ -326,8 +310,7 @@ function statements(trailing) {
 			alias($[rn('block')],     $.block),
 			alias($[rn('with')],      $.with),
 			alias($[rn('raise')],     $.raise),
-			alias($[rn('goto')],      $.goto),
-			alias($[rn('asm')],       $.asm),
+			alias($[rn('goto')],      $.goto)
 		)],
 
 	]);
@@ -345,12 +328,6 @@ module.exports = grammar({
 	],
 
 	conflicts: $ => [
-
-		// `procedure (` could be a declaration of an anonymous procedure or
-		// the call of a function named "procedure" (which doesn't actually
-		// make sense, but for Treesitter it does), so we need another conflict
-		// here.
-		//...enable_if(lambda, [ $.lambda ]),
 		// PascalABC.NET: (x, y) -> лямбда — после ) парсер смотрит на ->
 		// чтобы отличить от exprCall (вызова функции) и exprParens
 		// PascalABC.NET: [...] в match может быть паттерном коллекции или exprBrackets
@@ -511,9 +488,10 @@ module.exports = grammar({
 			),
 			choice(
 				$.kAssign,
-				...enable_if(fpc,
-					$.kAssignAdd, $.kAssignSub, $.kAssignMul, $.kAssignDiv
-				)
+				$.kAssignAdd,
+				$.kAssignSub, 
+				$.kAssignMul, 
+				$.kAssignDiv
 			),
 			$._expr
 		),
@@ -559,23 +537,6 @@ module.exports = grammar({
 		),
 
 		_ref:            $ => choice(
-			...enable_if(templates && fpc,
-				// TODO: Ideally, the kSpecialize should be part of exprTpl,
-				// but for some reason this leads to a rule conflict, so for
-				// now we just put it here.
-				//
-				// Also, we have to write the rule in this weird weird way,
-				// because if we just do
-				//
-				//   seq(optional($.kSpecialize), $.identifier)
-				//
-				// then we can't have a standalone identifier named
-				// "specialize". (Bug in tree-sitter?)
-				prec.left(choice(
-					seq($.kSpecialize, $.identifier),
-					seq(alias($.kSpecialize, $.identifier)),
-				))
-			),
 			$.identifier,
 			// ABCPascal.y: non_reserved — new можно использовать как
 			// имя (New(p) — вызов процедуры указателей, x := new)
@@ -584,8 +545,8 @@ module.exports = grammar({
 			$.exprBrackets, $.exprParens, $.exprSubscript, $.exprCall,
 			alias($.exprDeref, $.exprUnary),
 			alias($.exprAs, $.exprBinary),
-			...enable_if(templates, $.exprTpl),
-			...enable_if(lambda, $.lambda),
+			$.exprTpl,
+			$.lambda,
 			// PascalABC.NET
 			$.exprNullDot,
 			$.exprNullSubscript,
@@ -880,8 +841,7 @@ module.exports = grammar({
       		  seq($.lambdaArrow, prec(2, $._expr)),
       		  // PascalABC.NET: procedure(x,y,mb) -> begin...end
       		  seq($.lambdaArrow, tr($, 'block')),
-       		 tr($, 'block'),
-       		 tr($, 'asm')
+       		 tr($, 'block')
     		)),
 		)),
 		inherited:       $ => prec.right(seq($.kInherited, optional($.identifier))),
@@ -1044,14 +1004,13 @@ module.exports = grammar({
 		typerefVoid:     $ => seq('(', ')'),
 
 		typeref:         $ => seq(
-			...enable_if(fpc, field('_dummy', optional($.kSpecialize))),
 			$._typeref,
 			...enable_if(delphi, optional(seq($.kDeprecated, $._expr))),
 		),
 
 		_typeref:        $ => choice(
 			$.identifier, $.typerefDot,
-			...enable_if(templates, $.typerefTpl),
+			$.typerefTpl,
 			$.typerefPtr,
 			// PascalABC.NET: T? — Nullable тип
 			$.typerefNullable,
@@ -1097,7 +1056,7 @@ module.exports = grammar({
 		genericTpl:      $ => op.args(2,$._genericName, $.kLt, $.genericArgs, $.kGt),
 
 		_genericName:    $ => choice(
-			$.identifier, $.genericDot, ...enable_if(templates, $.genericTpl)
+			$.identifier, $.genericDot, $.genericTpl
 		),
 
 		// PascalABC.NET: имя метода расширения типа  integer.IsEven  или  TList<T>.Add
@@ -1218,7 +1177,6 @@ module.exports = grammar({
 				field('local', optional($._definitions)),
 				field('body', choice(
 					tr($, 'block'),
-					tr($, 'asm'),
 					// PascalABC.NET: function f(x) := expr — короткая форма
 					seq($.kAssign, field('shortBody', $._expr), ';')
 				)),
@@ -1231,7 +1189,6 @@ module.exports = grammar({
 		// _declProc требует ';' в конце заголовка, поэтому для короткой формы
 		// используем отдельный путь: заголовок без ';', сразу ':= expr ;'
 		defProcShort:    $ => seq(
-			...enable_if(fpc, optional($.kGeneric)),
 			optional($._procModifiers),
 			choice(
 				// ABCPascal.y: proc_name обязателен для procedure/function,
@@ -1353,7 +1310,7 @@ module.exports = grammar({
 		// Declarations
 
 		declType:        $ => seq(
-			...enable_if(rtti, optional($.rttiAttributes)),
+			optional($.rttiAttributes),
 			field('name', $._genericName), $.kEq,
 			field('type',
 				choice(
@@ -1368,7 +1325,7 @@ module.exports = grammar({
 		),
 
 		declProc:        $ => seq(
-			...enable_if(rtti, optional($.rttiAttributes)),
+			optional($.rttiAttributes),
 			choice($._declProc, $._declOperator),
 		),
 
@@ -1498,7 +1455,7 @@ module.exports = grammar({
 		declField:       $ => choice(
 			// Стандартное поле: name: Type [= value | := value];
 			seq(
-				...enable_if(rtti, optional($.rttiAttributes)),
+				optional($.rttiAttributes),
 				// PascalABC.NET: class var / static — статическое поле
 				optional($._classOrStatic),
 				// PascalABC.NET: event — поле-событие (делегат)
@@ -1516,7 +1473,7 @@ module.exports = grammar({
 			// PascalABC.NET auto class: поле без типа, только инициализатор
 			// albedo := v4(1, 0, 0, 0);
 			seq(
-				...enable_if(rtti, optional($.rttiAttributes)),
+				optional($.rttiAttributes),
 				optional($._classOrStatic),
 				field('name', $.identifier),
 				$.kAssign,
@@ -1526,7 +1483,7 @@ module.exports = grammar({
 		),
 
 		declProp:        $ => seq(
-			...enable_if(rtti, optional($.rttiAttributes)),
+			optional($.rttiAttributes),
 			optional($._classOrStatic),
 			// PascalABC.NET: auto property X: T — автосвойство без геттера/сеттера
 			optional($.kAuto),
@@ -1591,7 +1548,6 @@ module.exports = grammar({
 		// Stuff for procedure / function / operator declarations
 
 		_declProc:       $ => seq(
-   				...enable_if(fpc, optional($.kGeneric)),
    				optional($._procModifiers),
    				choice(
    					// ABCPascal.y: proc_name обязателен для procedure/function;
@@ -1633,7 +1589,6 @@ module.exports = grammar({
 			$.kOperator,
 			field('name', $._operatorName),
 			field('args', optional($.declArgs)),
-			...enable_if(fpc, field('resultName', optional($.identifier))),
 			':',
 			field('type', $.type),
 			field('assign', optional($.defaultValue)),
@@ -1641,14 +1596,10 @@ module.exports = grammar({
 			repeat($._procAttribute)
 		),
 
-		operatorDot:     $ => op.infix(0, $._genericName, $.kDot, $.operatorName),
 		_operatorName:   $ => choice(
 			$._genericName,
 			// PascalABC.NET: operator+, operator<, operator= и т.д.
-			$.operatorName,
-			...enable_if(fpc,
-				alias($.operatorDot, $.genericDot)
-			)
+			$.operatorName
 		),
 		operatorName:    $ => choice(
 			$.kDot, $.kLt, $.kEq, $.kNeq, $.kGt, $.kLte, $.kGte,
@@ -1680,8 +1631,8 @@ module.exports = grammar({
 
 		declArg:         $ => choice(
 			seq(
-				// Delphi/PascalABC.NET: атрибут на параметре [NotNull] var x: T
-				...enable_if(rtti, optional($.rttiAttributes)),
+				// PascalABC.NET: атрибут на параметре [NotNull] var x: T
+				optional($.rttiAttributes),
 				// PascalABC.NET: params — массив переменного числа аргументов
 				choice($.kVar, $.kConst, $.kOut, $.kConstref, $.kParams),
 				field('name', delimited1($.identifier)),
@@ -1695,8 +1646,8 @@ module.exports = grammar({
 				))
 			),
 			seq(
-				// Delphi/PascalABC.NET: атрибут на параметре [NotNull] x: T
-				...enable_if(rtti, optional($.rttiAttributes)),
+				// PascalABC.NET: атрибут на параметре [NotNull] x: T
+				optional($.rttiAttributes),
 				field('name', delimited1($.identifier)), ':',
 				field('type', $.type),
 				// PascalABC.NET: значение по умолчанию через := (depth: integer := 0)
@@ -1719,30 +1670,6 @@ module.exports = grammar({
 			$.kOverload, $.kReintroduce,
 			// PascalABC.NET: extensionmethod
 			$.kExtensionmethod,
-
-			seq(
-				choice(
-					seq($.kMessage, optional($.kName)),
-					$.kDeprecated
-				),
-				$._expr
-			),
-
-			...enable_if(fpc,
-				$.kPlatform, $.kUnimplemented,
-				$.kCppdecl, $.kCvar, $.kMwpascal, $.kNostackframe,
-				$.kInterrupt, $.kIocheck, $.kHardfloat,
-				$.kSoftfloat, $.kMs_abi_default, $.kMs_abi_cdecl,
-				$.kSaveregisters, $.kSysv_abi_default, $.kSysv_abi_cdecl,
-				$.kVectorcall, $.kVarargs, $.kWinapi,
-				seq(
-					choice(
-						$.kExport,
-						seq($.kAlias, ':')
-					),
-					$._expr
-				)
-			),
 
 			...enable_if(delphi, field('dispid', seq($.kDispId, $._expr))),
 		),
@@ -1796,7 +1723,6 @@ module.exports = grammar({
 
 		kBegin:            $ => /begin/i,
 		kEnd:              $ => /end/i,
-		kAsm:              $ => /asm/i,
 
 		kVar:              $ => /var/i,
 		kThreadvar:        $ => /threadvar/i,
@@ -1835,9 +1761,6 @@ module.exports = grammar({
 		kHelper:           $ => /helper/i,
 		kPacked:           $ => /packed/i,
 
-		kGeneric:          $ => /generic/i,
-		kSpecialize:       $ => /specialize/i,
-
 		kDot:              $ => '.',
 		kLt:               $ => '<',
 		kEq:               $ => '=',
@@ -1852,10 +1775,10 @@ module.exports = grammar({
 		kAt:               $ => '@',
 		kHat:              $ => '^',
 		kAssign:           $ => ':=',
-		kAssignAdd:        $ => '+=', // Freepascal
-		kAssignSub:        $ => '-=', // Freepascal
-		kAssignMul:        $ => '*=', // Freepascal
-		kAssignDiv:        $ => '/=', // Freepascal
+		kAssignAdd:        $ => '+=',
+		kAssignSub:        $ => '-=',
+		kAssignMul:        $ => '*=',
+		kAssignDiv:        $ => '/=',
 		kPower:            $ => '**', // PascalABC.NET: степень
 		kDoubleQuestion:   $ => '??', // PascalABC.NET: null-coalescing
 		kQuestionDot:      $ => '?.', // PascalABC.NET: null-safe точка

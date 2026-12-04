@@ -124,10 +124,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -163,49 +159,11 @@
     }
   },
   {
-    "type": "asm",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "asmBody",
-          "named": true
-        },
-        {
-          "type": "kAsm",
-          "named": true
-        },
-        {
-          "type": "kEnd",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "asmBody",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "assignment",
     "named": true,
     "fields": {
       "lhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -318,10 +276,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -393,7 +347,7 @@
         ]
       },
       "rhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -506,10 +460,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -612,10 +562,6 @@
       "required": true,
       "types": [
         {
-          "type": "asm",
-          "named": true
-        },
-        {
           "type": "assignment",
           "named": true
         },
@@ -715,10 +661,6 @@
       "required": true,
       "types": [
         {
-          "type": "asm",
-          "named": true
-        },
-        {
           "type": "assignment",
           "named": true
         },
@@ -817,10 +759,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -986,10 +924,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -1079,10 +1013,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -1295,10 +1225,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -1352,7 +1278,7 @@
         ]
       },
       "initValue": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -1465,10 +1391,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -1702,10 +1624,6 @@
         },
         {
           "type": "kPacked",
-          "named": true
-        },
-        {
-          "type": "kSpecialize",
           "named": true
         },
         {
@@ -2110,10 +2028,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -2182,7 +2096,7 @@
         ]
       },
       "initValue": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -2295,10 +2209,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -2750,16 +2660,6 @@
           }
         ]
       },
-      "resultName": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "type": {
         "multiple": false,
         "required": false,
@@ -2801,10 +2701,6 @@
         },
         {
           "type": "kFunction",
-          "named": true
-        },
-        {
-          "type": "kGeneric",
           "named": true
         },
         {
@@ -3031,10 +2927,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -3181,10 +3073,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -3215,7 +3103,7 @@
         ]
       },
       "initValue": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -3328,10 +3216,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -3735,10 +3619,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kString",
           "named": true
         },
@@ -4036,7 +3916,7 @@
         ]
       },
       "initValue": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -4149,10 +4029,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -4226,7 +4102,7 @@
     "named": true,
     "fields": {
       "initValue": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -4339,10 +4215,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -4506,10 +4378,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "block",
@@ -4694,10 +4562,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -4804,7 +4668,7 @@
         ]
       },
       "shortBody": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -4924,10 +4788,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -4998,10 +4858,6 @@
         },
         {
           "type": "kFunction",
-          "named": true
-        },
-        {
-          "type": "kGeneric",
           "named": true
         },
         {
@@ -5152,10 +5008,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -5198,10 +5050,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -5296,10 +5144,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -5424,7 +5268,7 @@
     "named": true,
     "fields": {
       "entity": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -5533,10 +5377,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -5740,10 +5580,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -5787,7 +5623,7 @@
     "named": true,
     "fields": {
       "expr": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -5900,10 +5736,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -5953,7 +5785,7 @@
     "named": true,
     "fields": {
       "lhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -6066,10 +5898,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -6201,7 +6029,7 @@
         ]
       },
       "rhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -6314,10 +6142,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -6473,10 +6297,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -6526,7 +6346,7 @@
         ]
       },
       "entity": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -6635,10 +6455,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -6704,7 +6520,7 @@
     "named": true,
     "fields": {
       "lhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -6813,10 +6629,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -6860,7 +6672,7 @@
         ]
       },
       "rhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -6972,10 +6784,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -7012,7 +6820,7 @@
     "named": true,
     "fields": {
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -7128,10 +6936,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -7178,7 +6982,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -7294,10 +7098,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -7333,7 +7133,7 @@
     "named": true,
     "fields": {
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -7446,10 +7246,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -7483,7 +7279,7 @@
         ]
       },
       "else": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -7596,10 +7392,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -7633,7 +7425,7 @@
         ]
       },
       "then": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -7746,10 +7538,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -7934,10 +7722,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -8161,10 +7945,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -8219,7 +7999,7 @@
     "named": true,
     "fields": {
       "lhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -8328,10 +8108,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -8375,7 +8151,7 @@
         ]
       },
       "rhs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -8484,10 +8260,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -8537,7 +8309,7 @@
         ]
       },
       "entity": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -8649,10 +8421,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -8699,7 +8467,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -8815,10 +8583,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -8854,7 +8618,7 @@
     "named": true,
     "fields": {
       "from": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -8967,10 +8731,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9004,7 +8764,7 @@
         ]
       },
       "to": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -9117,10 +8877,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9211,7 +8967,7 @@
         ]
       },
       "entity": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -9320,10 +9076,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9363,7 +9115,7 @@
     "named": true,
     "fields": {
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -9476,10 +9228,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9513,7 +9261,7 @@
         ]
       },
       "else": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -9626,10 +9374,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9663,7 +9407,7 @@
         ]
       },
       "then": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -9776,10 +9520,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -9939,10 +9679,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -9973,7 +9709,7 @@
         ]
       },
       "entity": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -10082,10 +9818,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -10255,10 +9987,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -10320,7 +10048,7 @@
     "named": true,
     "fields": {
       "operand": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -10433,10 +10161,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -10618,10 +10342,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -10664,10 +10384,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -10768,10 +10484,6 @@
             "named": false
           },
           {
-            "type": "asm",
-            "named": true
-          },
-          {
             "type": "assignment",
             "named": true
           },
@@ -10850,7 +10562,7 @@
         ]
       },
       "end": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -10963,10 +10675,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -11000,7 +10708,7 @@
         ]
       },
       "iterable": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -11113,10 +10821,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -11182,7 +10886,7 @@
         ]
       },
       "step": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -11295,10 +10999,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -11342,7 +11042,7 @@
         ]
       },
       "varStart": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -11455,10 +11155,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -11530,10 +11226,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -11624,7 +11316,7 @@
         ]
       },
       "iterable": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -11737,10 +11429,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -11899,10 +11587,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -12093,10 +11777,6 @@
           {
             "type": "identifier",
             "named": true
-          },
-          {
-            "type": "operatorName",
-            "named": true
           }
         ]
       }
@@ -12174,7 +11854,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -12286,10 +11966,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -12325,7 +12001,7 @@
     "named": true,
     "fields": {
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -12441,10 +12117,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -12481,10 +12153,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -12585,7 +12253,7 @@
     "named": true,
     "fields": {
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -12701,10 +12369,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -12741,10 +12405,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -12828,10 +12488,6 @@
         "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "asm",
-            "named": true
-          },
           {
             "type": "assignment",
             "named": true
@@ -12938,10 +12594,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -13100,10 +12752,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -13296,10 +12944,6 @@
         "required": true,
         "types": [
           {
-            "type": "asm",
-            "named": true
-          },
-          {
             "type": "block",
             "named": true
           },
@@ -13413,10 +13057,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -13658,10 +13298,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -13698,10 +13334,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -13845,10 +13477,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -14073,10 +13701,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -14226,10 +13850,6 @@
             "named": false
           },
           {
-            "type": "asm",
-            "named": true
-          },
-          {
             "type": "assignment",
             "named": true
           },
@@ -14308,7 +13928,7 @@
         ]
       },
       "expr": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -14424,10 +14044,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -14484,10 +14100,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -14568,7 +14180,7 @@
         ]
       },
       "count": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -14681,10 +14293,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -14738,7 +14346,7 @@
     "named": true,
     "fields": {
       "expr": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -14854,10 +14462,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -14892,10 +14496,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -15006,10 +14606,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -15247,10 +14843,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -15433,10 +15025,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -15480,7 +15068,7 @@
     "named": true,
     "fields": {
       "guard": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -15593,10 +15181,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -15747,10 +15331,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -15810,7 +15390,7 @@
     "named": true,
     "fields": {
       "from": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -15923,10 +15503,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -15960,7 +15536,7 @@
         ]
       },
       "to": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -16073,10 +15649,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -16131,7 +15703,7 @@
     "named": true,
     "fields": {
       "guard": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -16247,10 +15819,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -16351,7 +15919,7 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -16464,10 +16032,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -16826,10 +16390,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -16861,183 +16421,15 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
-        {
-          "type": "exprAmpersandCall",
-          "named": true
-        },
-        {
-          "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
-          "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
-          "named": true
-        },
-        {
-          "type": "exprDot",
-          "named": true
-        },
-        {
-          "type": "exprExit",
-          "named": true
-        },
-        {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
-          "named": true
-        },
-        {
-          "type": "exprNullDot",
-          "named": true
-        },
-        {
-          "type": "exprNullSubscript",
-          "named": true
-        },
-        {
-          "type": "exprParens",
-          "named": true
-        },
-        {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
-          "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTpl",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
-          "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "inherited",
-          "named": true
-        },
         {
           "type": "kAbstract",
           "named": true
         },
         {
-          "type": "kAlias",
-          "named": true
-        },
-        {
-          "type": "kCppdecl",
-          "named": true
-        },
-        {
-          "type": "kCvar",
-          "named": true
-        },
-        {
-          "type": "kDeprecated",
-          "named": true
-        },
-        {
-          "type": "kExport",
-          "named": true
-        },
-        {
           "type": "kExtensionmethod",
-          "named": true
-        },
-        {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kHardfloat",
-          "named": true
-        },
-        {
-          "type": "kInterrupt",
-          "named": true
-        },
-        {
-          "type": "kIocheck",
-          "named": true
-        },
-        {
-          "type": "kMessage",
-          "named": true
-        },
-        {
-          "type": "kMs_abi_cdecl",
-          "named": true
-        },
-        {
-          "type": "kMs_abi_default",
-          "named": true
-        },
-        {
-          "type": "kMwpascal",
-          "named": true
-        },
-        {
-          "type": "kName",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kNostackframe",
           "named": true
         },
         {
@@ -17049,79 +16441,11 @@
           "named": true
         },
         {
-          "type": "kPlatform",
-          "named": true
-        },
-        {
           "type": "kReintroduce",
           "named": true
         },
         {
-          "type": "kSaveregisters",
-          "named": true
-        },
-        {
-          "type": "kSoftfloat",
-          "named": true
-        },
-        {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
-          "type": "kSysv_abi_cdecl",
-          "named": true
-        },
-        {
-          "type": "kSysv_abi_default",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
-          "type": "kUnimplemented",
-          "named": true
-        },
-        {
-          "type": "kVarargs",
-          "named": true
-        },
-        {
-          "type": "kVectorcall",
-          "named": true
-        },
-        {
           "type": "kVirtual",
-          "named": true
-        },
-        {
-          "type": "kWinapi",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         }
       ]
@@ -17264,10 +16588,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -17370,7 +16690,7 @@
     "named": true,
     "fields": {
       "exception": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -17483,10 +16803,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -17652,10 +16968,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -17716,7 +17028,7 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -17836,10 +17148,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -17890,7 +17198,7 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -18003,10 +17311,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -18056,7 +17360,7 @@
         ]
       },
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -18169,10 +17473,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -18418,10 +17718,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -18460,10 +17756,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -18635,7 +17927,7 @@
     "named": true,
     "fields": {
       "start": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -18752,10 +18044,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -18789,7 +18077,7 @@
         ]
       },
       "step": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -18906,10 +18194,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -18943,7 +18227,7 @@
         ]
       },
       "stop": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -19060,10 +18344,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -19103,7 +18383,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -19219,10 +18499,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -19261,10 +18537,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "asm",
-          "named": true
-        },
         {
           "type": "assignment",
           "named": true
@@ -19901,10 +19173,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -20130,10 +19398,6 @@
           "named": true
         },
         {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
           "type": "kTrue",
           "named": true
         },
@@ -20241,18 +19505,7 @@
   {
     "type": "typeref",
     "named": true,
-    "fields": {
-      "_dummy": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "kSpecialize",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
       "multiple": true,
       "required": true,
@@ -20371,10 +19624,6 @@
         },
         {
           "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kSpecialize",
           "named": true
         },
         {
@@ -21009,10 +20258,6 @@
             "named": false
           },
           {
-            "type": "asm",
-            "named": true
-          },
-          {
             "type": "assignment",
             "named": true
           },
@@ -21091,7 +20336,7 @@
         ]
       },
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -21207,10 +20452,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -21267,10 +20508,6 @@
           {
             "type": ";",
             "named": false
-          },
-          {
-            "type": "asm",
-            "named": true
           },
           {
             "type": "assignment",
@@ -21467,10 +20704,6 @@
             "named": true
           },
           {
-            "type": "kSpecialize",
-            "named": true
-          },
-          {
             "type": "kTrue",
             "named": true
           },
@@ -21521,7 +20754,7 @@
     "named": true,
     "fields": {
       "expr": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -21634,10 +20867,6 @@
           },
           {
             "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kSpecialize",
             "named": true
           },
           {
@@ -21772,10 +21001,6 @@
     "named": true
   },
   {
-    "type": "kAlias",
-    "named": true
-  },
-  {
     "type": "kAnd",
     "named": true
   },
@@ -21785,10 +21010,6 @@
   },
   {
     "type": "kAs",
-    "named": true
-  },
-  {
-    "type": "kAsm",
     "named": true
   },
   {
@@ -21849,14 +21070,6 @@
   },
   {
     "type": "kConstructor",
-    "named": true
-  },
-  {
-    "type": "kCppdecl",
-    "named": true
-  },
-  {
-    "type": "kCvar",
     "named": true
   },
   {
@@ -21924,10 +21137,6 @@
     "named": true
   },
   {
-    "type": "kExport",
-    "named": true
-  },
-  {
     "type": "kExports",
     "named": true
   },
@@ -21976,10 +21185,6 @@
     "named": true
   },
   {
-    "type": "kGeneric",
-    "named": true
-  },
-  {
     "type": "kGoto",
     "named": true
   },
@@ -21989,10 +21194,6 @@
   },
   {
     "type": "kGte",
-    "named": true
-  },
-  {
-    "type": "kHardfloat",
     "named": true
   },
   {
@@ -22032,14 +21233,6 @@
     "named": true
   },
   {
-    "type": "kInterrupt",
-    "named": true
-  },
-  {
-    "type": "kIocheck",
-    "named": true
-  },
-  {
     "type": "kIs",
     "named": true
   },
@@ -22072,27 +21265,11 @@
     "named": true
   },
   {
-    "type": "kMessage",
-    "named": true
-  },
-  {
     "type": "kMod",
     "named": true
   },
   {
-    "type": "kMs_abi_cdecl",
-    "named": true
-  },
-  {
-    "type": "kMs_abi_default",
-    "named": true
-  },
-  {
     "type": "kMul",
-    "named": true
-  },
-  {
-    "type": "kMwpascal",
     "named": true
   },
   {
@@ -22113,10 +21290,6 @@
   },
   {
     "type": "kNil",
-    "named": true
-  },
-  {
-    "type": "kNostackframe",
     "named": true
   },
   {
@@ -22181,10 +21354,6 @@
   },
   {
     "type": "kPartial",
-    "named": true
-  },
-  {
-    "type": "kPlatform",
     "named": true
   },
   {
@@ -22256,10 +21425,6 @@
     "named": true
   },
   {
-    "type": "kSaveregisters",
-    "named": true
-  },
-  {
     "type": "kSealed",
     "named": true
   },
@@ -22284,14 +21449,6 @@
     "named": true
   },
   {
-    "type": "kSoftfloat",
-    "named": true
-  },
-  {
-    "type": "kSpecialize",
-    "named": true
-  },
-  {
     "type": "kStatic",
     "named": true
   },
@@ -22309,14 +21466,6 @@
   },
   {
     "type": "kSub",
-    "named": true
-  },
-  {
-    "type": "kSysv_abi_cdecl",
-    "named": true
-  },
-  {
-    "type": "kSysv_abi_default",
     "named": true
   },
   {
@@ -22344,10 +21493,6 @@
     "named": true
   },
   {
-    "type": "kUnimplemented",
-    "named": true
-  },
-  {
     "type": "kUnit",
     "named": true
   },
@@ -22361,14 +21506,6 @@
   },
   {
     "type": "kVar",
-    "named": true
-  },
-  {
-    "type": "kVarargs",
-    "named": true
-  },
-  {
-    "type": "kVectorcall",
     "named": true
   },
   {
@@ -22389,10 +21526,6 @@
   },
   {
     "type": "kWhile",
-    "named": true
-  },
-  {
-    "type": "kWinapi",
     "named": true
   },
   {

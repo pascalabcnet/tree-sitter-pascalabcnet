@@ -1639,35 +1639,6 @@
         }
       ]
     },
-    "asm": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "kAsm"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "asmBody"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kEnd"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
     "with": {
       "type": "SEQ",
       "members": [
@@ -1975,15 +1946,6 @@
           },
           "named": true,
           "value": "goto"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "asm"
-          },
-          "named": true,
-          "value": "asm"
         }
       ]
     },
@@ -3128,31 +3090,6 @@
         }
       ]
     },
-    "asmTr": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "kAsm"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "asmBody"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kEnd"
-        }
-      ]
-    },
     "withTr": {
       "type": "SEQ",
       "members": [
@@ -3444,15 +3381,6 @@
           },
           "named": true,
           "value": "goto"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "asmTr"
-          },
-          "named": true,
-          "value": "asm"
         }
       ]
     },
@@ -3930,42 +3858,6 @@
     "_ref": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "PREC_LEFT",
-          "value": 0,
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kSpecialize"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "identifier"
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "kSpecialize"
-                    },
-                    "named": true,
-                    "value": "identifier"
-                  }
-                ]
-              }
-            ]
-          }
-        },
         {
           "type": "SYMBOL",
           "name": "identifier"
@@ -5767,15 +5659,6 @@
                   },
                   "named": true,
                   "value": "block"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "asmTr"
-                  },
-                  "named": true,
-                  "value": "asm"
                 }
               ]
             }
@@ -7604,22 +7487,6 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "_dummy",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "kSpecialize"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        },
-        {
           "type": "SYMBOL",
           "name": "_typeref"
         },
@@ -9052,15 +8919,6 @@
                         "value": "block"
                       },
                       {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "asmTr"
-                        },
-                        "named": true,
-                        "value": "asm"
-                      },
-                      {
                         "type": "SEQ",
                         "members": [
                           {
@@ -9133,15 +8991,6 @@
                         },
                         "named": true,
                         "value": "block"
-                      },
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "asmTr"
-                        },
-                        "named": true,
-                        "value": "asm"
                       },
                       {
                         "type": "SEQ",
@@ -9218,15 +9067,6 @@
                               "value": "block"
                             },
                             {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "SYMBOL",
-                                "name": "asmTr"
-                              },
-                              "named": true,
-                              "value": "asm"
-                            },
-                            {
                               "type": "SEQ",
                               "members": [
                                 {
@@ -9276,18 +9116,6 @@
     "defProcShort": {
       "type": "SEQ",
       "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kGeneric"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
         {
           "type": "CHOICE",
           "members": [
@@ -12184,18 +12012,6 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "kGeneric"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
               "name": "_procModifiers"
             },
             {
@@ -12459,22 +12275,6 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "resultName",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        },
-        {
           "type": "STRING",
           "value": ":"
         },
@@ -12515,39 +12315,6 @@
         }
       ]
     },
-    "operatorDot": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "lhs",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_genericName"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "operator",
-            "content": {
-              "type": "SYMBOL",
-              "name": "kDot"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "rhs",
-            "content": {
-              "type": "SYMBOL",
-              "name": "operatorName"
-            }
-          }
-        ]
-      }
-    },
     "_operatorName": {
       "type": "CHOICE",
       "members": [
@@ -12558,15 +12325,6 @@
         {
           "type": "SYMBOL",
           "name": "operatorName"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "operatorDot"
-          },
-          "named": true,
-          "value": "genericDot"
         }
       ]
     },
@@ -13144,148 +12902,6 @@
           "name": "kExtensionmethod"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kMessage"
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "kName"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kDeprecated"
-                }
-              ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_expr"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kPlatform"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kUnimplemented"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kCppdecl"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kCvar"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kMwpascal"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kNostackframe"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kInterrupt"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kIocheck"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kHardfloat"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kSoftfloat"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kMs_abi_default"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kMs_abi_cdecl"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kSaveregisters"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kSysv_abi_default"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kSysv_abi_cdecl"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kVectorcall"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kVarargs"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kWinapi"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kExport"
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kAlias"
-                    },
-                    {
-                      "type": "STRING",
-                      "value": ":"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_expr"
-            }
-          ]
-        },
-        {
           "type": "FIELD",
           "name": "dispid",
           "content": {
@@ -13680,11 +13296,6 @@
       "value": "end",
       "flags": "i"
     },
-    "kAsm": {
-      "type": "PATTERN",
-      "value": "asm",
-      "flags": "i"
-    },
     "kVar": {
       "type": "PATTERN",
       "value": "var",
@@ -13850,16 +13461,6 @@
     "kPacked": {
       "type": "PATTERN",
       "value": "packed",
-      "flags": "i"
-    },
-    "kGeneric": {
-      "type": "PATTERN",
-      "value": "generic",
-      "flags": "i"
-    },
-    "kSpecialize": {
-      "type": "PATTERN",
-      "value": "specialize",
       "flags": "i"
     },
     "kDot": {

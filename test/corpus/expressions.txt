@@ -51,7 +51,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNewAnon (kNew) (kClass) fieldName: (identifier) (ERROR) (kAssign) fieldValue: (identifier))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNewAnon (kNew) (kClass) (ERROR (identifier)) fieldName: (identifier) (kAssign) fieldValue: (identifier))) (kEnd)) (kEndDot)))
 
 ================================================================================
 явное инстанцирование generic B&<T> (TestSuite: boxing5.pas, AccessToFieldBaseInPropInGenClass1.pas)
