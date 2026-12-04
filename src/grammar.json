@@ -11816,23 +11816,6 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "kIndex"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "index",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_expr"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
                     "name": "kDispId"
                   },
                   {
@@ -11912,102 +11895,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kImplements"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "implements",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SEQ",
-                          "members": [
-                            {
-                              "type": "CHOICE",
-                              "members": [
-                                {
-                                  "type": "REPEAT1",
-                                  "content": {
-                                    "type": "PREC",
-                                    "value": 0,
-                                    "content": {
-                                      "type": "SEQ",
-                                      "members": [
-                                        {
-                                          "type": "SYMBOL",
-                                          "name": "_expr"
-                                        },
-                                        {
-                                          "type": "STRING",
-                                          "value": ","
-                                        }
-                                      ]
-                                    }
-                                  }
-                                },
-                                {
-                                  "type": "BLANK"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_expr"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kDefault"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "defaultValue",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_expr"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kStored"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "stored",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_expr"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SYMBOL",
-                "name": "kNodefault"
               }
             ]
           }
@@ -12022,6 +11909,27 @@
             "type": "SYMBOL",
             "name": "_procAttribute"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kDefault"
+                },
+                {
+                  "type": "STRING",
+                  "value": ";"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -12614,7 +12522,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "_procAttributeNoExt"
+            "name": "_procAttribute"
           }
         }
       ]
@@ -12714,7 +12622,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "_procAttributeNoExt"
+            "name": "_procAttribute"
           }
         }
       ]
@@ -13317,196 +13225,6 @@
               "value": ";"
             }
           ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "["
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "REPEAT1",
-                          "content": {
-                            "type": "PREC",
-                            "value": 0,
-                            "content": {
-                              "type": "SEQ",
-                              "members": [
-                                {
-                                  "type": "FIELD",
-                                  "name": "attribute",
-                                  "content": {
-                                    "type": "CHOICE",
-                                    "members": [
-                                      {
-                                        "type": "SYMBOL",
-                                        "name": "procAttribute"
-                                      },
-                                      {
-                                        "type": "SYMBOL",
-                                        "name": "procExternal"
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "type": "STRING",
-                                  "value": ","
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "attribute",
-                      "content": {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "procAttribute"
-                          },
-                          {
-                            "type": "SYMBOL",
-                            "name": "procExternal"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "STRING",
-              "value": "]"
-            },
-            {
-              "type": "STRING",
-              "value": ";"
-            }
-          ]
-        }
-      ]
-    },
-    "_procAttributeNoExt": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "attribute",
-              "content": {
-                "type": "SYMBOL",
-                "name": "procAttribute"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": ";"
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "["
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "REPEAT1",
-                          "content": {
-                            "type": "PREC",
-                            "value": 0,
-                            "content": {
-                              "type": "SEQ",
-                              "members": [
-                                {
-                                  "type": "FIELD",
-                                  "name": "attribute",
-                                  "content": {
-                                    "type": "CHOICE",
-                                    "members": [
-                                      {
-                                        "type": "SYMBOL",
-                                        "name": "procAttribute"
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "type": "STRING",
-                                  "value": ";"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "attribute",
-                      "content": {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "procAttribute"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "STRING",
-              "value": "]"
-            },
-            {
-              "type": "STRING",
-              "value": ";"
-            }
-          ]
         }
       ]
     },
@@ -13515,15 +13233,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "kStatic"
-        },
-        {
-          "type": "SYMBOL",
           "name": "kVirtual"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kDynamic"
         },
         {
           "type": "SYMBOL",
@@ -13540,66 +13250,6 @@
         {
           "type": "SYMBOL",
           "name": "kReintroduce"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kInline"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kStdcall"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kCdecl"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kPascal"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kRegister"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kSafecall"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kAssembler"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kNoreturn"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kLocal"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kFar"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kNear"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kDefault"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kNodefault"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kDeprecated"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kExperimental"
         },
         {
           "type": "SYMBOL",
@@ -13717,10 +13367,6 @@
           "name": "kWinapi"
         },
         {
-          "type": "SYMBOL",
-          "name": "kPublic"
-        },
-        {
           "type": "SEQ",
           "members": [
             {
@@ -13740,19 +13386,6 @@
                     {
                       "type": "STRING",
                       "value": ":"
-                    }
-                  ]
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kPublic"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kName"
                     }
                   ]
                 }
@@ -15100,24 +14733,6 @@
     }
   ],
   "conflicts": [
-    [
-      "_declProc"
-    ],
-    [
-      "_declOperator"
-    ],
-    [
-      "declConst"
-    ],
-    [
-      "declVar"
-    ],
-    [
-      "declType"
-    ],
-    [
-      "declProp"
-    ],
     [
       "declProcFwd"
     ],

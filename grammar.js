@@ -1,8 +1,5 @@
 // Feature flags
 
-// Support fpc's "public name" declaration hint, e.g.
-//     procedure foo; public name '_FOO';
-const public_name = true;
 // Support extended RTTI attributes, e.g.
 //     [MyAttr(42)]
 //     procedure Foo;
@@ -348,15 +345,6 @@ module.exports = grammar({
 	],
 
 	conflicts: $ => [
-		// The following conflict rules are only needed because "public" can be
-		// a visibility or an attribute. *sigh*
-		// TODO: We would probably avoid this by having separate decl* clauses
-		// for use inside classes and at unit scope, since the "public"
-		// attribute seems to only be valid for standalone routines.
-		...enable_if(public_name,
-			[$._declProc ], [ $._declOperator], [$.declConst], [$.declVar],
-			[$.declType], [$.declProp]
-		),
 		// RTTI attributes clash with fpc declaration hints syntax since both
 		// are surrounded by brackets.
 		...enable_if(rtti,
@@ -638,6 +626,7 @@ module.exports = grammar({
 			$.exprTuple,
 			$.exprNewAnon,
 			$.exprAwait,
+			// PascalABC.NET: default(T)
 			$.exprDefault,
 			$.exprSizeof,
 			$.exprTypeof,
@@ -652,7 +641,7 @@ module.exports = grammar({
 			// Delphi: record constant (Name: 'Иванов'; Age: 20)
 			$.exprRecordConst,
 			// PascalABC.NET: короткие лямбды x->expr, (x,y)->expr, ()->expr
-			$.lambdaAbc,
+			$.lambdaAbc
 		),
 
 		// PascalABC.NET: new T(args) — создание объекта (аналог T.Create(args))
@@ -1597,7 +1586,6 @@ module.exports = grammar({
 			// ABCPascal.y: optional_property_initialization — auto property X: T := value
 			optional(seq($.kAssign, field('initValue', $._expr))),
 			repeat(choice(
-				seq($.kIndex, field('index', $._expr)),
 				...enable_if(delphi, seq($.kDispId, field('dispid', $._expr))),
 				// ABCPascal.y: read optional_read_expr — геттер-выражение
 				// (wrappee.Count, 2, T(object(2)), a[i, j])
@@ -1605,14 +1593,12 @@ module.exports = grammar({
 				// ABCPascal.y: write unlabelled_stmt — сеттер-оператор
 				seq($.kWrite, field('setter', optional(choice(
 					$.identifier, $.assignment, tr($, 'block')
-				)))),
-				seq($.kImplements, field('implements', delimited($._expr))),
-				seq($.kDefault, field('defaultValue', $._expr)),
-				seq($.kStored, field('stored', $._expr)),
-				$.kNodefault,
+				))))
 			)),
 			';',
-			repeat($._procAttribute)
+			repeat($._procAttribute),
+			// PascalABC.NET default index property
+			optional(seq($.kDefault, ';'))
 		),
 
 		declPropArgs:    $ => seq('[', delimited($.declArg, ';'), ']'),
@@ -1682,7 +1668,7 @@ module.exports = grammar({
     			field('assign', optional($.defaultValue)),
     			optional($.whereClause),
     			';',
-   			 repeat($._procAttributeNoExt)
+   			 repeat($._procAttribute)
 		),
 
 		_declOperator:   $ => seq(
@@ -1695,7 +1681,7 @@ module.exports = grammar({
 			field('type', $.type),
 			field('assign', optional($.defaultValue)),
 			';',
-			repeat($._procAttributeNoExt)
+			repeat($._procAttribute)
 		),
 
 		operatorDot:     $ => op.infix(0, $._genericName, $.kDot, $.operatorName),
@@ -1768,26 +1754,12 @@ module.exports = grammar({
 		// Attributes & declaration hints
 
 		_procAttribute:  $ => /*pp($,*/choice(
-			seq(field('attribute', $.procAttribute), ';'),
-			// FPC-specific syntax, e.g. procedure myproc; [public; alias:'bla'; cdecl];
-			...enable_if(fpc, seq(
-				'[',
-				delimited(field('attribute', choice($.procAttribute, $.procExternal))),
-				']', ';'
-			))
-		)/*)*/,
-		_procAttributeNoExt: $ => /*pp($,*/ choice(
-			seq(field('attribute', $.procAttribute), ';'),
-			// FPC-specific syntax, e.g. procedure myproc; [public; alias:'bla'; cdecl];
-			...enable_if(fpc, seq('[', delimited(field('attribute', choice($.procAttribute)), ';'), ']', ';'))
+			seq(field('attribute', $.procAttribute), ';')
 		)/*)*/,
 
 		procAttribute:   $ => choice(
-			$.kStatic, $.kVirtual, $.kDynamic, $.kAbstract, $.kOverride,
-			$.kOverload, $.kReintroduce, $.kInline, $.kStdcall,
-			$.kCdecl, $.kPascal, $.kRegister, $.kSafecall, $.kAssembler,
-			$.kNoreturn, $.kLocal,  $.kFar, $.kNear,
-			$.kDefault, $.kNodefault, $.kDeprecated, $.kExperimental,
+            $.kVirtual, $.kAbstract, $.kOverride,
+			$.kOverload, $.kReintroduce,
 			// PascalABC.NET: extensionmethod
 			$.kExtensionmethod,
 
@@ -1806,12 +1778,10 @@ module.exports = grammar({
 				$.kSoftfloat, $.kMs_abi_default, $.kMs_abi_cdecl,
 				$.kSaveregisters, $.kSysv_abi_default, $.kSysv_abi_cdecl,
 				$.kVectorcall, $.kVarargs, $.kWinapi,
-				...enable_if(public_name, $.kPublic),
 				seq(
 					choice(
 						$.kExport,
-						seq($.kAlias, ':'),
-						...enable_if(public_name, seq($.kPublic, $.kName)),
+						seq($.kAlias, ':')
 					),
 					$._expr
 				)
