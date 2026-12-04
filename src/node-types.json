@@ -1877,16 +1877,6 @@
     "type": "declConst",
     "named": true,
     "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "procAttribute",
-            "named": true
-          }
-        ]
-      },
       "defaultValue": {
         "multiple": false,
         "required": true,
@@ -1917,16 +1907,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "rttiAttributes",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -1939,10 +1919,6 @@
       "types": [
         {
           "type": "declConst",
-          "named": true
-        },
-        {
-          "type": "kClass",
           "named": true
         },
         {
@@ -3947,16 +3923,6 @@
     "type": "declType",
     "named": true,
     "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "procAttribute",
-            "named": true
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
@@ -4011,10 +3977,6 @@
           "named": true
         },
         {
-          "type": "kGeneric",
-          "named": true
-        },
-        {
           "type": "rttiAttributes",
           "named": true
         }
@@ -4063,16 +4025,6 @@
     "type": "declVar",
     "named": true,
     "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "procAttribute",
-            "named": true
-          }
-        ]
-      },
       "defaultValue": {
         "multiple": false,
         "required": false,
@@ -4259,163 +4211,11 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
-          "type": "exprAmpersandCall",
-          "named": true
-        },
-        {
-          "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
-          "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
-          "named": true
-        },
-        {
-          "type": "exprDot",
-          "named": true
-        },
-        {
-          "type": "exprExit",
-          "named": true
-        },
-        {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
-          "named": true
-        },
-        {
-          "type": "exprNullDot",
-          "named": true
-        },
-        {
-          "type": "exprNullSubscript",
-          "named": true
-        },
-        {
-          "type": "exprParens",
-          "named": true
-        },
-        {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
-          "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprTpl",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
-          "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "inherited",
-          "named": true
-        },
-        {
-          "type": "kAbsolute",
-          "named": true
-        },
-        {
           "type": "kAssign",
-          "named": true
-        },
-        {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kSpecialize",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
-          "named": true
-        },
-        {
-          "type": "procExternal",
-          "named": true
-        },
-        {
-          "type": "rttiAttributes",
           "named": true
         }
       ]
@@ -4686,14 +4486,6 @@
         },
         {
           "type": "declVarTuple",
-          "named": true
-        },
-        {
-          "type": "kClass",
-          "named": true
-        },
-        {
-          "type": "kThreadvar",
           "named": true
         },
         {
@@ -21972,10 +21764,6 @@
     "named": true
   },
   {
-    "type": "kAbsolute",
-    "named": true
-  },
-  {
     "type": "kAbstract",
     "named": true
   },
@@ -22533,10 +22321,6 @@
   },
   {
     "type": "kThen",
-    "named": true
-  },
-  {
-    "type": "kThreadvar",
     "named": true
   },
   {

@@ -345,11 +345,7 @@ module.exports = grammar({
 	],
 
 	conflicts: $ => [
-		// RTTI attributes clash with fpc declaration hints syntax since both
-		// are surrounded by brackets.
-		...enable_if(rtti,
-			[ $.declProcFwd ], [ $.declVars], [ $.declConsts ], [ $.declTypes]
-		),
+
 		// `procedure (` could be a declaration of an anonymous procedure or
 		// the call of a function named "procedure" (which doesn't actually
 		// make sense, but for Treesitter it does), so we need another conflict
@@ -1356,20 +1352,19 @@ module.exports = grammar({
 		usesItem:        $ => seq($.moduleName, optional(seq($.kIn, $.literalString))),
 		declExports:     $ => seq($.kExports, delimited($.declExport), ';'),
 
-		declTypes:       $ => seq(
+		declTypes:       $ => prec.right(seq(
 			$.kType,
-			repeat($.declType)
-		),
+			repeat1($.declType)
+		)),
 
-		declVars:        $ => seq(
-			optional($.kClass),
-			choice($.kVar, $.kThreadvar),
-			repeat(choice(
+		declVars:        $ => prec.right(seq(
+			$.kVar,
+			repeat1(choice(
 				$.declVar,
 				// PascalABC.NET: var (width,height) := (1024,768); в секции var
 				$.declVarTuple,
 			))
-		),
+		)),
 
 		// PascalABC.NET: кортежное объявление в секции var
 		declVarTuple:    $ => seq(
@@ -1379,17 +1374,15 @@ module.exports = grammar({
 			';'
 		),
 
-		declConsts:      $ => seq(
-			optional($.kClass),
+		declConsts:      $ => prec.right(seq(
 			choice($.kConst, $.kResourcestring),
-			repeat($.declConst),
-		),
+			repeat1($.declConst),
+		)),
 
 		// Declarations
 
 		declType:        $ => seq(
 			...enable_if(rtti, optional($.rttiAttributes)),
-			...enable_if(fpc, optional($.kGeneric)),
 			field('name', $._genericName), $.kEq,
 			field('type',
 				choice(
@@ -1400,8 +1393,7 @@ module.exports = grammar({
 					$.declHelper,
 				)
 			),
-			';',
-			repeat($._procAttribute)
+			';'
 		),
 
 		declProc:        $ => seq(
@@ -1412,36 +1404,30 @@ module.exports = grammar({
 		declVar:         $ => choice(
 			// Стандартное: name: Type [:= value];
 			seq(
-				...enable_if(rtti, optional($.rttiAttributes)),
 				field('name', delimited1($.identifier)),
 				':',
 				field('type', $.type),
 				optional(choice(
-					seq($.kAbsolute, $._ref),
 					field('defaultValue', $.defaultValue),
 					// PascalABC.NET: var f: real->real := x -> expr
 					seq($.kAssign, field('initValue', $._expr)),
 				)),
-				';',
-				repeat(choice($._procAttribute, $.procExternal))
+				';'
 			),
 			// PascalABC.NET: var name := expr; (без типа, автовывод)
 			seq(
-				...enable_if(rtti, optional($.rttiAttributes)),
 				field('name', $.identifier),
 				$.kAssign,
 				field('initValue', $._expr),
 				';'
-			),
+			)
 		),
 
 		declConst:       $ => seq(
-			...enable_if(rtti, optional($.rttiAttributes)),
 			field('name', $.identifier),
 			optional(seq(':', field('type', $.type))),
 			field('defaultValue', $.defaultValue),
-			';',
-			repeat($._procAttribute)
+			';'
 		),
 
 		declLabels:      $ => seq($.kLabel, delimited1($.declLabel), ';'),
