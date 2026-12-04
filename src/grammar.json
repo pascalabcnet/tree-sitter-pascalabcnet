@@ -7207,200 +7207,54 @@
       ]
     },
     "type": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SEQ",
+          "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "typeref"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declMetaClass"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declEnum"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSet"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declArray"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declFile"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declString"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declProcRef"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSequence"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "typerefFunc"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSubrange"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": "\\{\\$if[^}]*\\}",
-                "flags": "i"
-              },
-              "named": true,
-              "value": "pp"
+              "type": "SYMBOL",
+              "name": "typeref"
             },
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "typeref"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declMetaClass"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declEnum"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSet"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declArray"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declFile"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declString"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declProcRef"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSequence"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "typerefFunc"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSubrange"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "declMetaClass"
             },
             {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "\\{\\$else[^}]*\\}",
-                      "flags": "i"
-                    },
-                    "named": true,
-                    "value": "pp"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "typeref"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declMetaClass"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declEnum"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declSet"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declArray"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declFile"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declString"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declProcRef"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declSequence"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "typerefFunc"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declSubrange"
-                      }
-                    ]
-                  }
-                ]
-              }
+              "type": "SYMBOL",
+              "name": "declEnum"
             },
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": "\\{\\$end[^}]*\\}",
-                "flags": "i"
-              },
-              "named": true,
-              "value": "pp"
+              "type": "SYMBOL",
+              "name": "declSet"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declArray"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declFile"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declString"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declProcRef"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declSequence"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "typerefFunc"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declSubrange"
             }
           ]
         }
@@ -7484,34 +7338,8 @@
       ]
     },
     "typeref": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_typeref"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kDeprecated"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_expr"
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
+      "type": "SYMBOL",
+      "name": "_typeref"
     },
     "_typeref": {
       "type": "CHOICE",
@@ -8882,212 +8710,52 @@
           }
         },
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "local",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_definitions"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
+              "type": "FIELD",
+              "name": "local",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_definitions"
+                  },
+                  {
+                    "type": "BLANK"
                   }
-                },
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "blockTr"
-                        },
-                        "named": true,
-                        "value": "block"
-                      },
-                      {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "kAssign"
-                          },
-                          {
-                            "type": "FIELD",
-                            "name": "shortBody",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_expr"
-                            }
-                          },
-                          {
-                            "type": "STRING",
-                            "value": ";"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": ";"
-                }
-              ]
+                ]
+              }
             },
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "PATTERN",
-                    "value": "\\{\\$if[^}]*\\}",
-                    "flags": "i"
+              "type": "FIELD",
+              "name": "body",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "blockTr"
+                    },
+                    "named": true,
+                    "value": "block"
                   },
-                  "named": true,
-                  "value": "pp"
-                },
-                {
-                  "type": "FIELD",
-                  "name": "local",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_definitions"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "blockTr"
-                        },
-                        "named": true,
-                        "value": "block"
-                      },
-                      {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "kAssign"
-                          },
-                          {
-                            "type": "FIELD",
-                            "name": "shortBody",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_expr"
-                            }
-                          },
-                          {
-                            "type": "STRING",
-                            "value": ";"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": ";"
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
+                  {
                     "type": "SEQ",
                     "members": [
                       {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "PATTERN",
-                          "value": "\\{\\$else[^}]*\\}",
-                          "flags": "i"
-                        },
-                        "named": true,
-                        "value": "pp"
+                        "type": "SYMBOL",
+                        "name": "kAssign"
                       },
                       {
                         "type": "FIELD",
-                        "name": "local",
+                        "name": "shortBody",
                         "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_definitions"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "type": "FIELD",
-                        "name": "body",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "SYMBOL",
-                                "name": "blockTr"
-                              },
-                              "named": true,
-                              "value": "block"
-                            },
-                            {
-                              "type": "SEQ",
-                              "members": [
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "kAssign"
-                                },
-                                {
-                                  "type": "FIELD",
-                                  "name": "shortBody",
-                                  "content": {
-                                    "type": "SYMBOL",
-                                    "name": "_expr"
-                                  }
-                                },
-                                {
-                                  "type": "STRING",
-                                  "value": ";"
-                                }
-                              ]
-                            }
-                          ]
+                          "type": "SYMBOL",
+                          "name": "_expr"
                         }
                       },
                       {
@@ -9096,18 +8764,12 @@
                       }
                     ]
                   }
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "PATTERN",
-                    "value": "\\{\\$end[^}]*\\}",
-                    "flags": "i"
-                  },
-                  "named": true,
-                  "value": "pp"
-                }
-              ]
+                ]
+              }
+            },
+            {
+              "type": "STRING",
+              "value": ";"
             }
           ]
         }
@@ -10577,27 +10239,6 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kReference"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "kTo"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
                 "type": "SYMBOL",
                 "name": "kProcedure"
               },
@@ -10647,27 +10288,6 @@
                 "type": "BLANK"
               }
             ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kOf"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "kObject"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
           }
         ]
       }
@@ -10709,22 +10329,6 @@
             {
               "type": "SYMBOL",
               "name": "kRecord"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kObject"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kObjcclass"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kObjccategory"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kObjcprotocol"
             }
           ]
         },
@@ -10828,29 +10432,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kPacked"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kInterface"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kDispInterface"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "kInterface"
         },
         {
           "type": "FIELD",
@@ -10915,22 +10498,6 @@
                     "value": ")"
                   }
                 ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "guid",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "guid"
               },
               {
                 "type": "BLANK"
@@ -11060,27 +10627,6 @@
         }
       ]
     },
-    "guid": {
-      "type": "PREC",
-      "value": 1,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "["
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_ref"
-          },
-          {
-            "type": "STRING",
-            "value": "]"
-          }
-        ]
-      }
-    },
     "_declClass": {
       "type": "SEQ",
       "members": [
@@ -11149,21 +10695,8 @@
           ]
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_visibility"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kRequired"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kOptional"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_visibility"
         },
         {
           "type": "CHOICE",
@@ -11527,23 +11060,6 @@
           "content": {
             "type": "CHOICE",
             "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "kDispId"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "dispid",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_expr"
-                    }
-                  }
-                ]
-              },
               {
                 "type": "SEQ",
                 "members": [
@@ -12817,28 +12333,19 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "CHOICE",
+                    "type": "SEQ",
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "defaultValue"
+                        "name": "kAssign"
                       },
                       {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "kAssign"
-                          },
-                          {
-                            "type": "FIELD",
-                            "name": "initValue",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_expr"
-                            }
-                          }
-                        ]
+                        "type": "FIELD",
+                        "name": "initValue",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_expr"
+                        }
                       }
                     ]
                   },
@@ -12900,23 +12407,6 @@
         {
           "type": "SYMBOL",
           "name": "kExtensionmethod"
-        },
-        {
-          "type": "FIELD",
-          "name": "dispid",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "kDispId"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_expr"
-              }
-            ]
-          }
         }
       ]
     },
@@ -13045,18 +12535,6 @@
                   "name": "_expr"
                 }
               ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "kDelayed"
             },
             {
               "type": "BLANK"
@@ -13403,29 +12881,9 @@
       "value": "class",
       "flags": "i"
     },
-    "kObject": {
-      "type": "PATTERN",
-      "value": "object",
-      "flags": "i"
-    },
     "kRecord": {
       "type": "PATTERN",
       "value": "record",
-      "flags": "i"
-    },
-    "kObjcclass": {
-      "type": "PATTERN",
-      "value": "objcclass",
-      "flags": "i"
-    },
-    "kObjccategory": {
-      "type": "PATTERN",
-      "value": "objccategory",
-      "flags": "i"
-    },
-    "kObjcprotocol": {
-      "type": "PATTERN",
-      "value": "objcprotocol",
       "flags": "i"
     },
     "kArray": {
@@ -13990,11 +13448,6 @@
       "value": "alias",
       "flags": "i"
     },
-    "kDelayed": {
-      "type": "PATTERN",
-      "value": "delayed",
-      "flags": "i"
-    },
     "kNil": {
       "type": "PATTERN",
       "value": "nil",
@@ -14230,10 +13683,6 @@
       "lambdaAbc",
       "exprParens",
       "_initializer"
-    ],
-    [
-      "_ref",
-      "lambdaAbc"
     ],
     [
       "_ref",

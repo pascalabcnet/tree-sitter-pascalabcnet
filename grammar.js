@@ -1,11 +1,7 @@
 // Feature flags
 
-// Support delphi-specific features.
-const delphi      = true;
-// Support FPC PasCocoa extensions (for objective c interopability)
-const objc        = true;
-// Try to support preprocessor better.
-const use_pp      = true;
+// Try to support preprocessor better - отключили для PascalABC.NET.
+const use_pp      = false;
 
 // Helpers
 
@@ -92,11 +88,6 @@ function pp($, ...rule) {
 // Return the trailing equivalent of a rule, aliased to the non-trailing version.
 const tr = ($,rule) =>
 	rule[0] == '_' ? $[rule+'Tr'] : alias($[rule+'Tr'], $[rule])
-
-
-function enable_if(cond, ...args) {
-	return cond ? args : [];
-}
 
 // Generate rules for trailing & non-trailing statements
 function statements(trailing) {
@@ -334,8 +325,6 @@ module.exports = grammar({
 		[$.matchPatternCollection, $.exprBrackets],
 		// PascalABC.NET: лямбды — cover grammar конфликты
 		[$.lambdaAbc, $.exprParens, $._initializer],
-		// lambda body с lambdaArrow: identifier может быть _ref или начало lambdaAbc
-		[$._ref, $.lambdaAbc],
 		// Паттерн типа: identifier — конфликт с _ref
 		[$._ref, $.matchPatternType],
 		// Паттерн диапазона vs exprRange
@@ -566,7 +555,7 @@ module.exports = grammar({
 			$.exprRange,
 			// PascalABC.NET: exit / exit(value)
 			$.exprExit,
-			// Delphi: record constant (Name: 'Иванов'; Age: 20)
+			// Delphi/PascalABC.NET: record constant (Name: 'Иванов'; Age: 20)
 			$.exprRecordConst,
 			// PascalABC.NET: короткие лямбды x->expr, (x,y)->expr, ()->expr
 			$.lambdaAbc
@@ -620,7 +609,7 @@ module.exports = grammar({
 			field('else', $._expr)
 		)),
 
-		// Delphi: record constant — (Name: 'Иванов'; Age: 20; Weight: 64)
+		// Delphi/PascalABC.NET: record constant — (Name: 'Иванов'; Age: 20; Weight: 64)
 		exprRecordConst: $ => seq(
 			'(',
 			$.recordConstField,
@@ -1003,10 +992,7 @@ module.exports = grammar({
 		// PascalABC.NET: () как пустой тип (void/unit) в функциональных типах
 		typerefVoid:     $ => seq('(', ')'),
 
-		typeref:         $ => seq(
-			$._typeref,
-			...enable_if(delphi, optional(seq($.kDeprecated, $._expr))),
-		),
+		typeref:         $ => $._typeref,
 
 		_typeref:        $ => choice(
 			$.identifier, $.typerefDot,
@@ -1275,7 +1261,7 @@ module.exports = grammar({
 
 		// Declaration sections
 
-		// FPC/Delphi: uses Unit1, Unit2 in '..\path\Unit2.pas';
+		// FPC/Delphi/PascalABC.NET: uses Unit1, Unit2 in '..\path\Unit2.pas';
 		declUses:        $ => seq($.kUses, delimited($.usesItem), ';'),
 		usesItem:        $ => seq($.moduleName, optional(seq($.kIn, $.literalString))),
 		declExports:     $ => seq($.kExports, delimited($.declExport), ';'),
@@ -1386,14 +1372,12 @@ module.exports = grammar({
 		)),
 
 		declProcRef:     $ => prec.right(1,seq(
-			optional(seq($.kReference, $.kTo)),
 			choice($.kProcedure, $.kFunction),
 			field('args', optional($.declArgs)),
 			optional(seq(
 				':',
 				field('type', $.typeref),
-			)),
-			optional(seq($.kOf, $.kObject))
+			))
 		)),
 
 		declMetaClass:   $ => seq($.kClass, $.kOf, $.typeref),
@@ -1402,10 +1386,8 @@ module.exports = grammar({
 			// PascalABC.NET атрибуты класса
 			repeat($._classAttribute),
 			choice(
-				$.kClass, $.kRecord, $.kObject,
-				...enable_if(objc,
-					$.kObjcclass, $.kObjccategory, $.kObjcprotocol
-				)
+				$.kClass, 
+				$.kRecord
 			),
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			// PascalABC.NET: where T: constraint
@@ -1414,13 +1396,8 @@ module.exports = grammar({
 		),
 
 		declIntf:        $ => seq(
-			optional($.kPacked),
-			choice(
-				$.kInterface,
-				...enable_if(delphi, $.kDispInterface)
-			),
+			$.kInterface,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
-			field('guid', optional($.guid)),
 			optional($._declClass)
 		),
 
@@ -1433,8 +1410,6 @@ module.exports = grammar({
 
 		// Stuff for class/record/interface declarations
 
-		guid:            $ => prec(1,seq('[', $._ref, ']')),
-
 		_declClass:      $ => seq(
 			optional($._declFields),
 			optional($._classDeclarations),
@@ -1445,7 +1420,7 @@ module.exports = grammar({
 
 		declSection:     $ => seq(
 			optional($.kStrict),
-			choice($._visibility, ...enable_if(objc, $.kRequired, $.kOptional)),
+			$._visibility,
 			optional($._declFields),
 			optional($._classDeclarations)
 		),
@@ -1500,7 +1475,6 @@ module.exports = grammar({
 			// ABCPascal.y: optional_property_initialization — auto property X: T := value
 			optional(seq($.kAssign, field('initValue', $._expr))),
 			repeat(choice(
-				...enable_if(delphi, seq($.kDispId, field('dispid', $._expr))),
 				// ABCPascal.y: read optional_read_expr — геттер-выражение
 				// (wrappee.Count, 2, T(object(2)), a[i, j])
 				seq($.kRead, field('getter', optional($._expr))),
@@ -1651,11 +1625,9 @@ module.exports = grammar({
 				field('name', delimited1($.identifier)), ':',
 				field('type', $.type),
 				// PascalABC.NET: значение по умолчанию через := (depth: integer := 0)
-				// Delphi: значение по умолчанию через = (depth: integer = 0)
-				field('defaultValue', optional(choice(
-					$.defaultValue,
+				field('defaultValue', optional(
 					seq($.kAssign, field('initValue', $._expr))
-				)))
+				))
 			),
 		),
 
@@ -1668,10 +1640,7 @@ module.exports = grammar({
 		procAttribute:   $ => choice(
             $.kVirtual, $.kAbstract, $.kOverride,
 			$.kOverload, $.kReintroduce,
-			// PascalABC.NET: extensionmethod
-			$.kExtensionmethod,
-
-			...enable_if(delphi, field('dispid', seq($.kDispId, $._expr))),
+			$.kExtensionmethod
 		),
 
 		rttiAttributes:  $ => repeat1(seq(
@@ -1683,7 +1652,6 @@ module.exports = grammar({
 			$.kExternal,
 			optional($._expr),
 			optional(seq(choice($.kName, $.kIndex), $._expr)),
-			...enable_if(delphi, optional($.kDelayed)),
 			';'
 		),
 
@@ -1748,11 +1716,7 @@ module.exports = grammar({
 
 		kClass:            $ => /class/i,
 		kInterface:        $ => /interface/i,
-		kObject:           $ => /object/i,
 		kRecord:           $ => /record/i,
-		kObjcclass:        $ => /objcclass/i,
-		kObjccategory:     $ => /objccategory/i,
-		kObjcprotocol:     $ => /objcprotocol/i,
 		kArray:            $ => /array/i,
 		kFile:             $ => /file/i,
 		kString:           $ => /string/i,
@@ -1877,8 +1841,6 @@ module.exports = grammar({
 		kVarargs:          $ => /varargs/i,
 		kWinapi:           $ => /winapi/i,
 		kAlias:            $ => /alias/i,
-		// Delphi
-		kDelayed:          $ => /delayed/i,
 
 		kNil:              $ => /nil/i,
 		kTrue:             $ => /true/i,
