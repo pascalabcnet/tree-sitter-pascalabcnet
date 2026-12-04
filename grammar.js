@@ -356,52 +356,23 @@ module.exports = grammar({
 		// PascalABC.NET: [...] в match может быть паттерном коллекции или exprBrackets
 		[$.matchPatternCollection, $.exprBrackets],
 		// PascalABC.NET: лямбды — cover grammar конфликты
-		[$.lambdaAbc, $.exprBinary],
-		[$.lambdaAbc, $.exprRange],
-		// (x,y)->: GLR должен держать lambdaAbc и exprTuple одновременно
-		[$.lambdaAbc, $.exprTuple],
-		[$.lambdaAbc, $.exprTuple, $.exprParens],
-		[$.lambdaAbc, $.exprTuple, $.exprCall],
-		[$.lambdaAbc, $.exprParens],
 		[$.lambdaAbc, $.exprParens, $._initializer],
 		// lambda body с lambdaArrow: identifier может быть _ref или начало lambdaAbc
 		[$._ref, $.lambdaAbc],
-		[$._ref, $.recInitializerField],
-		// PascalABC.NET: кортежное присваивание
-		// (a,b) := ... — tupleTarget vs exprTuple
-		[$.tupleTarget, $.exprTuple],
-		// var (a,b) := ... — varTupleTarget vs varAssignDef (оба начинаются с kVar)
-		[$.varTupleTarget, $.varAssignDef],
-		// Две ветки matchArm начинаются одинаково (identifier ':' ...)
-		[$.matchArm],
 		// Паттерн типа: identifier — конфликт с _ref
 		[$._ref, $.matchPatternType],
 		// Паттерн диапазона vs exprRange
 		[$.matchPatternRange, $.exprRange],
 		// PascalABC.NET: if внутри выражения vs if-statement
-		[$.exprIfThen, $.ifElse],
-		[$.exprIfThen, $.if],
 		[$.exprIfThen, $.statementTr],
-		[$.lambda, $.exprRange],
 		[$.lambda, $.exprBinary],
 		[$.exprRange, $.range],
 		[$._genericName, $._typeref],
 		[$.defProc, $._declClass],
-		// auto перед class/record — kAuto может быть идентификатором или модификатором
-		[$.declClass],
-		[$.simpleUnit, $.blockTr],
-		[$.bareProgram, $.blockTr],
 		// exprNew: new T[n](...) — '(' может быть инициализатором или следующим exprCall
 		[$.exprNew],
-		[$.bareProgram, $._definitions],
-		[$.tupleTypeRef, $.exprParens],
-		[$.tupleTypeRef, $.exprTuple],
-		[$.defProcShort, $._declProc],
-		[$.defProcShort, $.defProc],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
-		// implementation: begin может начинать _definitions или init statements
-		[$.implementation, $._definitions],
 		[$.implementation, $.blockTr],
 		// lambdaAbc body: begin...end может быть block (from _statement) или blockTr
 		[$.block, $.blockTr],

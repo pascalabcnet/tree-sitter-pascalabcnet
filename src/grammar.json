@@ -14627,53 +14627,12 @@
     ],
     [
       "lambdaAbc",
-      "exprBinary"
-    ],
-    [
-      "lambdaAbc",
-      "exprRange"
-    ],
-    [
-      "lambdaAbc",
-      "exprTuple"
-    ],
-    [
-      "lambdaAbc",
-      "exprTuple",
-      "exprParens"
-    ],
-    [
-      "lambdaAbc",
-      "exprTuple",
-      "exprCall"
-    ],
-    [
-      "lambdaAbc",
-      "exprParens"
-    ],
-    [
-      "lambdaAbc",
       "exprParens",
       "_initializer"
     ],
     [
       "_ref",
       "lambdaAbc"
-    ],
-    [
-      "_ref",
-      "recInitializerField"
-    ],
-    [
-      "tupleTarget",
-      "exprTuple"
-    ],
-    [
-      "varTupleTarget",
-      "varAssignDef"
-    ],
-    [
-      "matchArm"
     ],
     [
       "_ref",
@@ -14685,19 +14644,7 @@
     ],
     [
       "exprIfThen",
-      "ifElse"
-    ],
-    [
-      "exprIfThen",
-      "if"
-    ],
-    [
-      "exprIfThen",
       "statementTr"
-    ],
-    [
-      "lambda",
-      "exprRange"
     ],
     [
       "lambda",
@@ -14716,46 +14663,11 @@
       "_declClass"
     ],
     [
-      "declClass"
-    ],
-    [
-      "simpleUnit",
-      "blockTr"
-    ],
-    [
-      "bareProgram",
-      "blockTr"
-    ],
-    [
       "exprNew"
-    ],
-    [
-      "bareProgram",
-      "_definitions"
-    ],
-    [
-      "tupleTypeRef",
-      "exprParens"
-    ],
-    [
-      "tupleTypeRef",
-      "exprTuple"
-    ],
-    [
-      "defProcShort",
-      "_declProc"
-    ],
-    [
-      "defProcShort",
-      "defProc"
     ],
     [
       "_typeref",
       "declEnumValue"
-    ],
-    [
-      "implementation",
-      "_definitions"
     ],
     [
       "implementation",
