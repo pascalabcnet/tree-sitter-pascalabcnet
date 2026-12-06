@@ -123,24 +123,23 @@ function statements(trailing) {
 
 		[rn('for'),         $ => seq(
 			$.kFor,
-			field('start', choice(
-				$.assignment,
-				// PascalABC.NET: for var i := 1 to 10 do
+			field('start',
+				// PascalABC.NET: for var i: integer := 1 to 10 do
 				// prec(1) — чтобы for var i выигрывал у varAssignDef как statement
-				prec(1, seq($.kVar, field('varName', $.identifier), $.kAssign, field('varStart', $._expr))),
-				// PascalABC.NET: for var i in 1..10 do / for i in arr do
 				prec(1, seq(
-					optional($.kVar),
-					field('iterator', $.identifier),
-					$.kIn,
-					field('iterable', $._expr)
-				))
-			)),
-			optional(seq(
+							optional($.kVar),
+							field('varName', $.identifier),
+							optional(seq(':', field('varType', $.typeref))),
+							$.kAssign, 
+							field('varStart', $._expr)
+						)
+					)
+			),
+			seq(
 				choice($.kTo, $.kDownto),
 				field('end', $._expr),
 				optional(seq($.kStep, field('step', $._expr)))
-			)),
+			),
 			$.kDo,
 			field('body', lastStatement($))
 		)],

@@ -743,93 +743,9 @@
           "type": "FIELD",
           "name": "start",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "assignment"
-              },
-              {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kVar"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "varName",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier"
-                      }
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kAssign"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "varStart",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_expr"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "kVar"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "iterator",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier"
-                      }
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kIn"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "iterable",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_expr"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
+            "type": "PREC",
+            "value": 1,
+            "content": {
               "type": "SEQ",
               "members": [
                 {
@@ -837,20 +753,19 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "kTo"
+                      "name": "kVar"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "kDownto"
+                      "type": "BLANK"
                     }
                   ]
                 },
                 {
                   "type": "FIELD",
-                  "name": "end",
+                  "name": "varName",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_expr"
+                    "name": "identifier"
                   }
                 },
                 {
@@ -860,15 +775,15 @@
                       "type": "SEQ",
                       "members": [
                         {
-                          "type": "SYMBOL",
-                          "name": "kStep"
+                          "type": "STRING",
+                          "value": ":"
                         },
                         {
                           "type": "FIELD",
-                          "name": "step",
+                          "name": "varType",
                           "content": {
                             "type": "SYMBOL",
-                            "name": "_expr"
+                            "name": "typeref"
                           }
                         }
                       ]
@@ -877,11 +792,71 @@
                       "type": "BLANK"
                     }
                   ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kAssign"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "varStart",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kTo"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kDownto"
                 }
               ]
             },
             {
-              "type": "BLANK"
+              "type": "FIELD",
+              "name": "end",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_expr"
+              }
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kStep"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "step",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
         },
@@ -2151,93 +2126,9 @@
           "type": "FIELD",
           "name": "start",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "assignment"
-              },
-              {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "kVar"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "varName",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier"
-                      }
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kAssign"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "varStart",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_expr"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "kVar"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "iterator",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier"
-                      }
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kIn"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "iterable",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_expr"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
+            "type": "PREC",
+            "value": 1,
+            "content": {
               "type": "SEQ",
               "members": [
                 {
@@ -2245,20 +2136,19 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "kTo"
+                      "name": "kVar"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "kDownto"
+                      "type": "BLANK"
                     }
                   ]
                 },
                 {
                   "type": "FIELD",
-                  "name": "end",
+                  "name": "varName",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_expr"
+                    "name": "identifier"
                   }
                 },
                 {
@@ -2268,15 +2158,15 @@
                       "type": "SEQ",
                       "members": [
                         {
-                          "type": "SYMBOL",
-                          "name": "kStep"
+                          "type": "STRING",
+                          "value": ":"
                         },
                         {
                           "type": "FIELD",
-                          "name": "step",
+                          "name": "varType",
                           "content": {
                             "type": "SYMBOL",
-                            "name": "_expr"
+                            "name": "typeref"
                           }
                         }
                       ]
@@ -2285,11 +2175,71 @@
                       "type": "BLANK"
                     }
                   ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kAssign"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "varStart",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kTo"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kDownto"
                 }
               ]
             },
             {
-              "type": "BLANK"
+              "type": "FIELD",
+              "name": "end",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_expr"
+              }
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kStep"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "step",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
         },

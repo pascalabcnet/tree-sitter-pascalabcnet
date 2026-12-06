@@ -13,12 +13,12 @@ end.
 диапазон в цикле
 ================================================================================
 begin
-  for i := 1..10 do Print(i);
+  foreach var i in 1..10 do Print(i);
 end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (for (kFor) start: (assignment lhs: (identifier) operator: (kAssign) rhs: (exprRange from: (literalNumber) to: (literalNumber))) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (exprRange from: (literalNumber) to: (literalNumber)) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
 
 ================================================================================
 null-safe доступ (a?.b)
