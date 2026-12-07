@@ -7,7 +7,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(ERROR (kBegin) (identifier) (kAssign) (kProcedure) (lambdaDeclArgs (identifier)) (lambdaArrow) (kIf) (kTrue) (kThen) (exprCall entity: (identifier) args: (exprArgs (identifier))) (ERROR (kEnd)) (kDot))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambda (kProcedure) args: (lambdaDeclArgs (identifier)) (lambdaArrow) body: (if (kIf) condition: (kTrue) (kThen) then: (exprCall entity: (identifier) args: (exprArgs (identifier)))))) (kEnd)) (kEndDot)))
 
 ================================================================================
 лямбда в вызове (TestSuite: anonymous_class_generic_lambda.pas)
@@ -18,7 +18,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (statement (exprCall entity: (identifier) args: (exprArgs (lambdaAbc args: (identifier) (lambdaArrow) body: (exprDot lhs: (exprDot lhs: (exprParens (exprNewAnon (kNew) (kClass) fieldName: (identifier) (kAssign) fieldValue: (identifier))) operator: (kDot) rhs: (identifier)) operator: (kDot) rhs: (identifier)))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (exprCall entity: (identifier) args: (exprArgs (lambdaAbc args: (identifier) (lambdaArrow) body: (exprDot lhs: (exprDot lhs: (exprParens (exprNewAnon (kNew) (kClass) fieldName: (identifier) (kAssign) fieldValue: (identifier))) operator: (kDot) rhs: (identifier)) operator: (kDot) rhs: (identifier))))) (kEnd)) (kEndDot)))
 
 ================================================================================
 лямбда с несколькими параметрами
@@ -29,7 +29,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) args: (identifier) (lambdaArrow) body: (statement (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) args: (identifier) (lambdaArrow) body: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 лямбда без параметров
@@ -40,7 +40,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc (lambdaArrow) body: (statement (literalNumber)))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc (lambdaArrow) body: (literalNumber))) (kEnd)) (kEndDot)))
 
 ================================================================================
 лямбда с юникодной стрелкой
@@ -51,7 +51,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) (lambdaArrow) body: (statement (exprBinary lhs: (identifier) operator: (kMul) rhs: (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (identifier) (lambdaArrow) body: (exprBinary lhs: (identifier) operator: (kMul) rhs: (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 лямбда с блоком
@@ -62,7 +62,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambda (kFunction) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) body: (lambdaArrow) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (literalNumber))) (kEnd)))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambda (kFunction) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) (lambdaArrow) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (literalNumber))) (kEnd)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 функциональный тип T1->T2 (TestSuite: anonymous_class_generic_lambda.pas)

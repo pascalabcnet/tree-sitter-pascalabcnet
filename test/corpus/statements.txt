@@ -7,7 +7,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (ifElse (kIf) condition: (exprBinary lhs: (identifier) operator: (kGt) rhs: (literalNumber)) (kThen) then: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kElse) else: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (ifElse (kIf) condition: (exprBinary lhs: (identifier) operator: (kGt) rhs: (literalNumber)) (kThen) then: (exprCall entity: (identifier) args: (exprArgs (literalNumber))) (kElse) else: (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 while / repeat
@@ -34,7 +34,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (case (kCase) (identifier) (kOf) (caseCase label: (caseLabel (literalNumber)) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (caseCase label: (caseLabel (literalNumber) (literalNumber)) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber))))) (kElse) (statement (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kEnd)) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (case (kCase) (identifier) (kOf) (caseCase label: (caseLabel (literalNumber)) body: (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (caseCase label: (caseLabel (literalNumber) (literalNumber)) body: (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kElse) (exprCall entity: (identifier) args: (exprArgs (literalNumber))) (kEnd)) (kEnd)) (kEndDot)))
 
 ================================================================================
 foreach (TestSuite: class2.pas и др.)
@@ -45,7 +45,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (identifier) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (identifier) (kDo) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 foreach с типом переменной без var (TestSuite: DynArr1.pas, CompilationSamples/ArrayLib.pas)
@@ -57,7 +57,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (foreach (kForeach) varName: (identifier) varType: (typeref (identifier)) (kIn) iterable: (identifier) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (foreach (kForeach) varName: (identifier) varType: (typeref (identifier)) (kIn) iterable: (identifier) (kDo) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 match с деструкторами (TestSuite: intellisense_tests/match1.pas)
@@ -71,7 +71,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (statement (exprCall entity: (identifier) args: (exprArgs (literalString))))) (kEnd)) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (kEnd)) (kEnd)) (kEndDot)))
 
 ================================================================================
 is с деструктором Type(var x) — ИЗВЕСТНАЯ ДЫРА (TestSuite: Deconstructs3.pas, errors/err0292.pas)
@@ -84,7 +84,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (if (kIf) condition: (exprBinary lhs: (identifier) operator: (kIs) rhs: (exprCall entity: (identifier) args: (exprArgs (identifier) (ERROR (kName)) (identifier) (ERROR (identifier)) (legacyFormat (identifier))))) (kThen) then: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (ERROR (kIf) (exprIs lhs: (identifier) operator: (kIs) rhs: (identifier)) (varDef (kVar) (identifier) (identifier) (ERROR (identifier)) type: (type (typeref (identifier)))) (kThen)) (exprCall entity: (identifier) args: (exprArgs (identifier))) (kEnd)) (kEndDot)))
 
 ================================================================================
 new как вызов процедуры / идентификатор (TestSuite: pointers1.pas, Pointer3.pas)
@@ -98,4 +98,4 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (statement (exprCall entity: (identifier) args: (exprArgs (identifier)))) (statement (exprCall entity: (identifier) args: (exprArgs (identifier)))) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (exprCall entity: (identifier) args: (exprArgs (identifier))) (exprCall entity: (identifier) args: (exprArgs (identifier))) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))

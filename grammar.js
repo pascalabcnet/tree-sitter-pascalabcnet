@@ -3,6 +3,33 @@
 // Try to support preprocessor better - отключили для PascalABC.NET.
 const use_pp      = false;
 
+// Глобальная таблица приоритетов
+
+const PREC = {
+	// Инструкции и самые слабые конструкции
+	STMT_LOWEST: 0,    // простые инструкции (exprAsStatementTr)
+	EXPR_LOWEST: 0,    // x -> expr, if..then..else (тернарное выражение)
+	STMT_IF_ELSE: 2,   // if..then..else как инструкция (выше тернарного выражения)
+	STMT_COMPOUND: 3,  // repeat, try, case
+
+	// Выражения (от слабых к сильным)
+	EXPR_TERNARY: 5,        // cond ? a : b
+	EXPR_TUPLE: 8,          // (a, b)
+	EXPR_RANGE: 10,         // 1..10
+	EXPR_COMPARE: 20,       // =, <>, <, >, <=, >=, in, is, not in, ??
+	EXPR_ADD: 30,           // +, -, or, xor
+	EXPR_MUL: 40,           // *, /, div, mod, and, shl, shr, as
+	EXPR_UNARY: 50,         // not, +x, -x, @x, x^, **
+	EXPR_AWAIT: 55,         // await expr (выше + и *, но ниже . и ())
+	EXPR_NEW: 58,           // new T(args), new T[n], new class(...)
+	EXPR_POSTFIX: 60,       // ., ?., [], ?[], (), &<>, (expr), ^n
+
+	// Составные типы (выше EXPR_NEW и EXPR_COMPARE, чтобы List<T> и T? не рвались)
+	TYPE_SUBRANGE: 61,    
+	TYPE_COMPLEX: 62,  // typerefDot, typerefTpl, typerefPtr
+	TYPE_NULLABLE: 63, // typerefNullable (T?)
+};
+
 // Helpers
 
 const op = {
@@ -97,31 +124,37 @@ function statements(trailing) {
 	let semicolon     = trailing ? [] : [';'];
 
 	return Object.fromEntries([
-		[rn('if'),          $ => seq(
+
+		// правая ассоциативность для захвата ближайшего первого statement, если он есть
+		// В остальных statements то же самое
+		[rn('if'),          $ => prec.right(seq(
 			$.kIf, field('condition', $._expr), $.kThen,
 			field('then', lastStatement($))
-		)],
+		))],
 
-		[rn('ifElse'),      $ => prec.right(1, seq(
+		// Приоритет выше if на всякий случай, чтобы не было проблем с "dangling else"
+		// А также выше exprIfThen, чтобы при неоднозначности выбиралась управляющая инструкция, а не expr
+		[rn('ifElse'),      $ => prec.right(PREC.STMT_IF_ELSE, seq(
 			$.kIf, field('condition', $._expr), $.kThen,
-			field('then', optional(choice(tr($,'_statement'), $.if))),
+			field('then', optional(tr($,'_statement'))),
 			$.kElse,
 			field('else', lastStatement($))
 		))],
 
-		[rn('while'),       $ => seq(
+		[rn('while'),       $ => prec.right(seq(
 			$.kWhile, field('condition', $._expr), $.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
-		[rn('repeat'),      $ => prec(2,seq(
+		// 
+		[rn('repeat'),      $ => prec(PREC.STMT_COMPOUND, seq(
 			$.kRepeat,
 			field('body', optional(tr($,'statements'))),
 			$.kUntil, field('condition', $._expr),
 			...semicolon
 		))],
 
-		[rn('for'),         $ => seq(
+		[rn('for'),         $ => prec.right(seq(
 			$.kFor,
 			field('start',
 				// PascalABC.NET: for var i: integer := 1 to 10 do
@@ -142,9 +175,9 @@ function statements(trailing) {
 			),
 			$.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
-		[rn('foreach'),     $ => seq(
+		[rn('foreach'),     $ => prec.right(seq(
 			$.kForeach,
 			field('iterator', choice(
 				$._expr,
@@ -166,21 +199,21 @@ function statements(trailing) {
 			optional(seq($.kIndex, field('index', $.identifier))),
 			$.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
 		// PascalABC.NET: loop N do stmt — повторить stmt ровно N раз
-		[rn('loop'),        $ => seq(
+		[rn('loop'),        $ => prec.right(seq(
 			$.kLoop,
 			field('count', $._expr), $.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
 		// PascalABC.NET: lock obj do stmt — захват монитора (аналог C# lock)
-		[rn('lock'),        $ => seq(
+		[rn('lock'),        $ => prec.right(seq(
 			$.kLock,
 			field('expr', $._expr), $.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
 		// PascalABC.NET: yield expr — возврат значения из генератора
 		// yield sequence expr — возврат последовательности
@@ -219,7 +252,7 @@ function statements(trailing) {
 			optional($.exceptionElse)
 		)],
 
-		[rn('try'),         $ => prec(2,seq(
+		[rn('try'),         $ => prec(PREC.STMT_COMPOUND, seq(
 			$.kTry,
 			field('try', optional(tr($,'statements'))),
 			choice(
@@ -243,7 +276,7 @@ function statements(trailing) {
 			field('body', lastStatement($))
 		)],
 
-		[rn('case'),        $ => prec(2,seq(
+		[rn('case'),        $ => prec(PREC.STMT_COMPOUND, seq(
 			$.kCase, $._expr, $.kOf,
 			repeat($.caseCase),
 			optional(tr($,'caseCase')),
@@ -261,10 +294,10 @@ function statements(trailing) {
 			$.kEnd, ...semicolon
 		)],
 
-		[rn('with'),        $ => seq(
+		[rn('with'),        $ => prec.right(seq(
 			$.kWith, delimited1(field('entity', $._expr)), $.kDo,
 			field('body', lastStatement($))
-		)],
+		))],
 
 		[rn('raise'),       $ => seq(
 			$.kRaise,
@@ -272,16 +305,16 @@ function statements(trailing) {
 			...semicolon
 		)],
 
-		[rn('statement'),   $ => choice(
+		[rn('_exprAsStatement'),   $ => choice(
 			seq($._expr, ...semicolon),
 		)],
 
 		[rn('goto'),        $ => seq($.kGoto, $.identifier, ...semicolon)],
 
-		[rn('_nonEmptyStatement'), $ => choice(
+		[rn('_nonEmptyStatementWithoutBlock'), $ => choice(
 			seq($.assignment, ...semicolon),
 			seq($.varDef, ...semicolon),
-			alias($[rn('statement')], $.statement),
+			$[rn('_exprAsStatement')],
 			alias($[rn('if')],        $.if),
 			alias($[rn('ifElse')],    $.ifElse),
 			alias($[rn('while')],     $.while),
@@ -294,10 +327,14 @@ function statements(trailing) {
 			alias($[rn('match')],     $.match),
 			alias($[rn('try')],       $.try),
 			alias($[rn('case')],      $.case),
-			alias($[rn('block')],     $.block),
 			alias($[rn('with')],      $.with),
 			alias($[rn('raise')],     $.raise),
 			alias($[rn('goto')],      $.goto)
+		)],
+
+		[rn('_nonEmptyStatement'), $ => choice(
+			$[rn('_nonEmptyStatementWithoutBlock')],
+			alias($[rn('block')], $.block)
 		)],
 
 		[rn('_statement'), $ => choice(
@@ -326,23 +363,20 @@ module.exports = grammar({
 		[$.matchPatternCollection, $.exprBrackets],
 		// PascalABC.NET: лямбды — cover grammar конфликты
 		[$.lambdaAbc, $.exprParens, $._initializer],
+		[$.exprTuple, $.lambdaAbc, $._initializer],
+		// PascalABC.NET: if cond then expr else ... — парсер заранее не знает,
+		// является ли ветка then выражением (exprIfThen) или инструкцией (ifElse),
+		// поэтому GLR держит обе ветки до конца конструкции (иначе упадёт на else x := 1)
+		[$.exprIfThen, $._exprAsStatementTr],
 		// Паттерн типа: identifier — конфликт с _ref
 		[$._ref, $.matchPatternType],
-		// Паттерн диапазона vs exprRange
-		[$.matchPatternRange, $.exprRange],
-		// PascalABC.NET: if внутри выражения vs if-statement
-		[$.exprIfThen, $.statementTr],
-		[$.lambda, $.exprBinary],
-		[$.exprRange, $.range],
 		[$._genericName, $._typeref],
 		[$.defProc, $._declClass],
 		// exprNew: new T[n](...) — '(' может быть инициализатором или следующим exprCall
 		[$.exprNew],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
-		[$.implementation, $.blockTr],
-		// lambdaAbc body: begin...end может быть block (from _statement) или blockTr
-		[$.block, $.blockTr],
+		[$.implementation, $.blockTr]
 	],
 
 	rules: {
@@ -417,7 +451,7 @@ module.exports = grammar({
 		)),
 
 		// PascalABC.NET: ## или ### — короткая программа без begin/end/program
-		// ## — обычная, ### — с автоподключением модуля SF (School Framework)
+		// ## — обычная, ### — с автоподключением модуля SF
 		// Может содержать uses перед statements
 		shortProgram:       $ => seq(
 			choice('##', '###'),
@@ -494,14 +528,17 @@ module.exports = grammar({
 		varTupleTarget:  $ => seq(
 			$.kVar, '(', $.identifier, ',', delimited1($.identifier), ')'
 		),
-		varAssignDef:     $ => seq($.kVar, $.identifier,
+		// var x: type := 0
+		// prec(1) для приоритета перед varDef, чтобы жадно захватить := после var x: type 
+		varAssignDef:     $ => prec(1, seq($.kVar, $.identifier,
 			optional(seq(':', field('type', $.type)))
-		),
+		)),
+		// var x, y: integer;
 		varDef:          $ => seq($.kVar, delimited1($.identifier), ':', field('type', $.type)),
 		label:           $ => seq($.identifier, ':'),
-		caseLabel:       $ => seq(delimited1(choice($._expr, $.range)), ':'),
+		caseLabel:       $ => seq(delimited1($._expr), ':'),
 
-		_statements:     $ => repeat1(choice($.varDef, $._statement,  $.label)),
+		_statements:     $ => repeat1(choice($._statement,  $.label)),
 		_statementsTr:   $ => seq(
 			repeat(choice($._statement, $.label)),
 			choice(tr($,'_statement'), $._statement)
@@ -513,7 +550,11 @@ module.exports = grammar({
 		// EXPRESSIONS ---------------------------------------------------------
 
 		_expr:           $ => choice(
-			$._ref, $.exprBinary, $.exprUnary,
+			$._ref, 
+			$.exprBinary, 
+			$.exprUnary,
+			$.exprIs,
+			$.exprAs,
 			// PascalABC.NET: C#-style тернарный оператор expr ? a : b
 			$.exprTernary,
 		),
@@ -526,8 +567,6 @@ module.exports = grammar({
 			$._literal,  $.inherited, $.exprDot,
 			$.exprBrackets, $.exprParens, $.exprSubscript, $.exprCall,
 			alias($.exprDeref, $.exprUnary),
-			alias($.exprAs, $.exprBinary),
-			$.exprTpl,
 			$.lambda,
 			// PascalABC.NET
 			$.exprNullDot,
@@ -557,7 +596,7 @@ module.exports = grammar({
 		// PascalABC.NET: new T(args) — создание объекта (аналог T.Create(args))
 		// new T[n] / new T[n,m] — выделение массива
 		// new T — создание без аргументов (скобки необязательны)
-		exprNew:           $ => prec(6, seq(
+		exprNew:           $ => prec(PREC.EXPR_NEW, seq(
 			$.kNew,
 			field('type', $._typeref),
 			optional(choice(
@@ -570,9 +609,8 @@ module.exports = grammar({
 			))
 		)),
 
-		// PascalABC.NET: 1..10 — диапазон как выражение (тип sequence of integer)
-		// prec.left(0) — низкий приоритет, не мешает другим операторам
-		exprRange:         $ => prec.left(0, seq(
+		// PascalABC.NET: 1..10 — диапазон как выражение
+		exprRange:         $ => prec.left(PREC.EXPR_RANGE, seq(
 		    field('from', $._expr), '..', field('to', $._expr)
 		)),
 
@@ -585,16 +623,14 @@ module.exports = grammar({
 		)),
 
 		// PascalABC.NET: if cond then expr else expr — тернарное выражение
-		// prec.right(0) — самый низкий приоритет, правоассоциативен
-		exprIfThen:        $ => prec.right(0, seq(
+		exprIfThen:        $ => prec.right(PREC.EXPR_LOWEST, seq(
 			$.kIf,   field('condition', $._expr),
 			$.kThen, field('then', $._expr),
 			$.kElse, field('else', $._expr)
 		)),
 
 		// C#-style тернарный оператор: expr ? trueExpr : falseExpr
-		// Используется в ряде файлов PascalABC.NET для совместимости
-		exprTernary:       $ => prec.right(0, seq(
+		exprTernary:       $ => prec.right(PREC.EXPR_TERNARY, seq(
 			field('condition', $._expr),
 			'?',
 			field('then', $._expr),
@@ -614,16 +650,13 @@ module.exports = grammar({
 			field('name', $.identifier), ':', field('value', $._expr)
 		),
 
-		// PascalABC.NET: ident&(T1, T2), ident&<T1, T2>, A.B&<T> — явное
+		// PascalABC.NET: ident&<T1, T2>, A.B&<T> — явное
 		// инстанциирование generic как выражение (ABCPascal.y:
-		// variable tkAmpersend template_type_params, const_variable аналогично)
-		// Например: var x := Pair&(integer,string).Create(1,'a')
-		exprAmpersandCall: $ => prec.left(5, seq(
+		// variable tkAmpersend template_type_params)
+		// Например: var x := Pair&<integer,string>.Create(1,'a')
+		exprAmpersandCall: $ => prec.left(PREC.EXPR_POSTFIX, seq(
 			field('entity', $._ref), '&',
-			choice(
-				seq('(', field('typeArgs', delimited1($._typeref)), ')'),
-				seq($.kLt, field('typeArgs', delimited1($._typeref)), $.kGt),
-			)
+			$.kLt, field('typeArgs', delimited1($._typeref)), $.kGt
 		)),
 
 		// PascalABC.NET: x -> expr  — лямбда с одним параметром без типа
@@ -652,7 +685,7 @@ module.exports = grammar({
 
 		// PascalABC.NET: анонимный тип  new class(Field1 := val1, Field2 := val2)
 		// prec(6) как у exprNew: new class(...) побеждает _ref (new как имя)
-		exprNewAnon:       $ => prec(6, seq(
+		exprNewAnon:       $ => prec(PREC.EXPR_NEW, seq(
 			$.kNew, $.kClass, '(',
 			delimited(seq(
 				field('fieldName', $.identifier),
@@ -663,14 +696,14 @@ module.exports = grammar({
 		)),
 
 		// PascalABC.NET: await expr — ожидание асинхронного результата
-		exprAwait:         $ => prec.right(6, seq(
+		exprAwait:         $ => prec.right(PREC.EXPR_AWAIT, seq(
 			$.kAwait,
 			field('expr', $._expr)
 		)),
 
 		// PascalABC.NET: кортеж (a, b, c) — минимум два элемента
 		// prec(1) выше exprParens чтобы (a, b) читалось как кортеж, а не скобки
-		exprTuple:         $ => prec(1, seq(
+		exprTuple:         $ => prec(PREC.EXPR_TUPLE, seq(
 			'(',
 			$._expr, ',', delimited1($._expr),
 			')'
@@ -712,8 +745,6 @@ module.exports = grammar({
 				$.matchPatternDeconstr,    // TypeName(fields)
 				// PascalABC.NET: кортежный паттерн (a, b)
 				$.matchPatternTuple,
-				// PascalABC.NET: диапазон 1..10
-				prec(2, $.matchPatternRange),
 				$._expr,                   // константа или переменная захвата
 			),
 			optional(seq($.kWhen, field('guard', $._expr)))
@@ -730,11 +761,6 @@ module.exports = grammar({
 		// [1, 2, 3] — паттерн коллекции
 		matchPatternCollection: $ => seq(
 			'[', delimited($._expr), ']'
-		),
-
-		// PascalABC.NET: паттерн диапазона в match — 1..10
-		matchPatternRange:      $ => seq(
-			field('from', $._expr), '..', field('to', $._expr)
 		),
 
 		// PascalABC.NET: паттерн типа в match — var: TypeName: body
@@ -773,17 +799,16 @@ module.exports = grammar({
 		),
 
 		// PascalABC.NET: null-safe доступ к полю  a?.b
-		// Тот же приоритет что и exprDot (5)
-		exprNullDot:       $ => op.infix(5, $._ref, $.kQuestionDot, $._ref),
+		exprNullDot:       $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kQuestionDot, $._ref),
 
 		// PascalABC.NET: null-safe индексатор  a?[i]
 		// Аналог exprSubscript, но открывающий токен — kQuestionSquare ('?[')
-		exprNullSubscript: $ => prec.left(5, seq(
-			field('entity', $._ref),
+		exprNullSubscript: $ => op.args(PREC.EXPR_POSTFIX,
+			$._ref, 
 			$.kQuestionSquare,
-			field('args', $.exprArgs),
+			$.subscriptArgs, 
 			']'
-		)),
+		),
 
 		// PascalABC.NET: короткие стрелочные лямбды
 		//   x -> expr          — один параметр без скобок
@@ -794,7 +819,7 @@ module.exports = grammar({
 		// Cover grammar: скобочные варианты ИДЕНТИЧНЫ по структуре
 		// exprParens ('(' _expr ')') и exprTuple ('(' _expr ',' delimited1 ')').
 		// GLR может совмещать правила только если начальные токены одинаковы.
-		lambdaAbc:       $ => prec.right(0, seq(
+		lambdaAbc:       $ => prec.right(PREC.EXPR_LOWEST, seq(
 			field('args', choice(
 				// x -> expr
 				$.identifier,
@@ -808,85 +833,37 @@ module.exports = grammar({
 			$.lambdaArrow,
 			// PascalABC.NET: тело может быть expr, block (begin...end),
 			// или statement (case...end, if...then, for...do и т.д.)
-			// ИЗВЕСТНАЯ ДЫРА: statement-тело потребляет ';' (см. README);
-			// fix требует разрешения конфликтов statementTr x expr-продолжений
-			field('body', choice($._expr, tr($, 'block'), $._statement))
+			field('body', tr($, '_nonEmptyStatement'))
 		)),
 
-		lambda:          $ => prec(3, seq(
-    		choice($.kProcedure, $.kFunction),
-    		// PascalABC.NET: procedure(x,y,mb) -> ... — args без типов
-    		field('args', optional(choice($.declArgs, $.lambdaDeclArgs))),
-    		optional(seq(':', field('type', $.typeref))),
-    		field('local', optional($._definitions)),
-   		 field('body', choice(
-      		  seq($.lambdaArrow, prec(2, $._expr)),
-      		  // PascalABC.NET: procedure(x,y,mb) -> begin...end
-      		  seq($.lambdaArrow, tr($, 'block')),
-       		 tr($, 'block')
-    		)),
+		// PascalABC.NET полная запись лямбды в старом стиле
+		lambda: $ => prec(3, seq(
+			choice($.kProcedure, $.kFunction),
+			// PascalABC.NET: function(x, y) -> ..., function(x, y: integer): integer -> ...
+			field('args', optional(choice($.declArgs, $.lambdaDeclArgs))),
+			optional(seq(':', field('type', $.typeref))),
+			$.lambdaArrow,
+			field('body', tr($, '_nonEmptyStatement'))
 		)),
 		inherited:       $ => prec.right(seq($.kInherited, optional($.identifier))),
 
-		exprDot:         $ => op.infix(5, $._ref, $.kDot, $._ref),
-		exprDeref:       $ => op.postfix(4, $._expr, $.kHat),
+		exprDot:         $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kDot, $._ref),
+		exprDeref:       $ => op.postfix(PREC.EXPR_UNARY, $._expr, $.kHat),
 
-		exprAs:          $ => op.infix(3, $._expr, $.kAs,  $._expr),
+		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, $._typeref),
+		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  $._typeref),
 
-		// Unfortunately, we can't use $.exprArgs for $.exprTpl because the
-		// parser cannot handle it.
-		//
-		// There are two conflicting rules:
-		//
-		//   0. Binary comparison: a < b
-		//   1. Template use:      a < b >
-		//                         ^^^^^
-		//                         prefix
-		//
-		// In order for this to work, the prefix must produce the same nodes in
-		// both cases. This is not the case when we introduce a wrapper node.
-		//
-		// Example:
-		//
-		//   exprBinary
-		//     identifier
-		//     <
-		//     identifier
-		//
-		//   vs.
-		//
-		//   exprTpl
-		//     exprArgs <-- extra node
-		//       identifier
-		//       <
-		//       identifier
-		//       >
-		//
-		// Basically the way this works is that there is a tentative node like
-		// "exprTplOrBinary", which looks like this:
-		//
-		//   exprTplOrBinary
-		//     identifier
-		//     <
-		//     identifier
-		//
-		// At this point we don't yet know what we are dealing with.  The next
-		// token will determine whether we are dealing with a comparison or a
-		// template. Then the existing node is simply "renamed". Because of
-		// this, we can't have an extra node in only one of the branches.
-		//
-		// PascalABC.NET: B&<integer> — явное инстанцирование generic в выражении
-		// (ABCPascal.y: variable tkAmpersend template_type_params) — см. exprAmpersandCall
-		exprTpl:         $ => op.args(5, $._ref, $.kLt, delimited1($._expr, ',', 5),  $.kGt),
+		// В PascalABC.NET работает только версия с амперсандом (B&<integer>) в выражении
+		// exprTpl:         $ => op.args(PREC.EXPR_POSTFIX, $._ref, $.kLt, delimited1($._expr, ',', 5),  $.kGt),
 		// PascalABC.NET: индексатор поддерживает срезы a[1:5], a[::2], a[1:10:2]
-		exprSubscript:   $ => op.args(5, $._ref, '[', $.subscriptArgs, ']'),
-		exprCall:        $ => op.args(5, $._ref, '(',   optional($.exprArgs), ')'  ),
+		exprSubscript:   $ => op.args(PREC.EXPR_POSTFIX, $._ref, '[', $.subscriptArgs, ']'),
+		exprCall:        $ => op.args(PREC.EXPR_POSTFIX, $._ref, '(',   optional($.exprArgs), ')'  ),
 
 		// Pascal legacy string formatting for WriteLn(foo:4:3) etc.
 		legacyFormat:    $ => repeat1(seq(':', $._expr)),
 
 		exprArgs:        $ => delimited1(choice(
-			// PascalABC.NET 3.9+: именованный аргумент  name := value
+			// PascalABC.NET именованный аргумент  name := value
 			$.namedArg,
 			seq($._expr, optional($.legacyFormat))
 		)),
@@ -899,7 +876,7 @@ module.exports = grammar({
 		)),
 
 		// Аргументы индексатора: обычные выражения, срезы, диапазоны или ^n (from-end)
-		subscriptArgs:   $ => delimited1(choice($.sliceArg, $.range, $.exprFromEnd, $._expr)),
+		subscriptArgs:   $ => delimited1(choice($.sliceArg, $.exprFromEnd, $._expr)),
 		_sliceExpr:      $ => choice($.exprFromEnd, $._expr),
 		sliceArg:        $ => seq(
 			optional(field('start', $._sliceExpr)),
@@ -908,50 +885,48 @@ module.exports = grammar({
 			optional(seq(':', optional(field('step', $._sliceExpr))))
 		),
 		// PascalABC.NET: ^n — индекс с конца (C#-style Index from end)
-		exprFromEnd:     $ => prec(5, seq('^', $._expr)),
+		exprFromEnd:     $ => prec(PREC.EXPR_POSTFIX, seq('^', $._expr)),
 
 		exprBinary:      $ => choice(
-			op.infix(1, $._expr, $.kLt,  $._expr),
-			op.infix(1, $._ref,  $.kLt,  $._expr),
-			op.infix(1, $._expr, $.kEq,  $._expr),
-			op.infix(1, $._expr, $.kNeq, $._expr),
-			op.infix(1, $._expr, $.kGt,  $._expr),
-			op.infix(1, $._expr, $.kLte, $._expr),
-			op.infix(1, $._expr, $.kGte, $._expr),
-			op.infix(1, $._expr, $.kIn,  $._expr),
-			op.infix(1, $._expr, $.kIs,  $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kLt,  $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kEq,  $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kNeq, $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kGt,  $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kLte, $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kGte, $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kIn,  $._expr),
 			// PascalABC.NET: x not in set
-			op.infix(1, $._expr, seq($.kNot, $.kIn), $._expr),
+			op.infix(PREC.EXPR_COMPARE, $._expr, seq($.kNot, $.kIn), $._expr),
 
-			op.infix(2, $._expr, $.kAdd, $._expr),
-			op.infix(2, $._expr, $.kSub, $._expr),
-			op.infix(2, $._expr, $.kOr,  $._expr),
-			op.infix(2, $._expr, $.kXor, $._expr),
+			op.infix(PREC.EXPR_ADD, $._expr, $.kAdd, $._expr),
+			op.infix(PREC.EXPR_ADD, $._expr, $.kSub, $._expr),
+			op.infix(PREC.EXPR_ADD, $._expr, $.kOr,  $._expr),
+			op.infix(PREC.EXPR_ADD, $._expr, $.kXor, $._expr),
 
-			op.infix(3, $._expr, $.kMul, $._expr),
-			op.infix(3, $._expr, $.kFdiv,$._expr),
-			op.infix(3, $._expr, $.kDiv, $._expr),
-			op.infix(3, $._expr, $.kMod, $._expr),
-			op.infix(3, $._expr, $.kAnd, $._expr),
-			op.infix(3, $._expr, $.kShl, $._expr),
-			op.infix(3, $._expr, $.kShr, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kMul, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kFdiv,$._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kDiv, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kMod, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kAnd, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kShl, $._expr),
+			op.infix(PREC.EXPR_MUL, $._expr, $.kShr, $._expr),
 
-			op.infix(4, $._expr, $.kPower,         $._expr), // PascalABC.NET: **
-			op.infix(1, $._expr, $.kDoubleQuestion, $._expr), // PascalABC.NET: ??
+			op.infix(PREC.EXPR_UNARY, $._expr, $.kPower,         $._expr), // PascalABC.NET: **
+			op.infix(PREC.EXPR_COMPARE, $._expr, $.kDoubleQuestion, $._expr), // PascalABC.NET: ??
 		),
 
 		exprUnary:       $ => choice(
-			op.prefix(4,  $.kNot,  $._expr),
-			op.prefix(4,  $.kAdd,  $._expr),
-			op.prefix(4,  $.kSub,  $._expr),
-			op.prefix(4,  $.kAt,   $._expr),
+			op.prefix(PREC.EXPR_UNARY,  $.kNot,  $._expr),
+			op.prefix(PREC.EXPR_UNARY,  $.kAdd,  $._expr),
+			op.prefix(PREC.EXPR_UNARY,  $.kSub,  $._expr),
+			op.prefix(PREC.EXPR_UNARY,  $.kAt,   $._expr),
 		),
 
-		exprParens:      $ => prec.left(5,seq('(', $._expr, ')')),
+		exprParens:      $ => prec.left(PREC.EXPR_POSTFIX, seq('(', $._expr, ')')),
 
 		// Set or array literal
 		exprBrackets:       $ => seq(
-			'[', delimited(choice($._expr, $.range)), ']'
+			'[', delimited($._expr), ']'
 		),
 
 		// TYPES ---------------------------------------------------------------
@@ -991,26 +966,17 @@ module.exports = grammar({
 			$.typerefTpl,
 			$.typerefPtr,
 			// PascalABC.NET: T? — Nullable тип
-			$.typerefNullable,
-			// PascalABC.NET: List& — generic-тип с параметрами через &
-			$.typerefAmpersand,
+			$.typerefNullable
 		),
 
-		typerefDot:      $ => op.infix(1,$._typeref, $.kDot, $._typeref),
-		typerefTpl:      $ => op.args(1, $._typeref, $.kLt, $.typerefArgs, $.kGt),
-		typerefPtr:      $ => op.prefix(1,$.kHat, $._typeref),
+		typerefDot:      $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._typeref),
+		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, $.kLt, $.typerefArgs, $.kGt),
+		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
 		typerefArgs:     $ => delimited1($._typeref),
 
 		// PascalABC.NET: T? — постфиксный ? делает тип nullable
 		// prec(2) чтобы выигрывать у typerefDot при T?.Member
-		typerefNullable:   $ => prec(2, seq($._typeref, '?')),
-
-		// PascalABC.NET: List& или List&(integer, string)
-		// & после имени означает generic-арность; опциональные аргументы в скобках
-		typerefAmpersand:  $ => prec.left(2, seq(
-			$.identifier, '&',
-			optional(seq('(', delimited1($._typeref), ')'))
-		)),
+		typerefNullable:   $ => prec(PREC.TYPE_NULLABLE, seq($._typeref, '?')),
 
 		// PascalABC.NET: кортежный тип возврата: (T1, T2)
 		//   function DivMod(a,b: integer): (integer, integer)
@@ -1095,10 +1061,6 @@ module.exports = grammar({
 		// [\s\S] вместо . потому что tree-sitter не поддерживает флаг s (dotall)
 		literalMultilineString: $ => token(/'''[\s\S]*?'''/),
 
-		range:           $ => seq(
-			$._expr, '..', $._expr
-		),
-
 		// Поддиапазонный тип (diapason): 1..10, 'a'..'z' (ABCPascal.y: simple_type)
 		declSubrange:    $ => seq(
 			field('from', $._subrangeExpr), '..',
@@ -1124,13 +1086,15 @@ module.exports = grammar({
 			op.infix(2, $._subrangeExpr, $.kShr,  $._subrangeExpr),
 			op.infix(2, $._subrangeExpr, $.kAnd,  $._subrangeExpr),
 		),
-		_subrangeFactor: $ => choice(
+		// prec(1) для приоритета над просто _typeref
+		_subrangeFactor: $ => prec(PREC.TYPE_SUBRANGE, choice(
 			$._literal,
 			$._typeref, // расширено относительно ABCPascal.y (любой тип)
 			$.subrangeUnary,
-			$.subrangeCall, // допускается так же, как в ABCPascal.y, хотя по сути не требуется
-		),
+			$.subrangeCall
+		)),
 		subrangeUnary:   $ => op.prefix(3, choice($.kAdd, $.kSub), $._subrangeFactor), // -5..5
+		// нужно для явного преобразования типа выражение: byte(1)
 		subrangeCall:    $ => op.args(3, $._subrangeFactor, '(', delimited($._subrangeExpr), ')'), // f(1)..f(2)
 
 		// DEFINITIONS --------------------------------------------------------
@@ -1151,11 +1115,7 @@ module.exports = grammar({
 			pp(
 			 	$,
 				field('local', optional($._definitions)),
-				field('body', choice(
-					tr($, 'block'),
-					// PascalABC.NET: function f(x) := expr — короткая форма
-					seq($.kAssign, field('shortBody', $._expr), ';')
-				)),
+				field('body', tr($, 'block')),
 				';'
 			)
 		),
@@ -1166,6 +1126,7 @@ module.exports = grammar({
 		// _declProc требует ';' в конце заголовка, поэтому для короткой формы
 		// используем отдельный путь: заголовок без ';', сразу ':= expr ;'
 		defProcShort: $ => seq(
+			optional($.rttiAttributes),
 			optional($._procModifiers),
 			choice(
 				// ABCPascal.y: proc_name обязателен для procedure/function,
@@ -1197,16 +1158,17 @@ module.exports = grammar({
 			),
 			field('args', optional($.declArgs)),
 			optional(seq(':', field('type', choice($.type, $.tupleTypeRef)))),
+			optional(seq(';', $._shortProcAttributes)),
 			$.kAssign,
 			// _nonEmptyStatement уже включает точку с запятой ';' в конце
 			// каждого оператора (в т.ч. expr;, assignment;, try...end;)
-			field('shortBody', $._nonEmptyStatement)
+			field('shortBody', $._nonEmptyStatementWithoutBlock)
 		),
 
 		declProcFwd:     $ => seq(
 			$._declProc,
 			choice(seq($.kForward, ';'), $.procExternal),
-			repeat($._procAttribute)
+			optional($._procAttributes)
 		),
 
 		// DECLARATIONS -------------------------------------------------------
@@ -1361,12 +1323,13 @@ module.exports = grammar({
 			// PascalABC.NET: array [,] of T, array [,,] of T — многомерные динамические
 			// Обычный статический: array [1..10] of T
 			optional(seq('[', choice(
-				delimited(choice($.range, $._expr)),  // [1..10] или [expr]
+				delimited($._expr),
 				repeat1(',')                           // [,] или [,,]
 			), ']')),
 			$.kOf, $.type
 		),
-		declFile:        $ => seq($.kFile, optional(seq($.kOf, $.type))),
+		// Правая ассоциативность для жадности при захватывании kOf
+		declFile:        $ => prec.right(seq($.kFile, optional(seq($.kOf, $.type)))),
 		declString:      $ => prec.left(seq(
 			$.kString,
 			optional(seq('[', choice($._expr), ']'))
@@ -1474,7 +1437,7 @@ module.exports = grammar({
 				))))
 			)),
 			';',
-			repeat($._procAttribute),
+			optional($._procAttributes),
 			// PascalABC.NET default index property
 			optional(seq($.kDefault, ';'))
 		),
@@ -1515,7 +1478,7 @@ module.exports = grammar({
         			field('type', choice($.type, $.tupleTypeRef)),
     			)),
 				';',
-    			repeat($._procAttribute),
+    			optional($._procAttributes),
     			optional(seq($.whereClause, ';'))
 			),
 
@@ -1527,7 +1490,7 @@ module.exports = grammar({
 			':',
 			field('type', $.type),
 			';',
-			repeat($._procAttribute)
+			optional($._procAttributes)
 		),
 
 		_operatorName:   $ => choice(
@@ -1592,9 +1555,12 @@ module.exports = grammar({
 		),
 
 		// Attributes & declaration hints
+		_procAttributes:  $ => seq(delimited1($._procAttribute, ';'), ';'),
+
+		_shortProcAttributes: $ => delimited1($._procAttribute, ';'),
 
 		_procAttribute:  $ => /*pp($,*/choice(
-			seq(field('attribute', $.procAttribute), ';')
+			seq(field('attribute', $.procAttribute))
 		)/*)*/,
 
 		procAttribute:   $ => choice(

@@ -18,18 +18,19 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (exprRange from: (literalNumber) to: (literalNumber)) (kDo) body: (statement (exprCall entity: (identifier) args: (exprArgs (identifier))))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (foreach (kForeach) iterator: (kVar) varName: (identifier) (kIn) iterable: (exprRange from: (literalNumber) to: (literalNumber)) (kDo) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
-null-safe доступ (a?.b)
+null-safe доступ (a?.b, ?[])
 ================================================================================
 begin
   x := a?.b;
+  y := a?[:1];
 end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNullDot lhs: (identifier) operator: (kQuestionDot) rhs: (identifier))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNullDot lhs: (identifier) operator: (kQuestionDot) rhs: (identifier))) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNullSubscript entity: (identifier) (kQuestionSquare) args: (subscriptArgs (sliceArg stop: (literalNumber))))) (kEnd)) (kEndDot)))
 
 ================================================================================
 приоритеты арифметики
@@ -64,3 +65,13 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprDot lhs: (exprAmpersandCall entity: (identifier) (kLt) typeArgs: (identifier) (kGt)) operator: (kDot) rhs: (identifier))) (kEnd)) (kEndDot)))
+
+================================================================================
+as expression (TestSuite: cast3.pas)
+================================================================================
+
+## Print(1 as string)
+
+--------------------------------------------------------------------------------
+
+(root (shortProgram (exprCall entity: (identifier) args: (exprArgs (exprAs lhs: (literalNumber) operator: (kAs) rhs: (identifier))))))
