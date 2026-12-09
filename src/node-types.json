@@ -5800,6 +5800,10 @@
         "required": true,
         "types": [
           {
+            "type": "declArray",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -7964,7 +7968,15 @@
         "required": true,
         "types": [
           {
+            "type": "declArray",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "isPatternDeconstr",
             "named": true
           },
           {
@@ -13817,6 +13829,124 @@
         },
         {
           "type": "kInterface",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "isPatternDeconstr",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "declArray",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      },
+      "varName": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "varType": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "isPatternDeconstr",
+          "named": true
+        },
+        {
+          "type": "kAdd",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "kVar",
+          "named": true
+        },
+        {
+          "type": "literalFormatString",
+          "named": true
+        },
+        {
+          "type": "literalMultilineString",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "matchPatternCollection",
+          "named": true
+        },
+        {
+          "type": "matchPatternTuple",
+          "named": true
+        },
+        {
+          "type": "matchPatternWild",
           "named": true
         }
       ]

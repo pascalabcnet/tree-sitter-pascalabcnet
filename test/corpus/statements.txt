@@ -74,7 +74,7 @@ end.
 (root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (kEnd)) (kEnd)) (kEndDot)))
 
 ================================================================================
-is с деструктором Type(var x) — ИЗВЕСТНАЯ ДЫРА (TestSuite: Deconstructs3.pas, errors/err0292.pas)
+is с деструктором Type(var x) (TestSuite: Deconstructs3.pas, errors/err0292.pas)
 ================================================================================
 
 begin
@@ -84,7 +84,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (ERROR (kIf) (exprIs lhs: (identifier) operator: (kIs) rhs: (identifier)) (varDef (kVar) (identifier) (identifier) (ERROR (identifier)) type: (type (typeref (identifier)))) (kThen)) (exprCall entity: (identifier) args: (exprArgs (identifier))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (if (kIf) condition: (exprIs lhs: (identifier) operator: (kIs) rhs: (isPatternDeconstr type: (identifier) (kVar) varName: (identifier) (kVar) varName: (identifier) varType: (typeref (identifier)))) (kThen) then: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (kEnd)) (kEndDot)))
 
 ================================================================================
 new как вызов процедуры / идентификатор (TestSuite: pointers1.pas, Pointer3.pas)

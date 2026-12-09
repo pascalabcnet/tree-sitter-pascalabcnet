@@ -850,8 +850,32 @@ module.exports = grammar({
 		exprDot:         $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kDot, $._ref),
 		exprDeref:       $ => op.postfix(PREC.EXPR_UNARY, $._expr, $.kHat),
 
-		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, $._typeref),
-		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  $._typeref),
+		// На rhs ограничения аналогично ABCPascal.y
+		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, choice($._typeref, $.declArray, $.isPatternDeconstr)),
+		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  choice($._typeref, $.declArray)),
+
+		// PascalABC.NET: деконструктор в операторе `is` (p is Point(var x, var y))
+		// В отличие от match (где var необязателен), здесь привязка требует `var`
+		// (ABCPascal.y: is_type_expr tkRoundOpen pattern_out_param_list tkRoundClose)
+		isPatternDeconstr: $ => seq(
+			field('type', choice($._typeref, $.declArray)),
+			'(',
+			delimited1($._isPatternParam, choice(',', ';')),
+			')'
+		),
+
+		// Параметры деконструктора в `is` (ABCPascal.y: pattern_out_param)
+		_isPatternParam: $ => choice(
+			$.matchPatternWild,                                  // _
+			$._literal,                                         // литерал или число
+			seq(choice($.kAdd, $.kSub), $._literal),            // -5, +10
+			seq($.kVar, field('varName', $.identifier),         // var x / var x: T
+				optional(seq(':', field('varType', $.typeref)))
+			),
+			$.isPatternDeconstr,                                // вложенный деконструктор
+			$.matchPatternCollection,                           // [1, 2, var x]
+			$.matchPatternTuple,                                // (var a, var b)
+		),
 
 		// В PascalABC.NET работает только версия с амперсандом (B&<integer>) в выражении
 		// exprTpl:         $ => op.args(PREC.EXPR_POSTFIX, $._ref, $.kLt, delimited1($._expr, ',', 5),  $.kGt),
