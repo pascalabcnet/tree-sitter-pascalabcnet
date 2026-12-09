@@ -351,6 +351,10 @@
         "required": true,
         "types": [
           {
+            "type": "arrInitializer",
+            "named": true
+          },
+          {
             "type": "exprAmpersandCall",
             "named": true
           },
@@ -488,6 +492,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "recInitializer",
             "named": true
           }
         ]

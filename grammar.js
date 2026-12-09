@@ -508,23 +508,40 @@ module.exports = grammar({
 		...statements(false),
 		...statements(true),
 
-		assignment:      $ => op.infix(1,
-			choice(
-				$._expr,
-				$.varAssignDef,
-				// PascalABC.NET: кортежное присваивание (a,b) := (b,a)
-				$.tupleTarget,
-				// PascalABC.NET: var (a,b) := ReadInteger2
-				$.varTupleTarget,
+		assignment:      $ => choice(
+			op.infix(1,
+				choice(
+					$._expr,
+					// PascalABC.NET: кортежное присваивание (a,b) := (b,a)
+					$.tupleTarget,
+				),
+				choice(
+					$.kAssign,
+					$.kAssignAdd,
+					$.kAssignSub,
+					$.kAssignMul,
+					$.kAssignDiv
+				),
+				$._expr
 			),
-			choice(
-				$.kAssign,
-				$.kAssignAdd,
-				$.kAssignSub, 
-				$.kAssignMul, 
-				$.kAssignDiv
+			// PascalABC.NET: var a: r1 := (a: 1; b: 2) — инициализация переменной
+			// (ABCPascal.y: var_def_statement ... tkAssignOrEqual typed_var_init_expression):
+			// rhs может быть record/array-инициализатором — как initValue в declVar/declField
+			op.infix(1,
+				choice(
+					$.varAssignDef,
+					// PascalABC.NET: var (a,b) := ReadInteger2
+					$.varTupleTarget,
+				),
+				choice(
+					$.kAssign,
+					$.kAssignAdd,
+					$.kAssignSub,
+					$.kAssignMul,
+					$.kAssignDiv
+				),
+				choice($._expr, $.recInitializer, $.arrInitializer)
 			),
-			$._expr
 		),
 		// PascalABC.NET: (a, b, c) — левая часть кортежного присваивания
 		// Структура идентична exprTuple чтобы GLR мог совмещать

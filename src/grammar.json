@@ -3383,75 +3383,148 @@
       ]
     },
     "assignment": {
-      "type": "PREC_LEFT",
-      "value": 1,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "lhs",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "lhs",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expr"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "tupleTarget"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssign"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignAdd"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignSub"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignMul"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignDiv"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "rhs",
+                "content": {
                   "type": "SYMBOL",
                   "name": "_expr"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "varAssignDef"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "tupleTarget"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "varTupleTarget"
                 }
-              ]
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "operator",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kAssign"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kAssignAdd"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kAssignSub"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kAssignMul"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kAssignDiv"
-                }
-              ]
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "rhs",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expr"
-            }
+              }
+            ]
           }
-        ]
-      }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "lhs",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "varAssignDef"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "varTupleTarget"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssign"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignAdd"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignSub"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignMul"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "kAssignDiv"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "rhs",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expr"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "recInitializer"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "arrInitializer"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "tupleTarget": {
       "type": "SEQ",
