@@ -972,7 +972,17 @@ module.exports = grammar({
 		typerefDot:      $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._typeref),
 		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
 		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
-		typerefArgs:     $ => delimited1($._typeref),
+		typerefArgs:     $ => delimited1(
+			choice(
+				$._typeref,
+				$.tupleTypeRef,
+				$.declArray,
+				$.declSet,
+				$.declSequence,
+				$.typerefFunc,
+				$.declProcRef,
+			)
+		),
 
 		// PascalABC.NET: T? — постфиксный ? делает тип nullable
 		// prec(2) чтобы выигрывать у typerefDot при T?.Member

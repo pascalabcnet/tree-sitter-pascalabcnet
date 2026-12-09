@@ -20613,11 +20613,35 @@
       "required": true,
       "types": [
         {
+          "type": "declArray",
+          "named": true
+        },
+        {
+          "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declSequence",
+          "named": true
+        },
+        {
+          "type": "declSet",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
         {
+          "type": "tupleTypeRef",
+          "named": true
+        },
+        {
           "type": "typerefDot",
+          "named": true
+        },
+        {
+          "type": "typerefFunc",
           "named": true
         },
         {

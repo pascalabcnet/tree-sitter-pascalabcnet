@@ -7147,8 +7147,37 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "_typeref"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_typeref"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "tupleTypeRef"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "declArray"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "declSet"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "declSequence"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "typerefFunc"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "declProcRef"
+                        }
+                      ]
                     },
                     {
                       "type": "STRING",
@@ -7164,8 +7193,37 @@
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "_typeref"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_typeref"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "tupleTypeRef"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declArray"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declSet"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declSequence"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "typerefFunc"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declProcRef"
+            }
+          ]
         }
       ]
     },
