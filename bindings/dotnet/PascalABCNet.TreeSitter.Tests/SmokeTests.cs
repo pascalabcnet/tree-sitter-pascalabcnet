@@ -59,7 +59,7 @@ namespace PascalABCNet.TreeSitter.Tests
         [TestMethod]
         public void ParsesDelegateWithBlock()
         {
-            using var tree = PascalAbcnetLanguage.Parse("var d := function(x: integer): integer begin Result := x * 2; end;");
+            using var tree = PascalAbcnetLanguage.Parse("var d := function(x: integer): integer -> begin Result := x * 2; end;");
             StringAssert.Contains(tree.RootNode.Expression, "(lambda");
         }
     }
