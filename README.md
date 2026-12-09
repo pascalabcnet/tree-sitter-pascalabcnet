@@ -15,8 +15,9 @@ full-line completion для LSP-сервера PascalABC.NET.
 ## Структура
 
     grammar.js                  грамматика (единственный источник истины)
-    src/                        parser.c (сгенерирован), scanner.c (внешний токен lambdaArrow)
+    src/                        parser.c (сгенерирован), scanner.c (внешние токены ppElseBlock и lambdaArrow)
     test/corpus/                корпусные тесты (tree-sitter test)
+    test/scanner_test.c         unit тесты сканнера
     external/                   субмодули: tree-sitter runtime + грамматики-фикстуры
     native/                     сборка нативки для Linux/macOS (Makefile)
     scripts/build-native.cmd    сборка нативки для Windows
@@ -50,18 +51,21 @@ Linux/macOS:
 
 ## Тесты
 
-Три яруса:
+Четыре яруса:
 
 1. Корпусные (`test/corpus/`) — `npx tree-sitter test`. Корпус фиксирует
    ТЕКУЩЕЕ поведение парсера (включая известные дыры — см. ниже): любая
    правка грамматики, меняющая дерево, краснеет здесь и требует осознанного
    обновления ожидаемого дерева (`npx tree-sitter test -u` для чистых
    разборов). Примеры в корпусе взяты из TestSuite основного репозитория.
-2. Тесты биндингов — `dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests`.
+2. Unit тесты сканнера (`test/scanner_test.c/`) - `cl /nologo /W4 /utf-8 /I src test\scanner_test.c /Fo:test\ Fe:test\scanner_test.exe test\scanner_test.exe`. 
+   Тесты реализации функций сканирования отдельных токенов, таких как 
+   ppElseBlock ({$ELSE}...{$ENDIF}) и lambdaArrow (->).
+3. Тесты биндингов — `dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests`.
    Вендорные тесты TreeSitter.DotNet (marshaling узлов, деревьев, квери) на
    грамматиках-фикстурах (JavaScript, C, JSON, Python, HTML, Rust, bash, C++,
    TypeScript, TSX) + smoke-тесты фасада PascalAbcnetLanguage.
-3. TestSuite-харнес — программы для тестов берутся из папки TestSuite
+4. TestSuite-харнес — программы для тестов берутся из папки TestSuite
    основного репозитория pascalabcnet/pascalabcnet:
 
        dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- <путь к TestSuite>
@@ -95,8 +99,8 @@ Linux/macOS:
 
 ## Лицензия
 
-Собственный код — GNU LGPL версии 3 (текст в LICENSE). Порции на условиях MIT
-(грамматика-основа от Benjamin Gray, биндинги от Marius Greuel, tree-sitter
-runtime) сохраняют право использования на условиях MIT — перечислены в
-LICENSE-MIT-THIRD-PARTY, подробности в NOTICE. Над добавлениями конструкций
-PascalABC.NET ранее работал Данил Гордиенко.
+Собственный код — GNU LGPL версии 3 (текст в LICENSE).
+Код, заимствованный на условиях MIT (грамматика-основа от Benjamin Gray, 
+биндинги от Marius Greuel, tree-sitter runtime), сохраняет право 
+использования на условиях MIT; перечень — в LICENSE-MIT-THIRD-PARTY, 
+подробности в NOTICE. Над добавлениями конструкций PascalABC.NET ранее работал Данил Гордиенко.
