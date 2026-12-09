@@ -603,7 +603,7 @@ module.exports = grammar({
 				seq('(', field('args', optional($.exprArgs)), ')'),
 				// PascalABC.NET: new T[n](1,2,3) и new T[n,m]((r1),(r2))
 				seq(
-					'[', field('dims', delimited1($._expr)), ']',
+					'[', field('dims', delimited($._expr)), ']',
 					field('initializer', optional(seq('(', $.exprArgs, ')')))
 				),
 			))
@@ -970,7 +970,7 @@ module.exports = grammar({
 		),
 
 		typerefDot:      $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._typeref),
-		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, $.kLt, $.typerefArgs, $.kGt),
+		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
 		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
 		typerefArgs:     $ => delimited1($._typeref),
 
@@ -1332,7 +1332,7 @@ module.exports = grammar({
 		declFile:        $ => prec.right(seq($.kFile, optional(seq($.kOf, $.type)))),
 		declString:      $ => prec.left(seq(
 			$.kString,
-			optional(seq('[', choice($._expr), ']'))
+			optional(seq('[', $._expr, ']'))
 		)),
 
 		declProcRef:     $ => prec.right(1,seq(

@@ -4006,39 +4006,47 @@
                         "type": "FIELD",
                         "name": "dims",
                         "content": {
-                          "type": "SEQ",
+                          "type": "CHOICE",
                           "members": [
                             {
-                              "type": "CHOICE",
+                              "type": "SEQ",
                               "members": [
                                 {
-                                  "type": "REPEAT1",
-                                  "content": {
-                                    "type": "PREC",
-                                    "value": 0,
-                                    "content": {
-                                      "type": "SEQ",
-                                      "members": [
-                                        {
-                                          "type": "SYMBOL",
-                                          "name": "_expr"
-                                        },
-                                        {
-                                          "type": "STRING",
-                                          "value": ","
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "REPEAT1",
+                                      "content": {
+                                        "type": "PREC",
+                                        "value": 0,
+                                        "content": {
+                                          "type": "SEQ",
+                                          "members": [
+                                            {
+                                              "type": "SYMBOL",
+                                              "name": "_expr"
+                                            },
+                                            {
+                                              "type": "STRING",
+                                              "value": ","
+                                            }
+                                          ]
                                         }
-                                      ]
+                                      }
+                                    },
+                                    {
+                                      "type": "BLANK"
                                     }
-                                  }
+                                  ]
                                 },
                                 {
-                                  "type": "BLANK"
+                                  "type": "SYMBOL",
+                                  "name": "_expr"
                                 }
                               ]
                             },
                             {
-                              "type": "SYMBOL",
-                              "name": "_expr"
+                              "type": "BLANK"
                             }
                           ]
                         }
@@ -7064,8 +7072,25 @@
             }
           },
           {
-            "type": "SYMBOL",
-            "name": "kLt"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "&"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kLt"
+              }
+            ]
           },
           {
             "type": "FIELD",
@@ -9659,13 +9684,8 @@
                     "value": "["
                   },
                   {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_expr"
-                      }
-                    ]
+                    "type": "SYMBOL",
+                    "name": "_expr"
                   },
                   {
                     "type": "STRING",
