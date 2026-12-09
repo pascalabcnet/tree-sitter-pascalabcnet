@@ -64,14 +64,20 @@ match с деструкторами (TestSuite: intellisense_tests/match1.pas)
 ================================================================================
 begin
   match x with
-  Line(var ll): Println('Line');
-  Circle(var c): Println('Circle');
+    Line(var ll; Point(x1, y1)): Println('Line');
+    Circle(var c: real): Println('Circle');
+    [1, var head, _, ..]: Println(head);
+    (var a, var b) when a > b: Println(a);
+    s: string: Println(s);
+    var n: integer: Println(n);
+    1, -2, 'ok': Println('Const');
+    _: Println('Other');
   end;
 end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (identifier) (kVar) varName: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (kEnd)) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (match (kMatch) expr: (identifier) (kWith) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (typeref (identifier)) (kVar) varName: (identifier) (matchPatternDeconstr type: (typeref (identifier)) (identifier) (identifier))))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternDeconstr type: (typeref (identifier)) (kVar) varName: (identifier) varType: (typeref (identifier))))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternCollection (literalNumber) (kVar) varName: (identifier) (matchPatternWild)))) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternTuple (kVar) varName: (identifier) (kVar) varName: (identifier)) (kWhen) guard: (exprBinary lhs: (identifier) operator: (kGt) rhs: (identifier)))) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (matchArm typePattern: (matchPatternType variable: (identifier) typeCheck: (typeref (identifier))) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (matchArm typePattern: (matchPatternType (kVar) variable: (identifier) typeCheck: (typeref (identifier))) body: (exprCall entity: (identifier) args: (exprArgs (identifier)))) (matchArm pattern: (matchPattern (matchPatternItem (literalNumber)) (matchPatternItem (literalNumber)) (matchPatternItem (literalString))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (matchArm pattern: (matchPattern (matchPatternItem (matchPatternWild))) body: (exprCall entity: (identifier) args: (exprArgs (literalString)))) (kEnd)) (kEnd)) (kEndDot)))
 
 ================================================================================
 is с деструктором Type(var x) (TestSuite: Deconstructs3.pas, errors/err0292.pas)

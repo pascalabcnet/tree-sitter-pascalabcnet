@@ -4833,7 +4833,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "_expr"
+              "name": "_matchConstExpr"
             }
           ]
         },
@@ -4882,7 +4882,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "matchPatternItem"
+          "name": "_matchTupleParam"
         },
         {
           "type": "STRING",
@@ -4904,7 +4904,7 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "matchPatternItem"
+                          "name": "_matchTupleParam"
                         },
                         {
                           "type": "STRING",
@@ -4921,13 +4921,55 @@
             },
             {
               "type": "SYMBOL",
-              "name": "matchPatternItem"
+              "name": "_matchTupleParam"
             }
           ]
         },
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "_matchTupleParam": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternWild"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "kVar"
+            },
+            {
+              "type": "FIELD",
+              "name": "varName",
+              "content": {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternDeconstr"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternCollection"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternTuple"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_literal"
         }
       ]
     },
@@ -4957,7 +4999,7 @@
                           "members": [
                             {
                               "type": "SYMBOL",
-                              "name": "_expr"
+                              "name": "_matchCollectionParam"
                             },
                             {
                               "type": "STRING",
@@ -4974,7 +5016,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_expr"
+                  "name": "_matchCollectionParam"
                 }
               ]
             },
@@ -4989,15 +5031,49 @@
         }
       ]
     },
+    "_matchCollectionParam": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_matchTupleParam"
+        },
+        {
+          "type": "STRING",
+          "value": ".."
+        }
+      ]
+    },
     "matchPatternType": {
       "type": "SEQ",
       "members": [
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "kVar"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "FIELD",
           "name": "variable",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "matchPatternWild"
+              }
+            ]
           }
         },
         {
@@ -5009,7 +5085,7 @@
           "name": "typeCheck",
           "content": {
             "type": "SYMBOL",
-            "name": "typeref"
+            "name": "_typeArg"
           }
         },
         {
@@ -5040,66 +5116,67 @@
       ]
     },
     "matchPatternDeconstr": {
-      "type": "PREC",
-      "value": 1,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "type",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "("
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_matchPatternParam"
-                  },
-                  {
-                    "type": "REPEAT",
-                    "content": {
-                      "type": "PREC",
-                      "value": 2,
-                      "content": {
-                        "type": "SEQ",
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "typeref"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_matchPatternParam"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "CHOICE",
                         "members": [
                           {
                             "type": "STRING",
                             "value": ","
                           },
                           {
-                            "type": "SYMBOL",
-                            "name": "_matchPatternParam"
+                            "type": "STRING",
+                            "value": ";"
                           }
                         ]
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_matchPatternParam"
                       }
-                    }
+                    ]
                   }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": ")"
-          }
-        ]
-      }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
     },
     "_matchPatternParam": {
       "type": "CHOICE",
@@ -5177,7 +5254,40 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_expr"
+          "name": "matchPatternDeconstr"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternCollection"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "matchPatternTuple"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_matchConstExpr"
+        }
+      ]
+    },
+    "_matchConstExpr": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_typeref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "exprSizeof"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "exprTypeof"
         }
       ]
     },
@@ -5710,28 +5820,6 @@
         {
           "type": "SYMBOL",
           "name": "_literal"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kAdd"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kSub"
-                }
-              ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_literal"
-            }
-          ]
         },
         {
           "type": "SEQ",
@@ -12709,10 +12797,6 @@
   ],
   "conflicts": [
     [
-      "matchPatternCollection",
-      "exprBrackets"
-    ],
-    [
       "lambdaAbc",
       "exprParens",
       "_initializer"
@@ -12727,7 +12811,11 @@
       "_exprAsStatementTr"
     ],
     [
-      "_ref",
+      "_typeref",
+      "matchPatternType"
+    ],
+    [
+      "matchPatternItem",
       "matchPatternType"
     ],
     [

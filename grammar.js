@@ -357,10 +357,6 @@ module.exports = grammar({
 	],
 
 	conflicts: $ => [
-		// PascalABC.NET: (x, y) -> лямбда — после ) парсер смотрит на ->
-		// чтобы отличить от exprCall (вызова функции) и exprParens
-		// PascalABC.NET: [...] в match может быть паттерном коллекции или exprBrackets
-		[$.matchPatternCollection, $.exprBrackets],
 		// PascalABC.NET: лямбды — cover grammar конфликты
 		[$.lambdaAbc, $.exprParens, $._initializer],
 		[$.exprTuple, $.lambdaAbc, $._initializer],
@@ -368,8 +364,9 @@ module.exports = grammar({
 		// является ли ветка then выражением (exprIfThen) или инструкцией (ifElse),
 		// поэтому GLR держит обе ветки до конца конструкции (иначе упадёт на else x := 1)
 		[$.exprIfThen, $._exprAsStatementTr],
-		// Паттерн типа: identifier — конфликт с _ref
-		[$._ref, $.matchPatternType],
+		// Паттерн типа: конфликты из-за разных веток в matchArm
+		[$._typeref, $.matchPatternType],
+		[$.matchPatternItem, $.matchPatternType],
 		[$._genericName, $._typeref],
 		[$.defProc, $._declClass],
 		// exprNew: new T[n](...) — '(' может быть инициализатором или следующим exprCall
@@ -745,7 +742,7 @@ module.exports = grammar({
 				$.matchPatternDeconstr,    // TypeName(fields)
 				// PascalABC.NET: кортежный паттерн (a, b)
 				$.matchPatternTuple,
-				$._expr,                   // константа или переменная захвата
+				$._matchConstExpr,         // константа, литерал или переменная захвата
 			),
 			optional(seq($.kWhen, field('guard', $._expr)))
 		),
@@ -755,12 +752,28 @@ module.exports = grammar({
 
 		// (a, b) — кортежный паттерн в match
 		matchPatternTuple:  $ => seq(
-			'(', $.matchPatternItem, ',', delimited1($.matchPatternItem), ')'
+			'(', $._matchTupleParam, ',', delimited1($._matchTupleParam), ')'
 		),
 
-		// [1, 2, 3] — паттерн коллекции
+		// Элемент кортежного паттерна (ABCPascal.y: tuple_pattern_item)
+		_matchTupleParam: $ => choice(
+			$.matchPatternWild,
+			seq($.kVar, field('varName', $.identifier)),
+			$.matchPatternDeconstr,
+			$.matchPatternCollection,
+			$.matchPatternTuple,
+			$._literal
+		),
+
+		// [1, var x, _, ..] — паттерн коллекции
 		matchPatternCollection: $ => seq(
-			'[', delimited($._expr), ']'
+			'[', delimited($._matchCollectionParam), ']'
+		),
+
+		// Элемент коллекционного паттерна (ABCPascal.y: collection_pattern_list_item)
+		_matchCollectionParam: $ => choice(
+			$._matchTupleParam,
+			'..',
 		),
 
 		// PascalABC.NET: паттерн типа в match — var: TypeName: body
@@ -768,34 +781,44 @@ module.exports = grammar({
 		// Размещён в отдельной ветке matchArm (не в matchPatternItem)
 		// потому что имеет два ':' — первое внутри паттерна, второе — тела.
 		matchPatternType:       $ => seq(
-			field('variable', $.identifier),
+			optional($.kVar),
+			field('variable', choice($.identifier, $.matchPatternWild)),
 			':',
-			field('typeCheck', $.typeref),
+			field('typeCheck', $._typeArg),
 			optional(seq($.kWhen, field('guard', $._expr)))
 		),
 
-		// TypeName(a, b) — деструктор; prec(1) чтобы выигрывал у exprCall
+		// TypeName(a, b) — деструктор
 		// Поля могут быть: var x / var x: T / x: T (ABCPascal.y:
 		// pattern_out_param_optional_var), wildcard _, литерал, выражение
-		matchPatternDeconstr:   $ => prec(1, seq(
-			field('type', $.identifier),
+		matchPatternDeconstr:   $ => seq(
+			field('type', $.typeref),
 			'(',
 			optional(seq(
 				$._matchPatternParam,
-				repeat(prec(2, seq(',', $._matchPatternParam)))
-			)),
+				repeat(seq(choice(',', ';'), $._matchPatternParam)))
+			),
 			')'
-		)),
+		),
 
 		// Параметр деструктора (без обёртки-узла, как в ABCPascal.y)
 		_matchPatternParam: $ => choice(
 			$.matchPatternWild,
-			// var x / var x: T — привязка
 			seq($.kVar, field('varName', $.identifier),
 				optional(seq(':', field('varType', $.typeref)))),
-			// x: T — привязка с типом без var
 			seq(field('varName', $.identifier), ':', field('varType', $.typeref)),
-			$._expr
+			$.matchPatternDeconstr,
+			$.matchPatternCollection,
+			$.matchPatternTuple,
+			$._matchConstExpr,
+		),
+
+		// Допустимые атомарные значения в паттерне (ABCPascal.y: const_pattern_expression)
+		_matchConstExpr:   $ => choice(
+			$._literal,
+			$._typeref,
+			$.exprSizeof,
+			$.exprTypeof,
 		),
 
 		// PascalABC.NET: null-safe доступ к полю  a?.b
@@ -866,9 +889,8 @@ module.exports = grammar({
 
 		// Параметры деконструктора в `is` (ABCPascal.y: pattern_out_param)
 		_isPatternParam: $ => choice(
-			$.matchPatternWild,                                  // _
+			$.matchPatternWild,                                 // _
 			$._literal,                                         // литерал или число
-			seq(choice($.kAdd, $.kSub), $._literal),            // -5, +10
 			seq($.kVar, field('varName', $.identifier),         // var x / var x: T
 				optional(seq(':', field('varType', $.typeref)))
 			),
