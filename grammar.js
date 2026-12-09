@@ -1082,13 +1082,13 @@ module.exports = grammar({
 			field('defaultValue', optional($.defaultValue))
 		),
 
-		// PascalABC.NET: where T: class, new()  /  where T: IComparable
-		// Несколько секций where разделяются запятой или пишутся подряд
+		// PascalABC.NET: where T: class, new(); where U: IComparable;
 		whereClause:     $ => repeat1(seq(
 			$.kWhere,
-			field('param', $.identifier),
+			field('param', delimited1($.identifier)),
 			':',
-			field('constraints', delimited1($.whereConstraint))
+			field('constraints', delimited1($.whereConstraint)),
+			';'
 		)),
 
 		whereConstraint: $ => choice(
@@ -1429,7 +1429,7 @@ module.exports = grammar({
 			),
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			// PascalABC.NET: where T: constraint;
-			optional(seq($.whereClause, ';')),
+			optional($.whereClause),
 			optional($._declClass)
 		),
 
@@ -1553,7 +1553,7 @@ module.exports = grammar({
     			)),
 				';',
     			optional($._procAttributes),
-    			optional(seq($.whereClause, ';'))
+    			optional($.whereClause),
 			),
 
 		_declOperator:   $ => seq(
