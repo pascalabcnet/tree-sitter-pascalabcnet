@@ -358,9 +358,20 @@ module.exports = grammar({
 	],
 
 	conflicts: $ => [
-		// PascalABC.NET: лямбды — cover grammar конфликты
-		[$.lambdaAbc, $.exprParens, $._initializer],
-		[$.exprTuple, $.lambdaAbc, $._initializer],
+		// PascalABC.NET: лямбды — cover grammar конфликты.
+		// Все — из семейства «const x = (y: ...»: record-инициализатор (name: значение),
+		// аргументы лямбды (name: тип) и скобочное выражение начинаются одинаково, а
+		// после «name:» значение и тип пересекаются сами (лямбда против proc-типа,
+		// кортеж против кортежного типа, enum против сравнения). GLR держит обе ветки
+		// до ')' / '->', которые и разрешают неоднозначность — как ABCPascal.y, где
+		// параметры парсятся как выражения и переинтерпретируются в ident_list.
+		[$._ref, $.lambdaArgGroup, $._typeref, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
+		[$._ref, $.lambdaArgGroup],                             // (x, y ...: кортеж-выражение против списка имён параметров
+		[$._ref, $.lambdaArgGroup, $._typeref],                 // (y: ((z, ...: вложенная скобка после «name:»
+		[$._ref, $._typeref],                                   // (y: z;: значение против типа после «name:»
+		[$._ref, $.declEnumValue],                              // (y: (z = 1): сравнение (z = 1) против enum со значением
+		[$.lambdaArgs, $.declArgs],                             // function() ...: лямбда против proc-типа function(args): T
+		[$.lambdaArgGroup, $.declArg],                          // function(x: T; ...: параметры лямбды против параметров процедуры
 		// PascalABC.NET: if cond then expr else ... — парсер заранее не знает,
 		// является ли ветка then выражением (exprIfThen) или инструкцией (ifElse),
 		// поэтому GLR держит обе ветки до конца конструкции (иначе упадёт на else x := 1)
@@ -370,8 +381,6 @@ module.exports = grammar({
 		[$.matchPatternItem, $.matchPatternType],
 		[$._genericName, $._typeref],
 		[$.defProc, $._declClass],
-		// exprNew: new T[n](...) — '(' может быть инициализатором или следующим exprCall
-		[$.exprNew],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
 		[$.implementation, $.blockTr]
@@ -576,7 +585,7 @@ module.exports = grammar({
 			$.exprTuple,
 			$.exprNewAnon,
 			$.exprAwait,
-			// PascalABC.NET: default(T)
+			// PascalABC.NET: default(T), sizeof(T), typeof(T)
 			$.exprDefault,
 			$.exprSizeof,
 			$.exprTypeof,
@@ -588,8 +597,6 @@ module.exports = grammar({
 			$.exprRange,
 			// PascalABC.NET: exit / exit(value)
 			$.exprExit,
-			// Delphi/PascalABC.NET: record constant (Name: 'Иванов'; Age: 20)
-			$.exprRecordConst,
 			// PascalABC.NET: короткие лямбды x->expr, (x,y)->expr, ()->expr
 			$.lambdaAbc
 		),
@@ -597,7 +604,7 @@ module.exports = grammar({
 		// PascalABC.NET: new T(args) — создание объекта (аналог T.Create(args))
 		// new T[n] / new T[n,m] — выделение массива
 		// new T — создание без аргументов (скобки необязательны)
-		exprNew:           $ => prec(PREC.EXPR_NEW, seq(
+		exprNew:           $ => prec.right(PREC.EXPR_NEW, seq(
 			$.kNew,
 			field('type', $._typeref),
 			optional(choice(
@@ -605,7 +612,7 @@ module.exports = grammar({
 				// PascalABC.NET: new T[n](1,2,3) и new T[n,m]((r1),(r2))
 				seq(
 					'[', field('dims', delimited($._expr)), ']',
-					field('initializer', optional(seq('(', $.exprArgs, ')')))
+					field('initializer', optional(seq('(', optional($.exprArgs), ')')))
 				),
 			))
 		)),
@@ -638,18 +645,6 @@ module.exports = grammar({
 			':',
 			field('else', $._expr)
 		)),
-
-		// Delphi/PascalABC.NET: record constant — (Name: 'Иванов'; Age: 20; Weight: 64)
-		exprRecordConst: $ => seq(
-			'(',
-			$.recordConstField,
-			repeat(seq(';', $.recordConstField)),
-			optional(';'),
-			')'
-		),
-		recordConstField: $ => seq(
-			field('name', $.identifier), ':', field('value', $._expr)
-		),
 
 		// PascalABC.NET: ident&<T1, T2>, A.B&<T> — явное
 		// инстанциирование generic как выражение (ABCPascal.y:
@@ -852,28 +847,44 @@ module.exports = grammar({
 		// exprParens ('(' _expr ')') и exprTuple ('(' _expr ',' delimited1 ')').
 		// GLR может совмещать правила только если начальные токены одинаковы.
 		lambdaAbc:       $ => prec.right(PREC.EXPR_LOWEST, seq(
-			field('args', choice(
-				// x -> expr
-				$.identifier,
-				// () -> expr
-				seq('(', ')'),
-				// (x) -> expr — зеркалит exprParens
-				seq('(', $._expr, ')'),
-				// (x, y, ...) -> expr — зеркалит exprTuple
-				seq('(', $._expr, ',', delimited1($._expr), ')')
-			)),
+			choice(
+				// x -> expr (без скобок — без возвращаемого типа)
+				field('args', $.identifier),
+				// (...) [: ReturnType] -> expr
+				seq(
+					field('args', $.lambdaArgs),
+					optional(seq(':', field('type', $.type)))
+				),
+			),
 			$.lambdaArrow,
 			// PascalABC.NET: тело может быть expr, block (begin...end),
 			// или statement (case...end, if...then, for...do и т.д.)
 			field('body', tr($, '_nonEmptyStatement'))
 		)),
 
+		// Общие параметры лямбд (ABCPascal.y: full_lambda_fp_list):
+		//   ()
+		//   (x, y)
+		//   (x: string)
+		//   (x, y: integer; z: real)
+		//   (x; y: integer)
+		lambdaArgs:      $ => seq(
+			'(',
+			delimited($.lambdaArgGroup, ';'),
+			')'
+		),
+
+		lambdaArgGroup:  $ => seq(
+			field('name', delimited1($.identifier)),
+			optional(seq(':', field('type', $.type)))
+		),
+
 		// PascalABC.NET полная запись лямбды в старом стиле
 		lambda: $ => prec(3, seq(
 			choice($.kProcedure, $.kFunction),
 			// PascalABC.NET: function(x, y) -> ..., function(x, y: integer): integer -> ...
-			field('args', optional(choice($.declArgs, $.lambdaDeclArgs))),
-			optional(seq(':', field('type', $.typeref))),
+			field('args', optional($.lambdaArgs)),
+			optional(seq(':', field('type', $.type))),
 			$.lambdaArrow,
 			field('body', tr($, '_nonEmptyStatement'))
 		)),
@@ -1359,15 +1370,14 @@ module.exports = grammar({
 		),
 
 		declVar:         $ => choice(
-			// Стандартное: name: Type [:= value];
+			// Стандартное: name: Type [= value | := value];
 			seq(
 				field('name', delimited1($.identifier)),
 				':',
 				field('type', $.type),
 				optional(choice(
 					field('defaultValue', $.defaultValue),
-					// PascalABC.NET: var f: real->real := x -> expr
-					seq($.kAssign, field('initValue', $._expr)),
+					seq($.kAssign, field('initValue', choice($._expr, $.recInitializer, $.arrInitializer))),
 				)),
 				';'
 			),
@@ -1471,7 +1481,7 @@ module.exports = grammar({
 				// Delphi: field: T = value  /  PascalABC.NET: field: T := value
 				field('defaultValue', optional(choice(
 					$.defaultValue,
-					seq($.kAssign, field('initValue', $._expr))
+					seq($.kAssign, field('initValue', choice($._expr, $.recInitializer, $.arrInitializer))),
 				))),
 				';'
 			),
@@ -1598,9 +1608,6 @@ module.exports = grammar({
 
 		declArgs:        $ => seq('(', delimited($.declArg, ';'), ')'),
 
-		// PascalABC.NET: параметры lambda без типов — procedure(x,y,mb) -> ...
-		lambdaDeclArgs:  $ => seq('(', delimited1($.identifier), ')'),
-
 		declArg:         $ => choice(
 			seq(
 				// PascalABC.NET: атрибут на параметре [NotNull] var x: T
@@ -1661,20 +1668,29 @@ module.exports = grammar({
 			choice($._expr, $.recInitializer, $.arrInitializer)
 		)),
 
-		// record initializer
-		recInitializer:  $ => seq(
+		// Инициализатор записи: (Name: 'Иванов'; Age: 20;)
+		// Имя поля обязательно (как в ABCPascal.y: const_field)
+		recInitializer:      $ => seq(
 			'(',
-			delimited1( $.recInitializerField, ';'),
+			delimited1($.recInitializerField, ';'),
+			optional(';'),
 			')'
 		),
 
-		recInitializerField: $ => choice(
-			seq(field('name',$.identifier), ':', field('value', $._initializer)),
+		recInitializerField: $ => seq(
+			field('name', $.identifier),
+			':',
 			field('value', $._initializer)
 		),
 
-		// array initializer
-		arrInitializer:  $ => prec(1,seq('(', delimited1($._initializer), ')')),
+		// Инициализатор массива: (), (1), (1, 2), ((1, 2), (3, 4))
+		// prec(-1), чтобы плоские (1) и (1, 2) уступали exprParens и exprTuple,
+		// а срабатывали только пустые () или вложенные ((...), (...))
+		arrInitializer:      $ => prec(-1, seq(
+			'(',
+			delimited($._initializer),
+			')'
+		)),
 
 		// TERMINAL SYMBOLS ----------------------------------------------------
 

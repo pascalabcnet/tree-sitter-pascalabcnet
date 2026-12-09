@@ -5,7 +5,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "arrInitializer",
@@ -77,10 +77,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -236,10 +232,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -424,10 +416,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -647,10 +635,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -886,10 +870,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -1129,10 +1109,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -1383,10 +1359,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -1609,10 +1581,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -1775,10 +1743,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -1996,10 +1960,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -2318,6 +2278,10 @@
         "required": false,
         "types": [
           {
+            "type": "arrInitializer",
+            "named": true
+          },
+          {
             "type": "exprAmpersandCall",
             "named": true
           },
@@ -2383,10 +2347,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -2459,6 +2419,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "recInitializer",
             "named": true
           }
         ]
@@ -2924,10 +2888,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -3071,10 +3031,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -3458,10 +3414,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -3814,6 +3766,10 @@
         "required": false,
         "types": [
           {
+            "type": "arrInitializer",
+            "named": true
+          },
+          {
             "type": "exprAmpersandCall",
             "named": true
           },
@@ -3879,10 +3835,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -3955,6 +3907,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "recInitializer",
             "named": true
           }
         ]
@@ -4069,10 +4025,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -4421,10 +4373,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -4697,10 +4645,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -4869,10 +4813,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -5104,10 +5044,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -5349,10 +5285,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -5545,10 +5477,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -5705,10 +5633,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -5904,10 +5828,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -6067,10 +5987,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -6310,10 +6226,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -6466,10 +6378,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -6616,10 +6524,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -6785,10 +6689,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -6926,10 +6826,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -7078,10 +6974,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -7247,10 +7139,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -7402,10 +7290,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -7552,10 +7436,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -7699,10 +7579,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -7873,10 +7749,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -8087,10 +7959,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -8310,10 +8178,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -8472,10 +8336,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -8613,10 +8473,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -8763,10 +8619,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -8928,10 +8780,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -9083,10 +8931,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -9233,10 +9077,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -9310,21 +9150,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "exprRecordConst",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "recordConstField",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -9425,10 +9250,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -9580,10 +9401,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -9730,10 +9547,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -9877,10 +9690,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -10033,10 +9842,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -10214,10 +10019,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -10399,10 +10200,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -10567,10 +10364,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -10809,10 +10602,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -11019,10 +10808,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -11187,10 +10972,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -11344,10 +11125,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -11552,10 +11329,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -11775,10 +11548,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -11934,10 +11703,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -12321,10 +12086,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -12484,10 +12245,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -12717,10 +12474,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -12880,10 +12633,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -13102,10 +12851,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -13387,10 +13132,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -13642,10 +13383,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -13996,11 +13733,7 @@
         "required": false,
         "types": [
           {
-            "type": "declArgs",
-            "named": true
-          },
-          {
-            "type": "lambdaDeclArgs",
+            "type": "lambdaArgs",
             "named": true
           }
         ]
@@ -14087,10 +13820,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -14232,7 +13961,7 @@
         "required": false,
         "types": [
           {
-            "type": "typeref",
+            "type": "type",
             "named": true
           }
         ]
@@ -14262,163 +13991,15 @@
     "named": true,
     "fields": {
       "args": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "exprAmpersandCall",
-            "named": true
-          },
-          {
-            "type": "exprAs",
-            "named": true
-          },
-          {
-            "type": "exprAwait",
-            "named": true
-          },
-          {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
-            "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
-            "named": true
-          },
-          {
-            "type": "exprDot",
-            "named": true
-          },
-          {
-            "type": "exprExit",
-            "named": true
-          },
-          {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
-            "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
-            "named": true
-          },
-          {
-            "type": "exprNullDot",
-            "named": true
-          },
-          {
-            "type": "exprNullSubscript",
-            "named": true
-          },
-          {
-            "type": "exprParens",
-            "named": true
-          },
-          {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
-            "type": "exprSubscript",
-            "named": true
-          },
-          {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
-            "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
-            "named": true
-          },
           {
             "type": "identifier",
             "named": true
           },
           {
-            "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
+            "type": "lambdaArgs",
             "named": true
           }
         ]
@@ -14505,10 +14086,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -14644,6 +14221,16 @@
             "named": true
           }
         ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -14658,15 +14245,45 @@
     }
   },
   {
-    "type": "lambdaDeclArgs",
+    "type": "lambdaArgGroup",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "lambdaArgs",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
-          "type": "identifier",
+          "type": "lambdaArgGroup",
           "named": true
         }
       ]
@@ -14746,10 +14363,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -15022,10 +14635,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -15232,10 +14841,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -15415,10 +15020,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -15628,10 +15229,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -15798,10 +15395,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -15958,10 +15551,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -16209,10 +15798,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -16667,10 +16252,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -16991,10 +16572,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -17244,10 +16821,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -17637,10 +17210,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -17863,10 +17432,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -17973,7 +17538,7 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "identifier",
@@ -18058,10 +17623,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -18135,172 +17696,6 @@
           },
           {
             "type": "recInitializer",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "recordConstField",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "exprAmpersandCall",
-            "named": true
-          },
-          {
-            "type": "exprAs",
-            "named": true
-          },
-          {
-            "type": "exprAwait",
-            "named": true
-          },
-          {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
-            "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
-            "named": true
-          },
-          {
-            "type": "exprDot",
-            "named": true
-          },
-          {
-            "type": "exprExit",
-            "named": true
-          },
-          {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
-            "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
-            "named": true
-          },
-          {
-            "type": "exprNullDot",
-            "named": true
-          },
-          {
-            "type": "exprNullSubscript",
-            "named": true
-          },
-          {
-            "type": "exprParens",
-            "named": true
-          },
-          {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
-            "type": "exprSubscript",
-            "named": true
-          },
-          {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
-            "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           }
         ]
@@ -18391,10 +17786,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -18628,10 +18019,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -18792,10 +18179,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -19093,10 +18476,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -19247,10 +18626,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -19398,10 +18773,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -19566,10 +18937,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -20200,10 +19567,6 @@
           "named": true
         },
         {
-          "type": "exprRecordConst",
-          "named": true
-        },
-        {
           "type": "exprSizeof",
           "named": true
         },
@@ -20422,10 +19785,6 @@
         },
         {
           "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprRecordConst",
           "named": true
         },
         {
@@ -21291,10 +20650,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -21501,10 +20856,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -21684,10 +21035,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
@@ -21897,10 +21244,6 @@
             "named": true
           },
           {
-            "type": "exprRecordConst",
-            "named": true
-          },
-          {
             "type": "exprSizeof",
             "named": true
           },
@@ -22064,10 +21407,6 @@
           },
           {
             "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprRecordConst",
             "named": true
           },
           {
