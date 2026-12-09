@@ -931,21 +931,35 @@ module.exports = grammar({
 
 		// TYPES ---------------------------------------------------------------
 
-		type:            $ => pp($,choice(
-			$.typeref,
+		type:            $ => pp($, choice(
+			$._typeArg,
 			$.declEnum,
-			$.declSet,
-			$.declArray,
-			$.declFile,
 			$.declString,
-			$.declProcRef,
-			// PascalABC.NET
-			$.declSequence,
-			$.typerefFunc,
 			// Поддиапазонный тип: 1..10, 'a'..'z', one..three, false..true
-			// (ABCPascal.y: simple_type: range_expr tkDotDot range_expr — diapason)
 			$.declSubrange,
 		)),
+
+		// Любой тип, допустимый в аргументах шаблонов (<T>), кортежах ((T1, T2))
+		// и функциональных типах (T1 -> T2). Исключает declEnum, чтобы не было
+		// конфликта скобок '(' ... ')' с tupleTypeRef.
+		_typeArg:        $ => choice(
+			$.typeref,
+			$.tupleTypeRef,
+			$._structuredType,
+			$._procType,
+		),
+
+		_structuredType: $ => choice(
+			$.declArray,
+			$.declSet,
+			$.declFile,
+			$.declSequence,
+		),
+
+		_procType:       $ => choice(
+			$.typerefFunc,
+			$.declProcRef,
+		),
 
 		// PascalABC.NET: sequence of T — ленивая последовательность элементов
 		declSequence:    $ => seq($.kSequence, $.kOf, $.type),
@@ -953,7 +967,9 @@ module.exports = grammar({
 		// PascalABC.NET: T1->T2 — функциональный тип (тип лямбды)
 		// Правоассоциативен: integer->integer->boolean = integer->(integer->boolean)
 		typerefFunc:     $ => prec.right(0, seq(
-			field('from', choice($._typeref, $.typerefVoid)), $.kArrow, field('to', choice($.type, $.typerefVoid))
+			field('from', choice($._typeref, $.tupleTypeRef, $.typerefVoid)),
+			$.kArrow,
+			field('to', choice($._typeArg, $.typerefVoid))
 		)),
 
 		// PascalABC.NET: () как пустой тип (void/unit) в функциональных типах
@@ -962,7 +978,9 @@ module.exports = grammar({
 		typeref:         $ => $._typeref,
 
 		_typeref:        $ => choice(
-			$.identifier, $.typerefDot,
+			$.identifier,
+			alias($.kString, $.identifier),
+			$.typerefDot,
 			$.typerefTpl,
 			$.typerefPtr,
 			// PascalABC.NET: T? — Nullable тип
@@ -972,17 +990,7 @@ module.exports = grammar({
 		typerefDot:      $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._typeref),
 		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
 		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
-		typerefArgs:     $ => delimited1(
-			choice(
-				$._typeref,
-				$.tupleTypeRef,
-				$.declArray,
-				$.declSet,
-				$.declSequence,
-				$.typerefFunc,
-				$.declProcRef,
-			)
-		),
+		typerefArgs:     $ => delimited1($._typeArg),
 
 		// PascalABC.NET: T? — постфиксный ? делает тип nullable
 		// prec(2) чтобы выигрывать у typerefDot при T?.Member
@@ -991,7 +999,7 @@ module.exports = grammar({
 		// PascalABC.NET: кортежный тип возврата: (T1, T2)
 		//   function DivMod(a,b: integer): (integer, integer)
 		tupleTypeRef:      $ => prec(1, seq(
-			'(', delimited1($.typeref), ')'
+			'(', delimited1($._typeArg), ')'
 		)),
 
 		// GENERIC TYPE DECLARATION --------------------------------------------
@@ -1167,7 +1175,7 @@ module.exports = grammar({
 				),
 			),
 			field('args', optional($.declArgs)),
-			optional(seq(':', field('type', choice($.type, $.tupleTypeRef)))),
+			optional(seq(':', field('type', $.type))),
 			optional(seq(';', $._shortProcAttributes)),
 			$.kAssign,
 			// _nonEmptyStatement уже включает точку с запятой ';' в конце
@@ -1340,9 +1348,9 @@ module.exports = grammar({
 		),
 		// Правая ассоциативность для жадности при захватывании kOf
 		declFile:        $ => prec.right(seq($.kFile, optional(seq($.kOf, $.type)))),
-		declString:      $ => prec.left(seq(
+		declString: $ => prec(1, seq(
 			$.kString,
-			optional(seq('[', $._expr, ']'))
+			'[', $._expr, ']'
 		)),
 
 		declProcRef:     $ => prec.right(1,seq(
@@ -1483,9 +1491,7 @@ module.exports = grammar({
     			field('args', optional($.declArgs)),
     			optional(seq(
         			':',
-        			// PascalABC.NET: тип возврата может быть кортежем (T1, T2)
-        			// или сложным типом (array of T, array[,] of Color)
-        			field('type', choice($.type, $.tupleTypeRef)),
+        			field('type', $.type),
     			)),
 				';',
     			optional($._procAttributes),

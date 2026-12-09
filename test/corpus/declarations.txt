@@ -15,7 +15,7 @@ begin
 end.
 
 --------------------------------------------------------------------------------
-(root (program (kProgram) (moduleName (identifier)) (declConsts (kConst) (declConst name: (identifier) defaultValue: (defaultValue (kEq) (literalNumber)))) (declVars (kVar) (declVar name: (identifier) type: (type (typeref (identifier)))) (declVar name: (identifier) type: (type (declString (kString))))) (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))
+(root (program (kProgram) (moduleName (identifier)) (declConsts (kConst) (declConst name: (identifier) defaultValue: (defaultValue (kEq) (literalNumber)))) (declVars (kVar) (declVar name: (identifier) type: (type (typeref (identifier)))) (declVar name: (identifier) type: (type (typeref (identifier))))) (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))
 ================================================================================
 procedure / function
 ================================================================================
@@ -311,3 +311,23 @@ end;
 --------------------------------------------------------------------------------
 
 (root (defProc header: (declProc (kProcedure) name: (genericTpl entity: (identifier) (kLt) args: (genericArgs (genericArg name: (identifier))) (kGt)) (whereClause (kWhere) param: (identifier) constraints: (whereConstraint (kRecord)))) body: (block (kBegin) (kEnd))))
+
+================================================================================
+составные типы, кортежи в шаблонах и функциональных типах, is/new (TestSuite: intellisense_tests\dict1.pas)
+================================================================================
+var
+  dict: Dictionary<(longword, longword), List<(integer, array of string)>>;
+  fn: (integer, string) -> (boolean, sequence of integer);
+  curry: integer -> integer -> boolean;
+
+begin
+  dict := new Dictionary<(longword, longword), List<(integer, array of string)>>;
+  if b is IEnumerable<char> then
+    Print(1)
+  else
+    Print(2);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (declVars (kVar) (declVar name: (identifier) type: (type (typeref (typerefTpl entity: (identifier) (kLt) args: (typerefArgs (tupleTypeRef (typeref (identifier)) (typeref (identifier))) (typeref (typerefTpl entity: (identifier) (kLt) args: (typerefArgs (tupleTypeRef (typeref (identifier)) (declArray (kArray) (kOf) (type (typeref (identifier)))))) (kGt)))) (kGt))))) (declVar name: (identifier) type: (type (typerefFunc from: (tupleTypeRef (typeref (identifier)) (typeref (identifier))) (kArrow) to: (tupleTypeRef (typeref (identifier)) (declSequence (kSequence) (kOf) (type (typeref (identifier)))))))) (declVar name: (identifier) type: (type (typerefFunc from: (identifier) (kArrow) to: (typerefFunc from: (identifier) (kArrow) to: (typeref (identifier))))))) (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprNew (kNew) type: (typerefTpl entity: (identifier) (kLt) args: (typerefArgs (tupleTypeRef (typeref (identifier)) (typeref (identifier))) (typeref (typerefTpl entity: (identifier) (kLt) args: (typerefArgs (tupleTypeRef (typeref (identifier)) (declArray (kArray) (kOf) (type (typeref (identifier)))))) (kGt)))) (kGt)))) (ifElse (kIf) condition: (exprIs lhs: (identifier) operator: (kIs) rhs: (typerefTpl entity: (identifier) (kLt) args: (typerefArgs (typeref (identifier))) (kGt))) (kThen) then: (exprCall entity: (identifier) args: (exprArgs (literalNumber))) (kElse) else: (exprCall entity: (identifier) args: (exprArgs (literalNumber)))) (kEnd)) (kEndDot)))

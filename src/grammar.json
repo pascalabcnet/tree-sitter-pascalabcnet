@@ -6876,7 +6876,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "typeref"
+              "name": "_typeArg"
             },
             {
               "type": "SYMBOL",
@@ -6884,37 +6884,68 @@
             },
             {
               "type": "SYMBOL",
-              "name": "declSet"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declArray"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declFile"
-            },
-            {
-              "type": "SYMBOL",
               "name": "declString"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declProcRef"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declSequence"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "typerefFunc"
             },
             {
               "type": "SYMBOL",
               "name": "declSubrange"
             }
           ]
+        }
+      ]
+    },
+    "_typeArg": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "typeref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tupleTypeRef"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_structuredType"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_procType"
+        }
+      ]
+    },
+    "_structuredType": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "declArray"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "declSet"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "declFile"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "declSequence"
+        }
+      ]
+    },
+    "_procType": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "typerefFunc"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "declProcRef"
         }
       ]
     },
@@ -6953,6 +6984,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "tupleTypeRef"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "typerefVoid"
                 }
               ]
@@ -6970,7 +7005,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "type"
+                  "name": "_typeArg"
                 },
                 {
                   "type": "SYMBOL",
@@ -7005,6 +7040,15 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "kString"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -7147,37 +7191,8 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_typeref"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "tupleTypeRef"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "declArray"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "declSet"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "declSequence"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "typerefFunc"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "declProcRef"
-                        }
-                      ]
+                      "type": "SYMBOL",
+                      "name": "_typeArg"
                     },
                     {
                       "type": "STRING",
@@ -7193,37 +7208,8 @@
           ]
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_typeref"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "tupleTypeRef"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declArray"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declSet"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declSequence"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "typerefFunc"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "declProcRef"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_typeArg"
         }
       ]
     },
@@ -7270,7 +7256,7 @@
                         "members": [
                           {
                             "type": "SYMBOL",
-                            "name": "typeref"
+                            "name": "_typeArg"
                           },
                           {
                             "type": "STRING",
@@ -7287,7 +7273,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "typeref"
+                "name": "_typeArg"
               }
             ]
           },
@@ -8564,17 +8550,8 @@
                   "type": "FIELD",
                   "name": "type",
                   "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "type"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "tupleTypeRef"
-                      }
-                    ]
+                    "type": "SYMBOL",
+                    "name": "type"
                   }
                 }
               ]
@@ -9722,8 +9699,8 @@
       }
     },
     "declString": {
-      "type": "PREC_LEFT",
-      "value": 0,
+      "type": "PREC",
+      "value": 1,
       "content": {
         "type": "SEQ",
         "members": [
@@ -9732,29 +9709,16 @@
             "name": "kString"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "["
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_expr"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "]"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
+            "type": "STRING",
+            "value": "["
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_expr"
+          },
+          {
+            "type": "STRING",
+            "value": "]"
           }
         ]
       }
@@ -10784,17 +10748,8 @@
                   "type": "FIELD",
                   "name": "type",
                   "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "type"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "tupleTypeRef"
-                      }
-                    ]
+                    "type": "SYMBOL",
+                    "name": "type"
                   }
                 }
               ]

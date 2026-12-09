@@ -2726,10 +2726,6 @@
         "required": false,
         "types": [
           {
-            "type": "tupleTypeRef",
-            "named": true
-          },
-          {
             "type": "type",
             "named": true
           }
@@ -4566,10 +4562,6 @@
         "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "tupleTypeRef",
-            "named": true
-          },
           {
             "type": "type",
             "named": true
@@ -20516,7 +20508,35 @@
       "required": true,
       "types": [
         {
+          "type": "declArray",
+          "named": true
+        },
+        {
+          "type": "declFile",
+          "named": true
+        },
+        {
+          "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declSequence",
+          "named": true
+        },
+        {
+          "type": "declSet",
+          "named": true
+        },
+        {
+          "type": "tupleTypeRef",
+          "named": true
+        },
+        {
           "type": "typeref",
+          "named": true
+        },
+        {
+          "type": "typerefFunc",
           "named": true
         }
       ]
@@ -20560,6 +20580,10 @@
         },
         {
           "type": "declSubrange",
+          "named": true
+        },
+        {
+          "type": "tupleTypeRef",
           "named": true
         },
         {
@@ -20617,6 +20641,10 @@
           "named": true
         },
         {
+          "type": "declFile",
+          "named": true
+        },
+        {
           "type": "declProcRef",
           "named": true
         },
@@ -20629,31 +20657,15 @@
           "named": true
         },
         {
-          "type": "identifier",
-          "named": true
-        },
-        {
           "type": "tupleTypeRef",
           "named": true
         },
         {
-          "type": "typerefDot",
+          "type": "typeref",
           "named": true
         },
         {
           "type": "typerefFunc",
-          "named": true
-        },
-        {
-          "type": "typerefNullable",
-          "named": true
-        },
-        {
-          "type": "typerefPtr",
-          "named": true
-        },
-        {
-          "type": "typerefTpl",
           "named": true
         }
       ]
@@ -20740,6 +20752,10 @@
             "named": true
           },
           {
+            "type": "tupleTypeRef",
+            "named": true
+          },
+          {
             "type": "typerefDot",
             "named": true
           },
@@ -20766,7 +20782,35 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "declArray",
+            "named": true
+          },
+          {
+            "type": "declFile",
+            "named": true
+          },
+          {
+            "type": "declProcRef",
+            "named": true
+          },
+          {
+            "type": "declSequence",
+            "named": true
+          },
+          {
+            "type": "declSet",
+            "named": true
+          },
+          {
+            "type": "tupleTypeRef",
+            "named": true
+          },
+          {
+            "type": "typeref",
+            "named": true
+          },
+          {
+            "type": "typerefFunc",
             "named": true
           },
           {
