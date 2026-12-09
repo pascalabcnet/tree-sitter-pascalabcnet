@@ -2622,7 +2622,7 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -13898,11 +13898,19 @@
           "named": true
         },
         {
+          "type": "kAdd",
+          "named": true
+        },
+        {
           "type": "kFalse",
           "named": true
         },
         {
           "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
           "named": true
         },
         {
@@ -13970,7 +13978,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "identifier",
@@ -16398,11 +16406,19 @@
       "required": false,
       "types": [
         {
+          "type": "kAdd",
+          "named": true
+        },
+        {
           "type": "kFalse",
           "named": true
         },
         {
           "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
           "named": true
         },
         {
@@ -16500,11 +16516,19 @@
           "named": true
         },
         {
+          "type": "kAdd",
+          "named": true
+        },
+        {
           "type": "kFalse",
           "named": true
         },
         {
           "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
           "named": true
         },
         {
@@ -16738,11 +16762,19 @@
           "named": true
         },
         {
+          "type": "kAdd",
+          "named": true
+        },
+        {
           "type": "kFalse",
           "named": true
         },
         {
           "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
           "named": true
         },
         {
@@ -16824,11 +16856,19 @@
       "required": true,
       "types": [
         {
+          "type": "kAdd",
+          "named": true
+        },
+        {
           "type": "kFalse",
           "named": true
         },
         {
           "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSub",
           "named": true
         },
         {

@@ -309,7 +309,7 @@ function statements(trailing) {
 			seq($._expr, ...semicolon),
 		)],
 
-		[rn('goto'),        $ => seq($.kGoto, $.identifier, ...semicolon)],
+		[rn('goto'),        $ => seq($.kGoto, $._labelName, ...semicolon)],
 
 		[rn('_nonEmptyStatementWithoutBlock'), $ => choice(
 			seq($.assignment, ...semicolon),
@@ -532,7 +532,10 @@ module.exports = grammar({
 		)),
 		// var x, y: integer;
 		varDef:          $ => seq($.kVar, delimited1($.identifier), ':', field('type', $.type)),
-		label:           $ => seq($.identifier, ':'),
+		
+		_labelName:      $ => choice($.identifier, $._decimalInt),
+
+		label:           $ => seq($._labelName, ':'),
 		caseLabel:       $ => seq(delimited1($._expr), ':'),
 
 		_statements:     $ => repeat1(choice($._statement,  $.label)),
@@ -762,7 +765,7 @@ module.exports = grammar({
 			$.matchPatternDeconstr,
 			$.matchPatternCollection,
 			$.matchPatternTuple,
-			$._literal
+			$._signedLiteral
 		),
 
 		// [1, var x, _, ..] — паттерн коллекции
@@ -815,10 +818,15 @@ module.exports = grammar({
 
 		// Допустимые атомарные значения в паттерне (ABCPascal.y: const_pattern_expression)
 		_matchConstExpr:   $ => choice(
-			$._literal,
+			$._signedLiteral,
 			$._typeref,
 			$.exprSizeof,
 			$.exprTypeof,
+		),
+
+		_signedLiteral:  $ => choice(
+			$._literal,
+			seq(choice($.kAdd, $.kSub), $.literalNumber),
 		),
 
 		// PascalABC.NET: null-safe доступ к полю  a?.b
@@ -890,7 +898,7 @@ module.exports = grammar({
 		// Параметры деконструктора в `is` (ABCPascal.y: pattern_out_param)
 		_isPatternParam: $ => choice(
 			$.matchPatternWild,                                 // _
-			$._literal,                                         // литерал или число
+			$._signedLiteral,                                   // литерал или число
 			seq($.kVar, field('varName', $.identifier),         // var x / var x: T
 				optional(seq(':', field('varType', $.typeref)))
 			),
@@ -1102,16 +1110,20 @@ module.exports = grammar({
 		),
 		literalString:   $ => repeat1($._literalString),
 		_literalString:  $ => choice(/'([^']|'{2})*'/, $.literalChar),
-		literalChar:     $ => seq('#', $._literalInt),
+		literalChar:     $ => seq('#', token.immediate(/[0-9][0-9_]*/)),
 		literalNumber:   $ => choice(
-			$._literalInt, $._literalFloat,
+			$._literalInt, 
+			$._literalFloat,
 			$.literalBigInt, // PascalABC.NET: 123bi
 		),
+
+		_decimalInt: $ => /[0-9][0-9_]*/,
+
 		_literalInt:     $ => choice(
-			token.immediate(/[-+]?[0-9][0-9_]*/),
-			token.immediate(/\$[a-fA-F0-9][a-fA-F0-9_]*/)
+			$._decimalInt,
+			/\$[a-fA-F0-9][a-fA-F0-9_]*/
 		),
-		_literalFloat:   $ => prec(10, /[-+]?[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/),
+		_literalFloat:   $ => prec(10, /[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/),
 
 		// PascalABC.NET: 123bi — BigInteger литерал
 		literalBigInt:          $ => token(/[0-9]+[bB][iI]/),
@@ -1375,7 +1387,7 @@ module.exports = grammar({
 		),
 
 		declLabels:      $ => seq($.kLabel, delimited1($.declLabel), ';'),
-		declLabel:       $ => field('name', $.identifier),
+		declLabel:       $ => field('name', $._labelName),
 
 		// Type declarations
 
