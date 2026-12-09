@@ -348,12 +348,13 @@ function statements(trailing) {
 module.exports = grammar({
 	name: "pascalabcnet",
 
-	extras: $ => [$._space, $.comment, $.pp],
+	extras: $ => [$._space, $.comment, $.ppElseBlock, $.pp],
 
 	word: $ => $.identifier,
 
 	externals: $ => [
 		$.lambdaArrow,
+		$.ppElseBlock
 	],
 
 	conflicts: $ => [

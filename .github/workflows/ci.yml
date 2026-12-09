@@ -38,11 +38,30 @@ jobs:
       - name: Сборка нативных библиотек (Windows)
         if: runner.os == 'Windows'
         run: scripts\build-native.cmd --with-fixtures
+
       - name: Сборка нативных библиотек (Linux/macOS)
         if: runner.os != 'Windows'
         run: make -C native all fixtures
+
+      - name: Настройка MSVC (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Юнит-тесты сканера (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          cl /nologo /W4 /utf-8 /I src test\scanner_test.c /Fo:test\ /Fe:test\scanner_test.exe
+          test\scanner_test.exe
+
+      - name: Юнит-тесты сканера (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          cc -Wall -Wextra -I src test/scanner_test.c -o test/scanner_test
+          ./test/scanner_test
+      
       - name: Тесты биндингов и smoke-тесты
         run: dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests -c Release
+
       - name: TestSuite основного репозитория
         uses: actions/checkout@v4
         with:
@@ -50,8 +69,10 @@ jobs:
           path: external/TestSuite-src
           sparse-checkout: TestSuite
           sparse-checkout-cone-mode: false
+      
       - name: Харнес TestSuite (baseline)
         run: dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- external/TestSuite-src/TestSuite
+        
       - name: Нативные библиотеки (артефакты)
         uses: actions/upload-artifact@v4
         with:

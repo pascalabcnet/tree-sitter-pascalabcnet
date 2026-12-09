@@ -10,3 +10,9 @@ out/
 *.pdb
 *.user
 *.suo
+
+# C-тесты сканера
+test/scanner_test
+test/scanner_test.exe
+test/*.obj
+test/*.o

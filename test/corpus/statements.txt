@@ -105,3 +105,19 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (exprCall entity: (identifier) args: (exprArgs (identifier))) (exprCall entity: (identifier) args: (exprArgs (identifier))) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd)) (kEndDot)))
+
+================================================================================
+условная компиляция {$IFDEF}...{$ELSE}...{$ENDIF} с вложенностью, строками и комментариями
+================================================================================
+begin
+  assert(i = {$IFDEF DEBUG}2{$ELSE}
+    // {$ENDIF}
+    (* {$ENDIF} *)
+    '''{$ENDIF}'''
+    {$IFNDEF INNER}3{$ENDIF}
+  {$ENDIF});
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (exprCall entity: (identifier) args: (exprArgs (exprBinary lhs: (identifier) operator: (kEq) (pp) rhs: (literalNumber))) (ppElseBlock)) (kEnd)) (kEndDot)))
