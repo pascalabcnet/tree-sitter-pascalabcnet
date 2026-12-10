@@ -691,7 +691,7 @@ module.exports = grammar({
 		// Например: var x := Pair&<integer,string>.Create(1,'a')
 		exprAmpersandCall: $ => prec.left(PREC.EXPR_POSTFIX, seq(
 			field('entity', $._ref), '&',
-			$.kLt, field('typeArgs', delimited1($._typeref)), $.kGt
+			$.kLt, field('typeArgs', $.typerefArgs), $.kGt
 		)),
 
 		// PascalABC.NET: x -> expr  — лямбда с одним параметром без типа

@@ -64,7 +64,7 @@ end.
 
 --------------------------------------------------------------------------------
 
-(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprDot lhs: (exprAmpersandCall entity: (identifier) (kLt) typeArgs: (identifier) (kGt)) operator: (kDot) rhs: (identifier))) (kEnd)) (kEndDot)))
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprDot lhs: (exprAmpersandCall entity: (identifier) (kLt) typeArgs: (typerefArgs (typeref (identifier))) (kGt)) operator: (kDot) rhs: (identifier))) (kEnd)) (kEndDot)))
 
 ================================================================================
 as expression (TestSuite: cast3.pas)

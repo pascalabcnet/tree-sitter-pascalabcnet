@@ -5359,31 +5359,11 @@
         ]
       },
       "typeArgs": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
-            "named": true
-          },
-          {
-            "type": "typerefTpl",
+            "type": "typerefArgs",
             "named": true
           }
         ]
