@@ -1597,6 +1597,7 @@ module.exports = grammar({
 		declIntf:        $ => seq(
 			$.kInterface,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
+			optional($.whereClause),
 			optional($._declClass)
 		),
 

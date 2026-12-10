@@ -11519,6 +11519,18 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "whereClause"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "_declClass"
             },
             {
