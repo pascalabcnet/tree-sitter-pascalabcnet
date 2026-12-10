@@ -171,15 +171,7 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
-            "named": true
-          },
-          {
-            "type": "exprBinary",
             "named": true
           },
           {
@@ -204,10 +196,6 @@
           },
           {
             "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
             "named": true
           },
           {
@@ -240,10 +228,6 @@
           },
           {
             "type": "exprSubscript",
-            "named": true
-          },
-          {
-            "type": "exprTernary",
             "named": true
           },
           {
@@ -19781,15 +19765,7 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprBinary",
           "named": true
         },
         {
@@ -19814,10 +19790,6 @@
         },
         {
           "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
           "named": true
         },
         {
@@ -19850,10 +19822,6 @@
         },
         {
           "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprTernary",
           "named": true
         },
         {

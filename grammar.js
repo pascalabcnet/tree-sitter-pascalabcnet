@@ -383,6 +383,7 @@ module.exports = grammar({
 		[$.defProc, $._declClass],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
+		[$.tupleTarget, $._expr],
 		[$.implementation, $.blockTr]
 	],
 
@@ -509,12 +510,10 @@ module.exports = grammar({
 		...statements(true),
 
 		assignment:      $ => choice(
+			// Обычное присваивание: x := 1, a[i] += 2, obj.prop := 3, p^ := 4
+			// (ABCPascal.y: var_reference assign_operator expr_with_func_decl_lambda)
 			op.infix(1,
-				choice(
-					$._expr,
-					// PascalABC.NET: кортежное присваивание (a,b) := (b,a)
-					$.tupleTarget,
-				),
+				$._ref,
 				choice(
 					$.kAssign,
 					$.kAssignAdd,
@@ -522,6 +521,12 @@ module.exports = grammar({
 					$.kAssignMul,
 					$.kAssignDiv
 				),
+				$._expr
+			),
+			// PascalABC.NET: кортежное присваивание (a, b) := (b, a) — только :=
+			op.infix(1,
+				$.tupleTarget,
+				$.kAssign,
 				$._expr
 			),
 			// PascalABC.NET: var x := 0, var (a,b) := ..., (var a, var b) := ... (строго :=)
@@ -543,9 +548,9 @@ module.exports = grammar({
 		),
 		
 		// PascalABC.NET: (a, b, c) — левая часть кортежного присваивания
-		// Структура идентична exprTuple чтобы GLR мог совмещать
+		// (ABCPascal.y: tkRoundOpen variable tkComma variable_list tkRoundClose)
 		tupleTarget:     $ => seq(
-			'(', $._expr, ',', delimited1($._expr), ')'
+			'(', $._ref, ',', delimited1($._ref), ')'
 		),
 		
 		// PascalABC.NET: var (a, b) := ReadInteger2

@@ -3395,17 +3395,8 @@
                 "type": "FIELD",
                 "name": "lhs",
                 "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_expr"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "tupleTarget"
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "_ref"
                 }
               },
               {
@@ -3435,6 +3426,39 @@
                       "name": "kAssignDiv"
                     }
                   ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "rhs",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expr"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "lhs",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "tupleTarget"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "kAssign"
                 }
               },
               {
@@ -3560,7 +3584,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_expr"
+          "name": "_ref"
         },
         {
           "type": "STRING",
@@ -3582,7 +3606,7 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "_expr"
+                          "name": "_ref"
                         },
                         {
                           "type": "STRING",
@@ -3599,7 +3623,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "_expr"
+              "name": "_ref"
             }
           ]
         },
@@ -13271,6 +13295,10 @@
     [
       "_typeref",
       "declEnumValue"
+    ],
+    [
+      "tupleTarget",
+      "_expr"
     ],
     [
       "implementation",
