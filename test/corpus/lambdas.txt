@@ -74,3 +74,15 @@ end;
 --------------------------------------------------------------------------------
 
 (root (defProc header: (declProc (kProcedure) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typerefFunc from: (identifier) (kArrow) to: (typeref (identifier))))))) body: (block (kBegin) (kEnd))))
+
+================================================================================
+лямбда с вложенной распаковкой кортежа
+================================================================================
+
+begin
+  f := \(a, \(b, c)) -> a + b + c;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (lambdaUnpackedTuple (kBackSlashParen) (identifier) (lambdaUnpackedTuple (kBackSlashParen) (identifier) (identifier))) (lambdaArrow) body: (exprBinary lhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier)) operator: (kAdd) rhs: (identifier)))) (kEnd)) (kEndDot)))

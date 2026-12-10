@@ -867,6 +867,11 @@ module.exports = grammar({
 			choice(
 				// x -> expr (без скобок — без возвращаемого типа)
 				field('args', $.identifier),
+				// \(a, b) [: ReturnType] -> expr — одиночный распакованный кортеж без внешних скобок
+				seq(
+					field('args', $.lambdaUnpackedTuple),
+					optional(seq(':', field('type', $.type)))
+				),
 				// (...) [: ReturnType] -> expr
 				seq(
 					field('args', $.lambdaArgs),
@@ -874,8 +879,6 @@ module.exports = grammar({
 				),
 			),
 			$.lambdaArrow,
-			// PascalABC.NET: тело может быть expr, block (begin...end),
-			// или statement (case...end, if...then, for...do и т.д.)
 			field('body', tr($, '_nonEmptyStatement'))
 		)),
 
@@ -891,9 +894,29 @@ module.exports = grammar({
 			')'
 		),
 
-		lambdaArgGroup:  $ => seq(
-			field('name', delimited1($.identifier)),
-			optional(seq(':', field('type', $.type)))
+		lambdaArgGroup:  $ => choice(
+			seq(
+				field('name', delimited1($.identifier)),
+				optional(seq(':', field('type', $.type)))
+			),
+			// PascalABC.NET: (\ (a, b), c) -> ...
+			// Распакованные кортежи внутри скобок не могут иметь явной аннотации типа `: T`
+			$.lambdaUnpackedTuple
+		),
+
+		// PascalABC.NET: распаковка кортежа в параметрах лямбды \(a, b) или \(a, \(b, c))
+		// Минимум два элемента (как в ABCPascal.y: lambda_unpacked_params)
+		lambdaUnpackedTuple: $ => seq(
+			$.kBackSlashParen,
+			$._lambdaUnpackedItem,
+			',',
+			delimited1($._lambdaUnpackedItem),
+			')'
+		),
+
+		_lambdaUnpackedItem: $ => choice(
+			$.identifier,
+			$.lambdaUnpackedTuple
 		),
 
 		// PascalABC.NET полная запись лямбды в старом стиле
@@ -1768,6 +1791,7 @@ module.exports = grammar({
 		kQuestionDot:      $ => '?.', // PascalABC.NET: null-safe точка
 		kQuestionSquare:   $ => '?[', // PascalABC.NET: null-safe индексатор
 		kVertBar:          $ => '|',  // PascalABC.NET: массив |1,2,3|
+		kBackSlashParen:   $ => '\\(',// PascalABC.NET: распаковка кортежа в лямбде \(a, b)
 		kOr:               $ => /or/i,
 		kXor:              $ => /xor/i,
 		kDiv:              $ => /div/i,

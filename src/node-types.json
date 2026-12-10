@@ -14009,6 +14009,10 @@
           {
             "type": "lambdaArgs",
             "named": true
+          },
+          {
+            "type": "lambdaUnpackedTuple",
+            "named": true
           }
         ]
       },
@@ -14258,7 +14262,7 @@
     "fields": {
       "name": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ",",
@@ -14280,6 +14284,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "lambdaUnpackedTuple",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -14292,6 +14306,29 @@
       "types": [
         {
           "type": "lambdaArgGroup",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lambdaUnpackedTuple",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "kBackSlashParen",
+          "named": true
+        },
+        {
+          "type": "lambdaUnpackedTuple",
           "named": true
         }
       ]
@@ -21638,6 +21675,10 @@
   },
   {
     "type": "kAwait",
+    "named": true
+  },
+  {
+    "type": "kBackSlashParen",
     "named": true
   },
   {
