@@ -436,7 +436,8 @@ module.exports = grammar({
 		[$._typeref, $.matchPatternType],
 		[$.matchPatternItem, $.matchPatternType],
 		[$._genericName, $._typeref],
-		[$.defProc, $._declClass],
+		[$.defProc, $._declClassBody],
+		[$._declClassBody],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
 		[$.tupleTarget, $._expr],
@@ -1598,20 +1599,25 @@ module.exports = grammar({
 
 		// Stuff for class/record/interface declarations
 
+		_declClassBody:  $ => choice(
+			// Только поля (завершающая ';' перед end или visibility опциональна)
+			seq(delimited1($.declField, ';'), optional(';')),
+			// Поля + методы/свойства (';' после последнего поля обязательна)
+			seq(delimited1($.declField, ';'), ';', $._classDeclarations),
+			// Только методы/свойства (без полей)
+			$._classDeclarations,
+		),
+
 		_declClass:      $ => seq(
-			optional($._declFields),
-			optional($._classDeclarations),
+			optional($._declClassBody),
 			repeat($.declSection),
 			$.kEnd
 		),
 
 		declSection:     $ => seq(
 			$._visibility,
-			optional($._declFields),
-			optional($._classDeclarations)
+			optional($._declClassBody)
 		),
-
-		_declFields:     $ => repeat1($.declField),
 
 		declField:       $ => choice(
 			// Стандартное поле: name: Type [= value | := value];
@@ -1629,7 +1635,6 @@ module.exports = grammar({
 					$.defaultValue,
 					seq($.kAssign, field('initValue', choice($._expr, $.recInitializer, $.arrInitializer))),
 				))),
-				';'
 			),
 			// PascalABC.NET auto class: поле без типа, только инициализатор
 			// albedo := v4(1, 0, 0, 0);
@@ -1639,7 +1644,6 @@ module.exports = grammar({
 				field('name', $.identifier),
 				$.kAssign,
 				field('initValue', $._expr),
-				';'
 			),
 		),
 
