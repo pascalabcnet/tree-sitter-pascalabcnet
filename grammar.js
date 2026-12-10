@@ -1253,6 +1253,7 @@ module.exports = grammar({
 		_definition:     $ => choice(
 			$.declTypes, $.declVars, $.declConsts, $.defProc,
 			alias($.declProcFwd, $.declProc),
+			alias($.declProcExternal, $.declProc),
 			$.declLabels, $.declUses,
 			// PascalABC.NET: function f(x) := expr; без ; после заголовка
 			$.defProcShort,
@@ -1315,10 +1316,14 @@ module.exports = grammar({
 			field('shortBody', $._nonEmptyStatementWithoutBlock)
 		),
 
-		declProcFwd:     $ => seq(
-			$._declProc,
-			choice(seq($.kForward, ';'), $.procExternal),
-			optional($._procAttributes)
+		declProcFwd:      $ => seq(
+			$._declProcFunc,
+			$.kForward, ';'
+		),
+
+		declProcExternal: $ => seq(
+			$._declProcFunc,
+			$.procExternal
 		),
 
 		// DECLARATIONS -------------------------------------------------------
@@ -1354,6 +1359,7 @@ module.exports = grammar({
 		)),
 		_classDeclarations: $ => repeat1(choice(
 			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
+			alias($.declProcExternal, $.declProc),
 			// PascalABC.NET: тело метода прямо внутри class/record
 			$.defProc,
 			$.defProcShort,
@@ -1427,7 +1433,6 @@ module.exports = grammar({
 		),
 
 		declProc:        $ => seq(
-			optional($.rttiAttributes),
 			choice($._declProc, $._declOperator),
 		),
 
@@ -1595,31 +1600,22 @@ module.exports = grammar({
 
 		// Stuff for procedure / function / operator declarations
 
-		_declProc:       $ => seq(
-   				optional($._procModifiers),
-   				choice(
-   					// ABCPascal.y: proc_name обязателен для procedure/function;
-   					// имя может быть оператором: function operator+(a, b: T): T
-   					// (ABCPascal.y: func_meth_name_ident включает operator_name_ident)
-   					seq(
-   						choice($.kProcedure, $.kFunction),
-   						field('name', prec(1, choice(
-       						$._genericName,
-       						seq($._typeref, $.kDot, $.identifier),
-       						$.operatorNameIdent
-   						))),
-   					),
-   					// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
-   					// необязательно: constructor(args); begin...end;
-   					seq(
-   						choice($.kConstructor, $.kDestructor),
-   						optional(field('name', prec(1, choice(
-       						$._genericName,
-       						seq($._typeref, $.kDot, $.identifier)
-   						)))),
-   					),
-   				),
-    			field('args', optional($.declArgs)),
+		// Заголовок только procedure / function
+		_declProcFunc:   $ => seq(
+				optional($.rttiAttributes),
+				optional($._procModifiers),
+				// ABCPascal.y: proc_name обязателен для procedure/function;
+				// имя может быть оператором: function operator+(a, b: T): T
+				// (ABCPascal.y: func_meth_name_ident включает operator_name_ident)
+				seq(
+					choice($.kProcedure, $.kFunction),
+					field('name', prec(1, choice(
+						$._genericName,
+						seq($._typeref, $.kDot, $.identifier),
+						$.operatorNameIdent
+					))),
+				),
+				field('args', optional($.declArgs)),
     			optional(seq(
         			':',
         			field('type', $.type),
@@ -1627,7 +1623,31 @@ module.exports = grammar({
 				';',
     			optional($._procAttributes),
     			optional($.whereClause),
-			),
+		),
+
+		// Общий заголовок: procedure, function, constructor, destructor
+		_declProc:       $ => choice(
+				$._declProcFunc,
+				// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
+				// необязательно: constructor(args); begin...end;
+				seq(
+					optional($.rttiAttributes),
+					optional($._procModifiers),
+					choice($.kConstructor, $.kDestructor),
+					optional(field('name', prec(1, choice(
+						$._genericName,
+						seq($._typeref, $.kDot, $.identifier)
+					)))),
+					field('args', optional($.declArgs)),
+					optional(seq(
+						':',
+						field('type', $.type),
+					)),
+					';',
+					optional($._procAttributes),
+					optional($.whereClause),
+				),
+		),
 
 		_declOperator:   $ => seq(
 			optional($._procModifiers),
@@ -1717,11 +1737,22 @@ module.exports = grammar({
 			'[', optional(seq($.identifier, ':')), delimited($._ref), ']'
 		)),
 
+		// ABCPascal.y: external_block
+		//   external;
+		//   external 'lib.dll';
+		//   external 'lib.dll' name 'Func';
 		procExternal:    $ => seq(
 			$.kExternal,
-			optional($._expr),
-			optional(seq($.kName, $._expr)),
+			optional(seq(
+				$._externalDirectiveIdent,
+				optional(seq($.kName, $._externalDirectiveIdent))
+			)),
 			';'
+		),
+
+		_externalDirectiveIdent: $ => choice(
+			$.identifier,
+			$.literalString
 		),
 
 		// INITIALIZERS --------------------------------------------------------
