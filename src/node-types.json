@@ -56,6 +56,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -105,6 +109,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -199,6 +207,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -244,6 +256,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -395,6 +411,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -444,6 +464,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -916,6 +940,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -965,6 +993,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -1297,6 +1329,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -1346,6 +1382,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -1462,6 +1502,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -1511,6 +1555,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -1679,6 +1727,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -1728,6 +1780,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -2062,6 +2118,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -2111,6 +2171,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -2620,6 +2684,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -2669,6 +2737,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -2766,6 +2838,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -2815,6 +2891,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -3254,6 +3334,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -3303,6 +3387,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -3678,6 +3766,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -3727,6 +3819,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -3868,6 +3964,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -3917,6 +4017,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -4263,6 +4367,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -4312,6 +4420,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -4524,6 +4636,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -4573,6 +4689,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -4831,6 +4951,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -4880,6 +5004,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -5295,6 +5423,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -5340,6 +5472,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -5467,6 +5603,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -5516,6 +5656,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -5626,6 +5770,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -5675,6 +5823,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -5818,6 +5970,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -5867,6 +6023,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -5980,6 +6140,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -6029,6 +6193,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -6216,6 +6384,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -6265,6 +6437,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -6368,6 +6544,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -6417,6 +6597,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -6517,6 +6701,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -6562,6 +6750,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -6679,6 +6871,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -6724,6 +6920,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -6851,6 +7051,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -6900,6 +7104,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -7013,6 +7221,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -7062,6 +7274,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -7164,6 +7380,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -7213,6 +7433,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -7310,6 +7534,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -7359,6 +7587,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -7456,6 +7688,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -7505,6 +7741,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -7626,6 +7866,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -7675,6 +7919,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -7770,6 +8018,190 @@
     }
   },
   {
+    "type": "exprLetVar",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAs",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprIs",
+            "named": true
+          },
+          {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTernary",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
+        {
+          "type": "kVar",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "exprNew",
     "named": true,
     "fields": {
@@ -7836,6 +8268,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -7885,6 +8321,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -8052,6 +8492,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -8101,6 +8545,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -8210,6 +8658,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -8255,6 +8707,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -8380,6 +8836,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -8425,6 +8885,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -8538,6 +9002,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -8587,6 +9055,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -8689,6 +9161,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -8738,6 +9214,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -8835,6 +9315,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -8884,6 +9368,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9011,6 +9499,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -9056,6 +9548,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9159,6 +9655,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -9208,6 +9708,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9305,6 +9809,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -9354,6 +9862,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9451,6 +9963,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -9500,6 +10016,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9603,6 +10123,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -9652,6 +10176,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -9780,6 +10308,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -9829,6 +10361,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -9958,6 +10494,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -10010,6 +10550,10 @@
           "named": true
         },
         {
+          "type": "exprWithLet",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -10055,6 +10599,176 @@
         },
         {
           "type": "literalString",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "exprWithLet",
+    "named": true,
+    "fields": {
+      "expr": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAs",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprIs",
+            "named": true
+          },
+          {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTernary",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "letBinding",
           "named": true
         }
       ]
@@ -10390,6 +11104,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -10439,6 +11157,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -10554,6 +11276,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -10603,6 +11329,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -10710,6 +11440,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -10759,6 +11493,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -11042,6 +11780,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -11091,6 +11833,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -11200,6 +11946,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -11249,6 +11999,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -11611,6 +12365,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -11660,6 +12418,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -11911,6 +12673,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -11960,6 +12726,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -12908,6 +13678,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -12957,6 +13731,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -13182,6 +13960,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -13231,6 +14013,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -13511,6 +14297,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -13563,6 +14353,10 @@
           "named": true
         },
         {
+          "type": "exprWithLet",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -13604,6 +14398,190 @@
         },
         {
           "type": "literalString",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "letBinding",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "exprAmpersandCall",
+            "named": true
+          },
+          {
+            "type": "exprAs",
+            "named": true
+          },
+          {
+            "type": "exprAwait",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprDefault",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprExit",
+            "named": true
+          },
+          {
+            "type": "exprIfThen",
+            "named": true
+          },
+          {
+            "type": "exprIs",
+            "named": true
+          },
+          {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
+            "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
+            "type": "exprNullDot",
+            "named": true
+          },
+          {
+            "type": "exprNullSubscript",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprRange",
+            "named": true
+          },
+          {
+            "type": "exprSizeof",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTernary",
+            "named": true
+          },
+          {
+            "type": "exprTuple",
+            "named": true
+          },
+          {
+            "type": "exprTypeof",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "lambdaAbc",
+            "named": true
+          },
+          {
+            "type": "literalFormatString",
+            "named": true
+          },
+          {
+            "type": "literalMultilineString",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
+        {
+          "type": "kVar",
           "named": true
         }
       ]
@@ -13898,6 +14876,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -13947,6 +14929,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -14198,6 +15184,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -14247,6 +15237,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -14364,6 +15358,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -14413,6 +15411,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -15045,6 +16047,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -15094,6 +16100,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -15365,6 +16375,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -15414,6 +16428,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -15617,6 +16635,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -15666,6 +16688,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -16104,6 +17130,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -16153,6 +17183,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -16295,6 +17329,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -16344,6 +17382,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -16461,6 +17503,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -16510,6 +17556,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -16691,6 +17741,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -16736,6 +17790,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -17133,6 +18191,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -17182,6 +18244,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -17283,6 +18349,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -17332,6 +18402,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -17433,6 +18507,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -17482,6 +18560,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -18136,6 +19218,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -18185,6 +19271,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -18345,6 +19435,10 @@
           "named": true
         },
         {
+          "type": "exprLetVar",
+          "named": true
+        },
+        {
           "type": "exprNew",
           "named": true
         },
@@ -18390,6 +19484,10 @@
         },
         {
           "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "exprWithLet",
           "named": true
         },
         {
@@ -19343,6 +20441,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -19392,6 +20494,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -19643,6 +20749,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -19692,6 +20802,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {
@@ -19809,6 +20923,10 @@
             "named": true
           },
           {
+            "type": "exprLetVar",
+            "named": true
+          },
+          {
             "type": "exprNew",
             "named": true
           },
@@ -19858,6 +20976,10 @@
           },
           {
             "type": "exprVertArray",
+            "named": true
+          },
+          {
+            "type": "exprWithLet",
             "named": true
           },
           {

@@ -102,3 +102,15 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))
+
+================================================================================
+объявление переменных внутри выражений (exprLetVar и exprWithLet)
+================================================================================
+begin
+  var c := (var a := (var b := 5 + 1) + 2);
+  var d := (var x := 1; var y := 2; x + y);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprLetVar (kVar) name: (identifier) (kAssign) value: (exprBinary lhs: (exprLetVar (kVar) name: (identifier) (kAssign) value: (exprBinary lhs: (literalNumber) operator: (kAdd) rhs: (literalNumber))) operator: (kAdd) rhs: (literalNumber)))) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprWithLet (letBinding (kVar) name: (identifier) (kAssign) value: (literalNumber)) (letBinding (kVar) name: (identifier) (kAssign) value: (literalNumber)) expr: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier)))) (kEnd)) (kEndDot)))

@@ -441,6 +441,7 @@ module.exports = grammar({
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._typeref, $.declEnumValue],
 		[$.tupleTarget, $._expr],
+		[$.varAssignDef, $.exprLetVar, $.letBinding],
 		[$.implementation, $.blockTr]
 	],
 
@@ -695,6 +696,9 @@ module.exports = grammar({
 		_ref:            $ => choice(
 			$._stmtRef,
 			$._literal,
+			// PascalABC.NET: (var x := expr)
+			$.exprLetVar,
+			$.exprWithLet,
 			$.exprBrackets,
 			$.lambda,
 			$.exprVertArray,
@@ -755,6 +759,34 @@ module.exports = grammar({
 			':',
 			field('else', $._expr)
 		)),
+
+		// PascalABC.NET: (var x := expr) — объявление переменной внутри выражения
+		// (ABCPascal.y: var_reference -> tkRoundOpen tkVar identifier tkAssign expr_dq tkRoundClose)
+		exprLetVar:        $ => seq(
+			'(',
+			$.kVar,
+			field('name', $.identifier),
+			$.kAssign,
+			field('value', $._expr),
+			')'
+		),
+
+		// PascalABC.NET: (var a := 1; var b := 2; a + b) — выражение с локальными объявлениями
+		// (ABCPascal.y: variable -> tkRoundOpen var_with_init_for_expr_with_let_list expr tkRoundClose)
+		exprWithLet:       $ => seq(
+			'(',
+			repeat1($.letBinding),
+			field('expr', $._expr),
+			')'
+		),
+
+		letBinding:        $ => seq(
+			$.kVar,
+			field('name', $.identifier),
+			$.kAssign,
+			field('value', $._expr),
+			';'
+		),
 
 		// PascalABC.NET: ident&<T1, T2>, A.B&<T> — явное
 		// инстанциирование generic как выражение (ABCPascal.y:
