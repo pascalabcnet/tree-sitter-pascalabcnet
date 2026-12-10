@@ -5162,6 +5162,10 @@
           "named": true
         },
         {
+          "type": "label",
+          "named": true
+        },
+        {
           "type": "lock",
           "named": true
         },

@@ -1376,15 +1376,16 @@
           "name": "kElse"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_statement"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_statement"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_statementsTr"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2822,18 +2823,11 @@
           "name": "kElse"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_statement"
-          }
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_statementTr"
+              "name": "_statementsTr"
             },
             {
               "type": "BLANK"
@@ -4127,6 +4121,10 @@
             {
               "type": "SYMBOL",
               "name": "_statement"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "label"
             }
           ]
         }

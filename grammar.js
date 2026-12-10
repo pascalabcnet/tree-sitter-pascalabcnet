@@ -266,7 +266,7 @@ function statements(trailing) {
 		)],
 
 		[rn('exceptionElse'), $ => seq(
-			$.kElse, repeat($._statement), lastStatement($)
+			$.kElse, optional(tr($, '_statements'))
 		)],
 
 		[rn('_exceptionHandlers'), $ => seq(
@@ -652,7 +652,7 @@ module.exports = grammar({
 		_statements:     $ => repeat1(choice($._statement,  $.label)),
 		_statementsTr:   $ => seq(
 			repeat(choice($._statement, $.label)),
-			choice(tr($,'_statement'), $._statement)
+			choice(tr($,'_statement'), $._statement, $.label)
 		),
 
 		statements:      $ => $._statements,
