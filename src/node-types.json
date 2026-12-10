@@ -578,27 +578,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -610,19 +594,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -638,35 +610,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -706,43 +654,7 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -813,27 +725,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -845,19 +741,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -873,35 +757,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -941,43 +801,7 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -1299,27 +1123,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -1331,19 +1139,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -1359,35 +1155,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -1416,42 +1188,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -5110,27 +4846,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -5142,19 +4862,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -5170,35 +4878,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -5231,42 +4915,6 @@
         },
         {
           "type": "kElse",
-          "named": true
-        },
-        {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -5341,27 +4989,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -5373,19 +5005,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -5401,35 +5021,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -5458,42 +5054,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -10641,27 +10201,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -10673,19 +10217,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -10701,35 +10233,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -10761,47 +10269,11 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
           "type": "kFinalization",
           "named": true
         },
         {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -10876,27 +10348,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -10908,19 +10364,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -10936,35 +10380,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -10993,42 +10413,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -11606,27 +10990,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -11638,19 +11006,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -11666,35 +11022,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -11723,42 +11055,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -12522,27 +11818,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -12554,19 +11834,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -12582,35 +11850,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -12639,42 +11883,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -12910,27 +12118,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -12942,19 +12134,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -12970,35 +12150,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -13027,42 +12183,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -13128,27 +12248,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -13160,19 +12264,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -13188,35 +12280,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -13245,42 +12313,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -13406,27 +12438,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -13438,19 +12454,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -13466,35 +12470,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -13530,47 +12510,11 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
           "type": "kImplementation",
           "named": true
         },
         {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -13660,27 +12604,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -13692,19 +12620,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -13720,35 +12636,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -13780,47 +12672,11 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
           "type": "kInitialization",
           "named": true
         },
         {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -14946,27 +13802,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -14978,19 +13818,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -15006,35 +13834,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -15063,42 +13867,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -15334,27 +14102,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -15366,19 +14118,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -15394,35 +14134,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -15451,42 +14167,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -15865,27 +14545,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -15897,19 +14561,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -15925,35 +14577,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -15993,47 +14621,11 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
           "type": "kMatch",
           "named": true
         },
         {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "kWith",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -16112,27 +14704,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -16144,19 +14720,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -16172,35 +14736,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -16229,42 +14769,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -18434,27 +16938,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -18466,19 +16954,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -18494,35 +16970,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -18554,43 +17006,7 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -19192,27 +17608,11 @@
           "named": true
         },
         {
-          "type": "exprAs",
-          "named": true
-        },
-        {
           "type": "exprAwait",
           "named": true
         },
         {
-          "type": "exprBinary",
-          "named": true
-        },
-        {
-          "type": "exprBrackets",
-          "named": true
-        },
-        {
           "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDefault",
           "named": true
         },
         {
@@ -19224,19 +17624,7 @@
           "named": true
         },
         {
-          "type": "exprIfThen",
-          "named": true
-        },
-        {
-          "type": "exprIs",
-          "named": true
-        },
-        {
           "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -19252,35 +17640,11 @@
           "named": true
         },
         {
-          "type": "exprRange",
-          "named": true
-        },
-        {
-          "type": "exprSizeof",
-          "named": true
-        },
-        {
           "type": "exprSubscript",
           "named": true
         },
         {
-          "type": "exprTernary",
-          "named": true
-        },
-        {
-          "type": "exprTuple",
-          "named": true
-        },
-        {
-          "type": "exprTypeof",
-          "named": true
-        },
-        {
           "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "exprVertArray",
           "named": true
         },
         {
@@ -19312,43 +17676,7 @@
           "named": true
         },
         {
-          "type": "kFalse",
-          "named": true
-        },
-        {
-          "type": "kNil",
-          "named": true
-        },
-        {
-          "type": "kTrue",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "lambda",
-          "named": true
-        },
-        {
-          "type": "lambdaAbc",
-          "named": true
-        },
-        {
-          "type": "literalFormatString",
-          "named": true
-        },
-        {
-          "type": "literalMultilineString",
-          "named": true
-        },
-        {
-          "type": "literalNumber",
-          "named": true
-        },
-        {
-          "type": "literalString",
           "named": true
         },
         {
@@ -20924,27 +19252,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -20956,19 +19268,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -20984,35 +19284,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -21041,42 +19317,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {
@@ -21312,27 +19552,11 @@
             "named": true
           },
           {
-            "type": "exprAs",
-            "named": true
-          },
-          {
             "type": "exprAwait",
             "named": true
           },
           {
-            "type": "exprBinary",
-            "named": true
-          },
-          {
-            "type": "exprBrackets",
-            "named": true
-          },
-          {
             "type": "exprCall",
-            "named": true
-          },
-          {
-            "type": "exprDefault",
             "named": true
           },
           {
@@ -21344,19 +19568,7 @@
             "named": true
           },
           {
-            "type": "exprIfThen",
-            "named": true
-          },
-          {
-            "type": "exprIs",
-            "named": true
-          },
-          {
             "type": "exprNew",
-            "named": true
-          },
-          {
-            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -21372,35 +19584,11 @@
             "named": true
           },
           {
-            "type": "exprRange",
-            "named": true
-          },
-          {
-            "type": "exprSizeof",
-            "named": true
-          },
-          {
             "type": "exprSubscript",
             "named": true
           },
           {
-            "type": "exprTernary",
-            "named": true
-          },
-          {
-            "type": "exprTuple",
-            "named": true
-          },
-          {
-            "type": "exprTypeof",
-            "named": true
-          },
-          {
             "type": "exprUnary",
-            "named": true
-          },
-          {
-            "type": "exprVertArray",
             "named": true
           },
           {
@@ -21429,42 +19617,6 @@
           },
           {
             "type": "inherited",
-            "named": true
-          },
-          {
-            "type": "kFalse",
-            "named": true
-          },
-          {
-            "type": "kNil",
-            "named": true
-          },
-          {
-            "type": "kTrue",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "lambdaAbc",
-            "named": true
-          },
-          {
-            "type": "literalFormatString",
-            "named": true
-          },
-          {
-            "type": "literalMultilineString",
-            "named": true
-          },
-          {
-            "type": "literalNumber",
-            "named": true
-          },
-          {
-            "type": "literalString",
             "named": true
           },
           {

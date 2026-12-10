@@ -306,7 +306,7 @@ function statements(trailing) {
 		)],
 
 		[rn('_exprAsStatement'),   $ => choice(
-			seq($._expr, ...semicolon),
+			seq($._stmtRef, ...semicolon),
 		)],
 
 		[rn('goto'),        $ => seq($.kGoto, $._labelName, ...semicolon)],
@@ -361,11 +361,36 @@ function procFuncSignature($, withModifiers) {
 }
 
 function shortProcFuncRule($, withModifiers) {
-	return seq(
-		procFuncSignature($, withModifiers),
+	const modPrefix = withModifiers ? [optional($._procModifiers)] : [];
+	const namePart = field('name', prec(1, choice(
+		$._genericName,
+		seq($._typeref, $.kDot, $.identifier),
+		$.operatorNameIdent
+	)));
+	const commonTail = [
+		namePart,
+		field('args', optional($.declArgs)),
+		optional(seq(':', field('type', $.type))),
 		optional(seq(';', $._shortProcAttributes)),
 		$.kAssign,
-		field('shortBody', $._nonEmptyStatementWithoutBlock)
+	];
+
+	return choice(
+		// Короткая функция: тело — выражение (ABCPascal.y: expr_l1_func_decl_lambda)
+		seq(
+			...modPrefix,
+			$.kFunction,
+			...commonTail,
+			field('shortBody', $._expr),
+			';'
+		),
+		// Короткая процедура: тело — инструкция (ABCPascal.y: unlabelled_stmt)
+		seq(
+			...modPrefix,
+			$.kProcedure,
+			...commonTail,
+			field('shortBody', $._nonEmptyStatementWithoutBlock)
+		),
 	);
 }
 
@@ -389,17 +414,14 @@ module.exports = grammar({
 		// кортеж против кортежного типа, enum против сравнения). GLR держит обе ветки
 		// до ')' / '->', которые и разрешают неоднозначность — как ABCPascal.y, где
 		// параметры парсятся как выражения и переинтерпретируются в ident_list.
-		[$._ref, $.lambdaArgGroup, $._typeref, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
-		[$._ref, $.lambdaArgGroup],                             // (x, y ...: кортеж-выражение против списка имён параметров
-		[$._ref, $.lambdaArgGroup, $._typeref],                 // (y: ((z, ...: вложенная скобка после «name:»
-		[$._ref, $._typeref],                                   // (y: z;: значение против типа после «name:»
-		[$._ref, $.declEnumValue],                              // (y: (z = 1): сравнение (z = 1) против enum со значением
+		[$._stmtRef, $.lambdaArgGroup, $._typeref, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
+		[$._stmtRef, $.lambdaArgGroup],                         // (x, y ...: кортеж-выражение против списка имён параметров
+		[$._ref, $._exprAsStatementTr],                
+		[$._stmtRef, $.lambdaArgGroup, $._typeref],             // (y: ((z, ...: вложенная скобка после «name:»                
+		[$._stmtRef, $._typeref],                               // (y: z;: значение против типа после «name:»                         
+		[$._stmtRef, $.declEnumValue],                          // (y: (z = 1): сравнение (z = 1) против enum со значением
 		[$.lambdaArgs, $.declArgs],                             // function() ...: лямбда против proc-типа function(args): T
 		[$.lambdaArgGroup, $.declArg],                          // function(x: T; ...: параметры лямбды против параметров процедуры
-		// PascalABC.NET: if cond then expr else ... — парсер заранее не знает,
-		// является ли ветка then выражением (exprIfThen) или инструкцией (ifElse),
-		// поэтому GLR держит обе ветки до конца конструкции (иначе упадёт на else x := 1)
-		[$.exprIfThen, $._exprAsStatementTr],
 		// Паттерн типа: конфликты из-за разных веток в matchArm
 		[$._typeref, $.matchPatternType],
 		[$.matchPatternItem, $.matchPatternType],
@@ -633,36 +655,46 @@ module.exports = grammar({
 			$.exprTernary,
 		),
 
-		_ref:            $ => choice(
+		// Ссылки и вызовы, допустимые как самостоятельная инструкция
+		// (ABCPascal.y: proc_call / var_reference + new_expr + await + exit)
+		_stmtRef:        $ => choice(
 			$.identifier,
 			// ABCPascal.y: non_reserved — new можно использовать как
 			// имя (New(p) — вызов процедуры указателей, x := new)
 			alias($.kNew, $.identifier),
-			$._literal,  $.inherited, $.exprDot,
-			$.exprBrackets, $.exprParens, $.exprSubscript, $.exprCall,
+			$.inherited,
+			$.exprDot,
+			$.exprParens,
+			$.exprSubscript,
+			$.exprCall,
 			alias($.exprDeref, $.exprUnary),
-			$.lambda,
-			// PascalABC.NET
 			$.exprNullDot,
 			$.exprNullSubscript,
+			$.exprAmpersandCall,
+			// PascalABC.NET: new T(args) / new T[n]
+			$.exprNew,
+			$.exprAwait,
+			// PascalABC.NET: exit / exit(value)
+			$.exprExit,
+		),
+
+		_ref:            $ => choice(
+			$._stmtRef,
+			$._literal,
+			$.exprBrackets,
+			$.lambda,
 			$.exprVertArray,
 			$.exprTuple,
 			$.exprNewAnon,
-			$.exprAwait,
 			// PascalABC.NET: default(T), sizeof(T), typeof(T)
 			$.exprDefault,
 			$.exprSizeof,
 			$.exprTypeof,
 			$.exprIfThen,
-			$.exprAmpersandCall,
-			// PascalABC.NET: new T(args) / new T[n]
-			$.exprNew,
 			// PascalABC.NET: 1..10 как выражение
 			$.exprRange,
-			// PascalABC.NET: exit / exit(value)
-			$.exprExit,
 			// PascalABC.NET: короткие лямбды x->expr, (x,y)->expr, ()->expr
-			$.lambdaAbc
+			$.lambdaAbc,
 		),
 
 		// PascalABC.NET: new T(args) — создание объекта (аналог T.Create(args))
@@ -695,11 +727,11 @@ module.exports = grammar({
 		)),
 
 		// PascalABC.NET: if cond then expr else expr — тернарное выражение
-		exprIfThen:        $ => prec.dynamic(-1, prec.right(PREC.EXPR_LOWEST, seq(
+		exprIfThen:        $ => prec.right(PREC.EXPR_LOWEST, seq(
 			$.kIf,   field('condition', $._expr),
 			$.kThen, field('then', $._expr),
 			$.kElse, field('else', $._expr)
-		))),
+		)),
 
 		// C#-style тернарный оператор: expr ? trueExpr : falseExpr
 		exprTernary:       $ => prec.right(PREC.EXPR_TERNARY, seq(
@@ -926,7 +958,7 @@ module.exports = grammar({
 				),
 			),
 			$.lambdaArrow,
-			field('body', tr($, '_nonEmptyStatement'))
+			field('body', choice($._expr, tr($, '_nonEmptyStatement')))
 		)),
 
 		// Общие параметры лямбд (ABCPascal.y: full_lambda_fp_list):
@@ -973,7 +1005,7 @@ module.exports = grammar({
 			field('args', optional($.lambdaArgs)),
 			optional(seq(':', field('type', $.type))),
 			$.lambdaArrow,
-			field('body', tr($, '_nonEmptyStatement'))
+			field('body', choice($._expr, tr($, '_nonEmptyStatement')))
 		)),
 		inherited:       $ => prec.right(seq($.kInherited, optional($.identifier))),
 
@@ -1306,35 +1338,34 @@ module.exports = grammar({
 				optional($.rttiAttributes),
 				shortProcFuncRule($, true),
 			),
-			// Конструкторы и операторы только на уровне модуля/класса (не в ##)
+			// Конструктор / деструктор: тело — инструкция
 			seq(
 				optional($.rttiAttributes),
 				optional($._procModifiers),
-				choice(
-					// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
-					// необязательно: constructor(args) := stmt;
-					seq(
-						choice($.kConstructor, $.kDestructor),
-						optional(field('name', prec(1, choice(
-							$._genericName,
-							seq($._typeref, $.kDot, $.identifier)
-						)))),
-					),
-
-					// PascalABC.NET: operator +(a, b: Vec3) := ...
-					seq(
-						$.kOperator,
-						field('name', $._operatorName),
-					),
-				),
+				choice($.kConstructor, $.kDestructor),
+				optional(field('name', prec(1, choice(
+					$._genericName,
+					seq($._typeref, $.kDot, $.identifier)
+				)))),
 				field('args', optional($.declArgs)),
 				optional(seq(':', field('type', $.type))),
 				optional(seq(';', $._shortProcAttributes)),
 				$.kAssign,
-				// _nonEmptyStatement уже включает точку с запятой ';' в конце
-				// каждого оператора (в т.ч. expr;, assignment;, try...end;)
 				field('shortBody', $._nonEmptyStatementWithoutBlock)
-			)
+			),
+			// Оператор: тело — выражение
+			seq(
+				optional($.rttiAttributes),
+				optional($._procModifiers),
+				$.kOperator,
+				field('name', $._operatorName),
+				field('args', optional($.declArgs)),
+				optional(seq(':', field('type', $.type))),
+				optional(seq(';', $._shortProcAttributes)),
+				$.kAssign,
+				field('shortBody', $._expr),
+				';'
+			),
 		),
 
 		// ABCPascal.y: decl_sect_list_proc_func_only для ## и ###
