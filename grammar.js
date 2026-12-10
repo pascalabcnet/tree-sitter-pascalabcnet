@@ -524,41 +524,58 @@ module.exports = grammar({
 				),
 				$._expr
 			),
-			// PascalABC.NET: var a: r1 := (a: 1; b: 2) — инициализация переменной
-			// (ABCPascal.y: var_def_statement ... tkAssignOrEqual typed_var_init_expression):
-			// rhs может быть record/array-инициализатором — как initValue в declVar/declField
+			// PascalABC.NET: var x := 0, var (a,b) := ..., (var a, var b) := ... (строго :=)
 			op.infix(1,
 				choice(
 					$.varAssignDef,
-					// PascalABC.NET: var (a,b) := ReadInteger2
 					$.varTupleTarget,
+					$.varTupleInlineTarget,
 				),
-				choice(
-					$.kAssign,
-					$.kAssignAdd,
-					$.kAssignSub,
-					$.kAssignMul,
-					$.kAssignDiv
-				),
+				$.kAssign,
+				$._expr
+			),
+			// PascalABC.NET: var x: integer := 0 или var x: integer = 0 (допускает := и =)
+			op.infix(1,
+				$.varTypedAssignDef,
+				choice($.kAssign, $.kEq),
 				choice($._expr, $.recInitializer, $.arrInitializer)
 			),
 		),
+		
 		// PascalABC.NET: (a, b, c) — левая часть кортежного присваивания
 		// Структура идентична exprTuple чтобы GLR мог совмещать
 		tupleTarget:     $ => seq(
 			'(', $._expr, ',', delimited1($._expr), ')'
 		),
+		
 		// PascalABC.NET: var (a, b) := ReadInteger2
 		varTupleTarget:  $ => seq(
 			$.kVar, '(', $.identifier, ',', delimited1($.identifier), ')'
 		),
-		// var x: type := 0
-		// prec(1) для приоритета перед varDef, чтобы жадно захватить := после var x: type 
-		varAssignDef:     $ => prec(1, seq($.kVar, $.identifier,
-			optional(seq(':', field('type', $.type)))
+
+		// PascalABC.NET: (var a, var b) := (1, 2)
+		varTupleInlineTarget: $ => seq(
+			'(',
+			$.kVar, $.identifier,
+			',',
+			delimited1(seq($.kVar, $.identifier)),
+			')'
+		),
+ 
+		// var x := 0 (без явного типа — только :=)
+		varAssignDef:      $ => seq(
+			$.kVar, delimited1($.identifier)
+		),
+		
+		// var x: integer := 0 / var x: integer = 0 (с явным типом — := или =)
+		varTypedAssignDef: $ => prec(1, seq(
+			$.kVar, delimited1($.identifier), ':', field('type', $.type)
 		)),
+
 		// var x, y: integer;
-		varDef:          $ => seq($.kVar, delimited1($.identifier), ':', field('type', $.type)),
+		varDef:            $ => seq(
+			$.kVar, delimited1($.identifier), ':', field('type', $.type)
+		),
 		
 		_labelName:      $ => choice($.identifier, $._decimalInt),
 

@@ -315,7 +315,15 @@
             "named": true
           },
           {
+            "type": "varTupleInlineTarget",
+            "named": true
+          },
+          {
             "type": "varTupleTarget",
+            "named": true
+          },
+          {
+            "type": "varTypedAssignDef",
             "named": true
           }
         ]
@@ -342,6 +350,10 @@
           },
           {
             "type": "kAssignSub",
+            "named": true
+          },
+          {
+            "type": "kEq",
             "named": true
           }
         ]
@@ -20455,18 +20467,7 @@
   {
     "type": "varAssignDef",
     "named": true,
-    "fields": {
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
       "multiple": true,
       "required": true,
@@ -20513,9 +20514,58 @@
     }
   },
   {
+    "type": "varTupleInlineTarget",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "kVar",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "varTupleTarget",
     "named": true,
     "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "kVar",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "varTypedAssignDef",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,

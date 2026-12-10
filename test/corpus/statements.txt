@@ -121,3 +121,14 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (exprCall entity: (identifier) args: (exprArgs (exprBinary lhs: (identifier) operator: (kEq) (pp) rhs: (literalNumber))) (ppElseBlock)) (kEnd)) (kEndDot)))
+
+================================================================================
+распаковка кортежа с var внутри скобок
+================================================================================
+begin
+  (var l, var m, var n) := (3, 5, 2);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varTupleInlineTarget (kVar) (identifier) (kVar) (identifier) (kVar) (identifier)) operator: (kAssign) rhs: (exprTuple (literalNumber) (literalNumber) (literalNumber))) (kEnd)) (kEndDot)))
