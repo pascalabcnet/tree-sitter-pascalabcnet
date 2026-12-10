@@ -459,7 +459,10 @@ module.exports = grammar({
 		// HIGH LEVEL ----------------------------------------------------------
 
 		program:            $ => seq(
-			$.kProgram, $.moduleName, ';',
+			$.kProgram, 
+			$.moduleName,
+			optional(seq('(', field('params', delimited1($.identifier)), ')')),
+			';',
 			optional($._definitions),
 			tr($,'block'),
 			$.kEndDot
