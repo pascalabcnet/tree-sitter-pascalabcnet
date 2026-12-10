@@ -1267,9 +1267,9 @@ module.exports = grammar({
 		// '' внутри строки = экранированный апостроф
 		literalFormatString:    $ => token(/\$'([^'\\]|\\.|\'{2})*'/),
 
-		// PascalABC.NET: '''...\n...''' — многострочная строка
+		// PascalABC.NET: '''...\n...''' и $'''...\n...''' — многострочная строка
 		// [\s\S] вместо . потому что tree-sitter не поддерживает флаг s (dotall)
-		literalMultilineString: $ => token(/'''[\s\S]*?'''/),
+		literalMultilineString: $ => token(/\$?'''[\s\S]*?'''/),
 
 		// Поддиапазонный тип (diapason): 1..10, 'a'..'z' (ABCPascal.y: simple_type)
 		declSubrange:    $ => seq(

@@ -8479,7 +8479,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "'''[\\s\\S]*?'''"
+        "value": "\\$?'''[\\s\\S]*?'''"
       }
     },
     "declSubrange": {
