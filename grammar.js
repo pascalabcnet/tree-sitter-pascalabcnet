@@ -776,12 +776,15 @@ module.exports = grammar({
 		),
 
 		// PascalABC.NET: анонимный тип  new class(Field1 := val1, Field2 := val2)
-		// prec(6) как у exprNew: new class(...) побеждает _ref (new как имя)
+		// prec как у exprNew: new class(...) побеждает _ref (new как имя)
 		exprNewAnon:       $ => prec(PREC.EXPR_NEW, seq(
 			$.kNew, $.kClass, '(',
-			delimited(seq(
-				field('fieldName', $.identifier),
-				$.kAssign,
+			delimited(choice(
+				seq(
+					field('fieldName', $.identifier),
+					$.kAssign,
+					field('fieldValue', $._expr)
+				),
 				field('fieldValue', $._expr)
 			)),
 			')'

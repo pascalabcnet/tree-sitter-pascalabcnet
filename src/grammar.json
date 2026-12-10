@@ -4702,19 +4702,32 @@
                             "type": "SEQ",
                             "members": [
                               {
-                                "type": "SEQ",
+                                "type": "CHOICE",
                                 "members": [
                                   {
-                                    "type": "FIELD",
-                                    "name": "fieldName",
-                                    "content": {
-                                      "type": "SYMBOL",
-                                      "name": "identifier"
-                                    }
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "kAssign"
+                                    "type": "SEQ",
+                                    "members": [
+                                      {
+                                        "type": "FIELD",
+                                        "name": "fieldName",
+                                        "content": {
+                                          "type": "SYMBOL",
+                                          "name": "identifier"
+                                        }
+                                      },
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "kAssign"
+                                      },
+                                      {
+                                        "type": "FIELD",
+                                        "name": "fieldValue",
+                                        "content": {
+                                          "type": "SYMBOL",
+                                          "name": "_expr"
+                                        }
+                                      }
+                                    ]
                                   },
                                   {
                                     "type": "FIELD",
@@ -4740,19 +4753,32 @@
                     ]
                   },
                   {
-                    "type": "SEQ",
+                    "type": "CHOICE",
                     "members": [
                       {
-                        "type": "FIELD",
-                        "name": "fieldName",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "identifier"
-                        }
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "kAssign"
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "FIELD",
+                            "name": "fieldName",
+                            "content": {
+                              "type": "SYMBOL",
+                              "name": "identifier"
+                            }
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "kAssign"
+                          },
+                          {
+                            "type": "FIELD",
+                            "name": "fieldValue",
+                            "content": {
+                              "type": "SYMBOL",
+                              "name": "_expr"
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "FIELD",

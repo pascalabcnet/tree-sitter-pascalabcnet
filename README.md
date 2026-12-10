@@ -91,12 +91,6 @@ Linux/macOS:
     using var tree = parser.Parse("var f := (x, y) -> x + y;");
     Console.WriteLine(tree.RootNode.Expression);
 
-## Известные проблемы грамматики (рабочий список)
-
-Зафиксированы в корпусе как текущее поведение:
-
-- `new class(...)` (анонимный класс) — ERROR;
-
 ## Лицензия
 
 Собственный код — GNU LGPL версии 3 (текст в LICENSE).

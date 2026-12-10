@@ -127,14 +127,3 @@ MISSING-узлы, дописывает диапазоны позиций и ст
     dotnet run scripts/dump-tree.cs -- '<код>'
     dotnet run scripts/dump-tree.cs -- path/to/File.pas
     echo '<код>' | dotnet run scripts/dump-tree.cs
-
-## Известные дыры (тренировочный список)
-
-Зафиксированы в корпусе как текущее поведение — хороший первый материал:
-
-- тело лямбды в форме statement съедает ';' объявления
-  (`var f := x -> x + y;` → MISSING);
-- `procedure(x) -> if ...` (лямбда с телом-оператором) — ERROR;
-- `new class(...)` (анонимный класс) — ERROR;
-- `is` с деструктором `Type(var x)` — ERROR (деструкторы в `match` работают);
-- `extensionmethod` + короткое тело `:= expr` — MISSING.
