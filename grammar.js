@@ -345,6 +345,30 @@ function statements(trailing) {
 	]);
 }
 
+// Вспомогательная функция для сборки заголовка процедуры/функции без дублирования
+function procFuncSignature($, withModifiers) {
+	return seq(
+		...(withModifiers ? [optional($._procModifiers)] : []),
+		choice($.kProcedure, $.kFunction),
+		field('name', prec(1, choice(
+			$._genericName,
+			seq($._typeref, $.kDot, $.identifier),
+			$.operatorNameIdent
+		))),
+		field('args', optional($.declArgs)),
+		optional(seq(':', field('type', $.type))),
+	);
+}
+
+function shortProcFuncRule($, withModifiers) {
+	return seq(
+		procFuncSignature($, withModifiers),
+		optional(seq(';', $._shortProcAttributes)),
+		$.kAssign,
+		field('shortBody', $._nonEmptyStatementWithoutBlock)
+	);
+}
+
 module.exports = grammar({
 	name: "pascalabcnet",
 
@@ -464,6 +488,7 @@ module.exports = grammar({
 		shortProgram:       $ => seq(
 			choice('##', '###'),
 			optional($.declUses),
+			repeat($._shortProgramDecl),
 			optional(tr($, '_statements'))
 		),
 
@@ -670,11 +695,11 @@ module.exports = grammar({
 		)),
 
 		// PascalABC.NET: if cond then expr else expr — тернарное выражение
-		exprIfThen:        $ => prec.right(PREC.EXPR_LOWEST, seq(
+		exprIfThen:        $ => prec.dynamic(-1, prec.right(PREC.EXPR_LOWEST, seq(
 			$.kIf,   field('condition', $._expr),
 			$.kThen, field('then', $._expr),
 			$.kElse, field('else', $._expr)
-		)),
+		))),
 
 		// C#-style тернарный оператор: expr ? trueExpr : falseExpr
 		exprTernary:       $ => prec.right(PREC.EXPR_TERNARY, seq(
@@ -1276,44 +1301,55 @@ module.exports = grammar({
 		//   procedure p1 := try ... except ... end;
 		// _declProc требует ';' в конце заголовка, поэтому для короткой формы
 		// используем отдельный путь: заголовок без ';', сразу ':= expr ;'
-		defProcShort: $ => seq(
-			optional($.rttiAttributes),
-			optional($._procModifiers),
-			choice(
-				// ABCPascal.y: proc_name обязателен для procedure/function,
-				// имя может быть оператором: function operator+(a,b: T) := ...
-				seq(
-					choice($.kProcedure, $.kFunction),
-					field('name', prec(1, choice(
-						$._genericName,
-						seq($._typeref, $.kDot, $.identifier),
-						$.operatorNameIdent
-					))),
-				),
-
-				// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
-				// необязательно: constructor(args) := stmt;
-				seq(
-					choice($.kConstructor, $.kDestructor),
-					optional(field('name', prec(1, choice(
-						$._genericName,
-						seq($._typeref, $.kDot, $.identifier)
-					)))),
-				),
-
-				// PascalABC.NET: operator +(a, b: Vec3) := ...
-				seq(
-					$.kOperator,
-					field('name', $._operatorName),
-				),
+		defProcShort: $ => choice(
+			seq(
+				optional($.rttiAttributes),
+				shortProcFuncRule($, true),
 			),
-			field('args', optional($.declArgs)),
-			optional(seq(':', field('type', $.type))),
-			optional(seq(';', $._shortProcAttributes)),
-			$.kAssign,
-			// _nonEmptyStatement уже включает точку с запятой ';' в конце
-			// каждого оператора (в т.ч. expr;, assignment;, try...end;)
-			field('shortBody', $._nonEmptyStatementWithoutBlock)
+			// Конструкторы и операторы только на уровне модуля/класса (не в ##)
+			seq(
+				optional($.rttiAttributes),
+				optional($._procModifiers),
+				choice(
+					// ABCPascal.y: optional_proc_name — имя конструктора/деструктора
+					// необязательно: constructor(args) := stmt;
+					seq(
+						choice($.kConstructor, $.kDestructor),
+						optional(field('name', prec(1, choice(
+							$._genericName,
+							seq($._typeref, $.kDot, $.identifier)
+						)))),
+					),
+
+					// PascalABC.NET: operator +(a, b: Vec3) := ...
+					seq(
+						$.kOperator,
+						field('name', $._operatorName),
+					),
+				),
+				field('args', optional($.declArgs)),
+				optional(seq(':', field('type', $.type))),
+				optional(seq(';', $._shortProcAttributes)),
+				$.kAssign,
+				// _nonEmptyStatement уже включает точку с запятой ';' в конце
+				// каждого оператора (в т.ч. expr;, assignment;, try...end;)
+				field('shortBody', $._nonEmptyStatementWithoutBlock)
+			)
+		),
+
+		// ABCPascal.y: decl_sect_list_proc_func_only для ## и ###
+		_shortProgramDecl:  $ => choice(
+			alias(seq(
+				alias($._declProcFuncNoMod, $.declProc),
+				field('local', optional($._definitions)),
+				field('body', tr($, 'block')),
+				';'
+			), $.defProc),
+			alias(shortProcFuncRule($, false), $.defProcShort),
+			alias(seq(
+				$._declProcFuncNoMod,
+				choice(seq($.kForward, ';'), $.procExternal)
+			), $.declProc),
 		),
 
 		declProcFwd:      $ => seq(
@@ -1603,26 +1639,18 @@ module.exports = grammar({
 		// Заголовок только procedure / function
 		_declProcFunc:   $ => seq(
 				optional($.rttiAttributes),
-				optional($._procModifiers),
-				// ABCPascal.y: proc_name обязателен для procedure/function;
-				// имя может быть оператором: function operator+(a, b: T): T
-				// (ABCPascal.y: func_meth_name_ident включает operator_name_ident)
-				seq(
-					choice($.kProcedure, $.kFunction),
-					field('name', prec(1, choice(
-						$._genericName,
-						seq($._typeref, $.kDot, $.identifier),
-						$.operatorNameIdent
-					))),
-				),
-				field('args', optional($.declArgs)),
-    			optional(seq(
-        			':',
-        			field('type', $.type),
-    			)),
+				procFuncSignature($, true),
 				';',
     			optional($._procAttributes),
     			optional($.whereClause),
+		),
+
+		// Заголовок procedure / function для ## (без модификаторов)
+		_declProcFuncNoMod: $ => seq(
+			procFuncSignature($, false),
+			';',
+			optional($._procAttributes),
+			optional($.whereClause),
 		),
 
 		// Общий заголовок: procedure, function, constructor, destructor

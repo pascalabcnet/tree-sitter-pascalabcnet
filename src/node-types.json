@@ -2702,8 +2702,12 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
         {
           "type": "kAsync",
           "named": true
@@ -2721,11 +2725,19 @@
           "named": true
         },
         {
+          "type": "kExternal",
+          "named": true
+        },
+        {
           "type": "kForward",
           "named": true
         },
         {
           "type": "kFunction",
+          "named": true
+        },
+        {
+          "type": "kName",
           "named": true
         },
         {
@@ -2738,6 +2750,10 @@
         },
         {
           "type": "kStatic",
+          "named": true
+        },
+        {
+          "type": "literalString",
           "named": true
         },
         {
@@ -4160,7 +4176,7 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "block",
@@ -4170,7 +4186,7 @@
       },
       "header": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "declProc",
@@ -4220,6 +4236,48 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "blockTr",
+          "named": true
+        },
+        {
+          "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declLabels",
+          "named": true
+        },
+        {
+          "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUses",
+          "named": true
+        },
+        {
+          "type": "declVars",
+          "named": true
+        },
+        {
+          "type": "defProc",
+          "named": true
+        },
+        {
+          "type": "defProcShort",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4294,7 +4352,7 @@
       },
       "shortBody": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -4523,8 +4581,188 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "case",
+          "named": true
+        },
+        {
+          "type": "declArg",
+          "named": true
+        },
+        {
+          "type": "declArray",
+          "named": true
+        },
+        {
+          "type": "declEnum",
+          "named": true
+        },
+        {
+          "type": "declFile",
+          "named": true
+        },
+        {
+          "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declSequence",
+          "named": true
+        },
+        {
+          "type": "declSet",
+          "named": true
+        },
+        {
+          "type": "declString",
+          "named": true
+        },
+        {
+          "type": "declSubrange",
+          "named": true
+        },
+        {
+          "type": "exprAmpersandCall",
+          "named": true
+        },
+        {
+          "type": "exprAs",
+          "named": true
+        },
+        {
+          "type": "exprAwait",
+          "named": true
+        },
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprDefault",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprExit",
+          "named": true
+        },
+        {
+          "type": "exprIfThen",
+          "named": true
+        },
+        {
+          "type": "exprIs",
+          "named": true
+        },
+        {
+          "type": "exprNew",
+          "named": true
+        },
+        {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
+          "type": "exprNullDot",
+          "named": true
+        },
+        {
+          "type": "exprNullSubscript",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprRange",
+          "named": true
+        },
+        {
+          "type": "exprSizeof",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTernary",
+          "named": true
+        },
+        {
+          "type": "exprTuple",
+          "named": true
+        },
+        {
+          "type": "exprTypeof",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "exprVertArray",
+          "named": true
+        },
+        {
+          "type": "for",
+          "named": true
+        },
+        {
+          "type": "foreach",
+          "named": true
+        },
+        {
+          "type": "genericArgs",
+          "named": true
+        },
+        {
+          "type": "genericDot",
+          "named": true
+        },
+        {
+          "type": "genericTpl",
+          "named": true
+        },
+        {
+          "type": "goto",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
+          "named": true
+        },
+        {
+          "type": "ifElse",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
         {
           "type": "kAssign",
           "named": true
@@ -4546,7 +4784,23 @@
           "named": true
         },
         {
+          "type": "kFalse",
+          "named": true
+        },
+        {
           "type": "kFunction",
+          "named": true
+        },
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
+          "named": true
+        },
+        {
+          "type": "kNil",
           "named": true
         },
         {
@@ -4562,7 +4816,107 @@
           "named": true
         },
         {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "lambdaAbc",
+          "named": true
+        },
+        {
+          "type": "literalFormatString",
+          "named": true
+        },
+        {
+          "type": "literalMultilineString",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "loop",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
+          "type": "operatorName",
+          "named": true
+        },
+        {
+          "type": "raise",
+          "named": true
+        },
+        {
+          "type": "repeat",
+          "named": true
+        },
+        {
           "type": "rttiAttributes",
+          "named": true
+        },
+        {
+          "type": "try",
+          "named": true
+        },
+        {
+          "type": "tupleTypeRef",
+          "named": true
+        },
+        {
+          "type": "typeref",
+          "named": true
+        },
+        {
+          "type": "typerefDot",
+          "named": true
+        },
+        {
+          "type": "typerefFunc",
+          "named": true
+        },
+        {
+          "type": "typerefNullable",
+          "named": true
+        },
+        {
+          "type": "typerefPtr",
+          "named": true
+        },
+        {
+          "type": "typerefTpl",
+          "named": true
+        },
+        {
+          "type": "varDef",
+          "named": true
+        },
+        {
+          "type": "while",
+          "named": true
+        },
+        {
+          "type": "with",
+          "named": true
+        },
+        {
+          "type": "yield",
           "named": true
         }
       ]
@@ -17981,7 +18335,68 @@
   {
     "type": "shortProgram",
     "named": true,
-    "fields": {},
+    "fields": {
+      "args": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "defProcShort",
+            "named": true
+          }
+        ]
+      },
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "local": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "defProc",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "defProcShort",
+            "named": true
+          }
+        ]
+      },
+      "shortBody": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "defProcShort",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "defProcShort",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -17999,7 +18414,19 @@
           "named": true
         },
         {
+          "type": "declProc",
+          "named": true
+        },
+        {
           "type": "declUses",
+          "named": true
+        },
+        {
+          "type": "defProc",
+          "named": true
+        },
+        {
+          "type": "defProcShort",
           "named": true
         },
         {
