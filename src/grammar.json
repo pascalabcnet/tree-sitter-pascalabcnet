@@ -10245,10 +10245,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "declVars"
-          },
-          {
-            "type": "SYMBOL",
             "name": "declConsts"
           },
           {
@@ -10466,8 +10462,17 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "SYMBOL",
-            "name": "kVar"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "kVar"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kEvent"
+              }
+            ]
           },
           {
             "type": "REPEAT1",

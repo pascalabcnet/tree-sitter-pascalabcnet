@@ -1845,10 +1845,6 @@
           "named": true
         },
         {
-          "type": "declVars",
-          "named": true
-        },
-        {
           "type": "defProc",
           "named": true
         },
@@ -2295,10 +2291,6 @@
         },
         {
           "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declVars",
           "named": true
         },
         {
@@ -3014,10 +3006,6 @@
         },
         {
           "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declVars",
           "named": true
         },
         {
@@ -3897,6 +3885,10 @@
         },
         {
           "type": "declVarTuple",
+          "named": true
+        },
+        {
+          "type": "kEvent",
           "named": true
         },
         {

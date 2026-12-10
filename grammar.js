@@ -1428,7 +1428,7 @@ module.exports = grammar({
 			$.declUses, $.declLabels
 		)),
 		_classDeclarations: $ => repeat1(choice(
-			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
+			$.declTypes, $.declConsts, $.declProc, $.declProp,
 			alias($.declProcExternal, $.declProc),
 			// PascalABC.NET: тело метода прямо внутри class/record
 			$.defProc,
@@ -1465,7 +1465,7 @@ module.exports = grammar({
 		)),
 
 		declVars:        $ => prec.right(seq(
-			$.kVar,
+			choice($.kVar, $.kEvent),
 			repeat1(choice(
 				$.declVar,
 				// PascalABC.NET: var (width,height) := (1024,768); в секции var

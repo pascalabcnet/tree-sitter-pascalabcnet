@@ -37,6 +37,22 @@ type
 
 --------------------------------------------------------------------------------
 (root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kAbstract) (kSealed) (kStatic) (kAuto) (kPartial) (kClass) (declField name: (identifier) name: (identifier) type: (type (typeref (identifier)))) (declProc (kFunction) name: (identifier) type: (type (typeref (identifier)))) (kEnd)))))
+
+================================================================================
+class с event
+================================================================================
+type
+  TMyClass = class
+    event ev: procedure(i: integer);
+  end;
+
+begin
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declField (kEvent) name: (identifier) type: (type (declProcRef (kProcedure) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier)))))))) (kEnd)))) (block (kBegin) (kEnd)) (kEndDot)))
+
 ================================================================================
 unit interface / implementation
 ================================================================================
