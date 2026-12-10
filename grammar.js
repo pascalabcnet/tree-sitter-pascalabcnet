@@ -369,10 +369,10 @@ function statements(trailing) {
 }
 
 // Вспомогательная функция для сборки заголовка процедуры/функции без дублирования
-function procFuncSignature($, withModifiers) {
+function procFuncSignature($, kind, withModifiers) {
 	return seq(
 		...(withModifiers ? [optional($._procModifiers)] : []),
-		choice($.kProcedure, $.kFunction),
+		kind,
 		field('name', prec(1, choice(
 			$._genericName,
 			seq($._typeref, $.kDot, $.identifier),
@@ -385,34 +385,20 @@ function procFuncSignature($, withModifiers) {
 }
 
 function shortProcFuncRule($, withModifiers) {
-	const modPrefix = withModifiers ? [optional($._procModifiers)] : [];
-	const namePart = field('name', prec(1, choice(
-		$._genericName,
-		seq($._typeref, $.kDot, $.identifier),
-		$.operatorNameIdent
-	)));
-	const commonTail = [
-		namePart,
-		field('args', optional($.declArgs)),
-		optional(seq(':', field('type', $.type))),
-		optional(seq(';', $._shortProcAttributes)),
-		$.kAssign,
-	];
-
 	return choice(
 		// Короткая функция: тело — выражение (ABCPascal.y: expr_l1_func_decl_lambda)
 		seq(
-			...modPrefix,
-			$.kFunction,
-			...commonTail,
+			procFuncSignature($, $.kFunction, withModifiers),
+			optional(seq(';', $._shortProcAttributes)),
+			$.kAssign,
 			field('shortBody', $._expr),
 			';'
 		),
 		// Короткая процедура: тело — инструкция (ABCPascal.y: unlabelled_stmt)
 		seq(
-			...modPrefix,
-			$.kProcedure,
-			...commonTail,
+			procFuncSignature($, $.kProcedure, withModifiers),
+			optional(seq(';', $._shortProcAttributes)),
+			$.kAssign,
 			field('shortBody', $._nonEmptyStatementWithoutBlock)
 		),
 	);
@@ -1696,7 +1682,7 @@ module.exports = grammar({
 		// Заголовок только procedure / function
 		_declProcFunc:   $ => seq(
 				optional($.rttiAttributes),
-				procFuncSignature($, true),
+				procFuncSignature($, choice($.kProcedure, $.kFunction), true),
 				';',
     			optional($._procAttributes),
     			optional($.whereClause),
@@ -1704,7 +1690,7 @@ module.exports = grammar({
 
 		// Заголовок procedure / function для ## (без модификаторов)
 		_declProcFuncNoMod: $ => seq(
-			procFuncSignature($, false),
+			procFuncSignature($, choice($.kProcedure, $.kFunction), false),
 			';',
 			optional($._procAttributes),
 			optional($.whereClause),
@@ -1758,7 +1744,7 @@ module.exports = grammar({
 			$.kAssignAdd, $.kAssignSub, $.kAssignMul, $.kAssignDiv,
 			$.kPower,
 			// PascalABC.NET: implicit/explicit операторы преобразования типов
-			/implicit/i, /explicit/i,
+			$.kImplicit, $.kExplicit,
 			$.kOr, $.kXor, $.kAnd, $.kShl, $.kShr, $.kNot,
 			$.kIn,
 		),

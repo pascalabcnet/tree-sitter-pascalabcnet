@@ -4045,6 +4045,10 @@
             "named": true
           },
           {
+            "type": "genericOperatorName",
+            "named": true
+          },
+          {
             "type": "genericTpl",
             "named": true
           },
@@ -4464,6 +4468,10 @@
           "named": true
         },
         {
+          "type": "genericArgs",
+          "named": true
+        },
+        {
           "type": "genericDot",
           "named": true
         },
@@ -4517,6 +4525,14 @@
         },
         {
           "type": "kFunction",
+          "named": true
+        },
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
           "named": true
         },
         {
@@ -11427,11 +11443,6 @@
     }
   },
   {
-    "type": "identifier",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "if",
     "named": true,
     "fields": {
@@ -15625,7 +15636,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "kAdd",
@@ -15668,6 +15679,10 @@
           "named": true
         },
         {
+          "type": "kExplicit",
+          "named": true
+        },
+        {
           "type": "kFdiv",
           "named": true
         },
@@ -15677,6 +15692,10 @@
         },
         {
           "type": "kGte",
+          "named": true
+        },
+        {
+          "type": "kImplicit",
           "named": true
         },
         {
@@ -19823,6 +19842,10 @@
     "extra": true
   },
   {
+    "type": "identifier",
+    "named": true
+  },
+  {
     "type": "kAbstract",
     "named": true
   },
@@ -19951,6 +19974,10 @@
     "named": true
   },
   {
+    "type": "kExplicit",
+    "named": true
+  },
+  {
     "type": "kExport",
     "named": true
   },
@@ -20016,6 +20043,10 @@
   },
   {
     "type": "kImplementation",
+    "named": true
+  },
+  {
+    "type": "kImplicit",
     "named": true
   },
   {

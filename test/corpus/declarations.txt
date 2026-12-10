@@ -237,7 +237,7 @@ end;
 
 --------------------------------------------------------------------------------
 
-(root (defProc header: (declProc (kFunction) name: (genericOperatorName (kOperator) (operatorName) (kLt) (genericArgs (genericArg name: (identifier))) (kGt)) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier))) attribute: (procAttribute (kExtensionmethod))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))))
+(root (defProc header: (declProc (kFunction) name: (genericOperatorName (kOperator) (operatorName (kImplicit)) (kLt) (genericArgs (genericArg name: (identifier))) (kGt)) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier))) attribute: (procAttribute (kExtensionmethod))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))))
 
 ================================================================================
 короткая function с именем-оператором (TestSuite: CompilationSamples/OperatorOverloading.pas)
