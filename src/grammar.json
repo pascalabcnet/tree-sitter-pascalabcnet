@@ -5723,6 +5723,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "lambdaAssignment"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "_nonEmptyStatementTr"
                 }
               ]
@@ -5730,6 +5734,23 @@
           }
         ]
       }
+    },
+    "lambdaAssignment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "assignment"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
     },
     "lambdaArgs": {
       "type": "SEQ",
@@ -6013,6 +6034,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "_expr"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "lambdaAssignment"
                 },
                 {
                   "type": "SYMBOL",

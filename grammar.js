@@ -972,8 +972,11 @@ module.exports = grammar({
 				),
 			),
 			$.lambdaArrow,
-			field('body', choice($._expr, tr($, '_nonEmptyStatement')))
+			field('body', choice($._expr, $.lambdaAssignment, tr($, '_nonEmptyStatement')))
 		)),
+
+		// ABCPascal.y: common_lambda_body -> tkRoundOpen assignment tkRoundClose
+		lambdaAssignment: $ => seq('(', $.assignment, ')'),
 
 		// Общие параметры лямбд (ABCPascal.y: full_lambda_fp_list):
 		//   ()
@@ -1019,7 +1022,7 @@ module.exports = grammar({
 			field('args', optional($.lambdaArgs)),
 			optional(seq(':', field('type', $.type))),
 			$.lambdaArrow,
-			field('body', choice($._expr, tr($, '_nonEmptyStatement')))
+			field('body', choice($._expr, $.lambdaAssignment, tr($, '_nonEmptyStatement')))
 		)),
 		inherited:       $ => prec.right(seq($.kInherited, optional($.identifier))),
 

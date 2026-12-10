@@ -86,3 +86,15 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (lambdaAbc args: (lambdaUnpackedTuple (kBackSlashParen) (identifier) (lambdaUnpackedTuple (kBackSlashParen) (identifier) (identifier))) (lambdaArrow) body: (exprBinary lhs: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier)) operator: (kAdd) rhs: (identifier)))) (kEnd)) (kEndDot)))
+
+================================================================================
+короткая лямбда с присваиванием в скобках
+================================================================================
+
+begin
+  var f := x -> (y := x);
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (lambdaAbc args: (identifier) (lambdaArrow) body: (lambdaAssignment (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier))))) (kEnd)) (kEndDot)))

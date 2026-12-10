@@ -12892,6 +12892,10 @@
             "named": true
           },
           {
+            "type": "lambdaAssignment",
+            "named": true
+          },
+          {
             "type": "literalFormatString",
             "named": true
           },
@@ -13162,6 +13166,10 @@
             "named": true
           },
           {
+            "type": "lambdaAssignment",
+            "named": true
+          },
+          {
             "type": "literalFormatString",
             "named": true
           },
@@ -13291,6 +13299,21 @@
       "types": [
         {
           "type": "lambdaArgGroup",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lambdaAssignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "assignment",
           "named": true
         }
       ]
