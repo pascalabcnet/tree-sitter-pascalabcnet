@@ -1676,9 +1676,7 @@ module.exports = grammar({
 				// (wrappee.Count, 2, T(object(2)), a[i, j])
 				seq($.kRead, field('getter', optional($._expr))),
 				// ABCPascal.y: write unlabelled_stmt — сеттер-оператор
-				seq($.kWrite, field('setter', optional(choice(
-					$.identifier, $.assignment, tr($, 'block')
-				))))
+				seq($.kWrite, field('setter', optional(tr($, '_nonEmptyStatement'))))
 			)),
 			';',
 			optional($._procAttributes),
