@@ -1580,7 +1580,7 @@ module.exports = grammar({
 			field('args', optional($.declArgs)),
 			optional(seq(
 				':',
-				field('type', $.typeref),
+				field('type', $.type),
 			))
 		)),
 

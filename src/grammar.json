@@ -11367,7 +11367,7 @@
                     "name": "type",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "typeref"
+                      "name": "type"
                     }
                   }
                 ]
