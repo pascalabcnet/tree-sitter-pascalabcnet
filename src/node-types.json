@@ -15573,6 +15573,10 @@
           "named": true
         },
         {
+          "type": "label",
+          "named": true
+        },
+        {
           "type": "lock",
           "named": true
         },
@@ -15624,13 +15628,9 @@
     "named": true,
     "fields": {
       "body": {
-        "multiple": true,
-        "required": true,
+        "multiple": false,
+        "required": false,
         "types": [
-          {
-            "type": ";",
-            "named": false
-          },
           {
             "type": "assignment",
             "named": true

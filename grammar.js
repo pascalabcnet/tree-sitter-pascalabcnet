@@ -252,10 +252,30 @@ function statements(trailing) {
 			$.kMatch,
 			field('expr', $._expr),
 			$.kWith,
-			repeat($.matchArm),
+			optional(seq(
+				delimited1(tr($, 'matchArm'), ';'),
+				optional(';')
+			)),
 			// PascalABC.NET: else без ':' тоже допустим
-			optional(seq($.kElse, optional(':'), lastStatement($))),
+			optional(seq($.kElse, optional(':'), optional(tr($, '_statements')))),
 			$.kEnd, ...semicolon
+		)],
+
+		// Ветка match: два варианта структуры
+		// 1. Паттерн типа:  var : TypeName [when guard] : body  — два ':'
+		// 2. Обычный паттерн: pattern [when guard] : body       — одно ':'
+		// Паттерн типа выделен отдельно чтобы парсер не путал два ':' с одним
+		[rn('matchArm'),    $ => choice(
+			seq(
+				field('typePattern', $.matchPatternType),
+				':',
+				field('body', lastStatement($))
+			),
+			seq(
+				field('pattern', $.matchPattern),
+				':',
+				field('body', lastStatement($))
+			),
 		)],
 
 		[rn('exceptionHandler'), $ => seq(
@@ -856,25 +876,6 @@ module.exports = grammar({
 		exprVertArray:     $ => prec.left(seq($.kVertBar, delimited1($._expr), $.kVertBar)),
 
 		// ── MATCH ──────────────────────────────────────────────────────────────
-
-		// Одна ветка match: pattern: stmt
-		// Тело — _statement (не lastStatement, т.к. мы в rules а не в statements())
-		// Ветка match: два варианта структуры
-		// 1. Паттерн типа:  var : TypeName [when guard] : body  — два ':'
-		// 2. Обычный паттерн: pattern [when guard] : body       — одно ':'
-		// Паттерн типа выделен отдельно чтобы парсер не путал два ':' с одним
-		matchArm:          $ => choice(
-			seq(
-				field('typePattern', $.matchPatternType),
-				':',
-				field('body', $._statement)
-			),
-			seq(
-				field('pattern', $.matchPattern),
-				':',
-				field('body', $._statement)
-			),
-		),
 
 		// Паттерн = один или несколько вариантов через запятую
 		matchPattern:      $ => delimited1($.matchPatternItem),
