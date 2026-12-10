@@ -30,6 +30,29 @@ const PREC = {
 	TYPE_NULLABLE: 63, // typerefNullable (T?)
 };
 
+// Все ключевые слова PascalABC.NET, допустимые после '.' (ABCPascal.y: keyword)
+const keywordTokens = $ => choice(
+	$.kDefault, $.kType, $.kClass, $.kRecord, $.kInterface,
+	$.kBegin, $.kEnd, $.kVar, $.kConst, $.kResourcestring,
+	$.kProcedure, $.kFunction, $.kConstructor, $.kDestructor,
+	$.kProperty, $.kRead, $.kWrite, $.kOut, $.kLabel,
+	$.kArray, $.kSet, $.kFile, $.kString, $.kSequence, $.kOf,
+	$.kFor, $.kTo, $.kDownto, $.kForeach, $.kIn, $.kWhile, $.kRepeat,
+	$.kUntil, $.kIf, $.kThen, $.kElse, $.kCase, $.kWith, $.kGoto,
+	$.kTry, $.kExcept, $.kFinally, $.kRaise, $.kOn, $.kDo,
+	$.kIs, $.kAs, $.kNot, $.kAnd, $.kOr, $.kXor, $.kDiv, $.kMod,
+	$.kShl, $.kShr, $.kNil, $.kTrue, $.kFalse, $.kInherited,
+	$.kUnit, $.kProgram, $.kLibrary, $.kUses, $.kNamespace,
+	$.kImplementation, $.kInitialization, $.kFinalization,
+	$.kPublic, $.kPrivate, $.kProtected, $.kInternal,
+	$.kStatic, $.kVirtual, $.kAbstract, $.kOverride, $.kOverload,
+	$.kReintroduce, $.kForward, $.kExternal, $.kName, $.kExport,
+	$.kAuto, $.kAsync, $.kAwait, $.kLock, $.kLoop, $.kYield,
+	$.kMatch, $.kWhen, $.kStep, $.kPartial, $.kSealed, $.kParams,
+	$.kEvent, $.kWhere, $.kSizeof, $.kTypeof, $.kExit, $.kIndex,
+	$.kExtensionmethod, $.kNew, $.kImplicit, $.kExplicit
+);
+
 // Helpers
 
 const op = {
@@ -353,7 +376,8 @@ function procFuncSignature($, withModifiers) {
 		field('name', prec(1, choice(
 			$._genericName,
 			seq($._typeref, $.kDot, $.identifier),
-			$.operatorNameIdent
+			$.operatorNameIdent,
+			$.genericOperatorName
 		))),
 		field('args', optional($.declArgs)),
 		optional(seq(':', field('type', $.type))),
@@ -549,7 +573,7 @@ module.exports = grammar({
 		initialization:  $ => seq($.kInitialization, optional(tr($,'_statements'))),
 		finalization:    $ => seq($.kFinalization, optional(tr($,'_statements'))),
 
-		moduleName:      $ => delimited1($.identifier, $.kDot),
+		moduleName: $ => delimited1($._identOrReserved, $.kDot),
 
 		// STATEMENTS ---------------------------------------------------------
 
@@ -925,7 +949,7 @@ module.exports = grammar({
 		),
 
 		// PascalABC.NET: null-safe доступ к полю  a?.b
-		exprNullDot:       $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kQuestionDot, $._ref),
+		exprNullDot: $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kQuestionDot, $._identOrKeyword),
 
 		// PascalABC.NET: null-safe индексатор  a?[i]
 		// Аналог exprSubscript, но открывающий токен — kQuestionSquare ('?[')
@@ -1012,7 +1036,7 @@ module.exports = grammar({
 		)),
 		inherited:       $ => prec.right(seq($.kInherited, optional($.identifier))),
 
-		exprDot:         $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kDot, $._ref),
+		exprDot:     $ => op.infix(PREC.EXPR_POSTFIX, $._ref, $.kDot, $._identOrKeyword),
 		exprDeref:       $ => op.postfix(PREC.EXPR_UNARY, $._expr, $.kHat),
 
 		// На rhs ограничения аналогично ABCPascal.y
@@ -1175,7 +1199,7 @@ module.exports = grammar({
 			$.typerefNullable
 		),
 
-		typerefDot:      $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._typeref),
+		typerefDot: $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._identOrReserved),
 		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
 		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
 		typerefArgs:     $ => delimited1($._typeArg),
@@ -1262,14 +1286,13 @@ module.exports = grammar({
 		// PascalABC.NET: 123bi — BigInteger литерал
 		literalBigInt:          $ => token(/[0-9]+[bB][iI]/),
 
+		// PascalABC.NET: '''...\n...''' и $'''...\n...''' — многострочная строка
+		literalMultilineString: $ => token(prec(1, /\$?'''([^']|'[^']|''[^'])*'''/)),
+
 		// PascalABC.NET: $'Hello {name}' — форматная строка
 		// Интерполяция внутри {} — единый токен (полный разбор требует C-сканера)
 		// '' внутри строки = экранированный апостроф
-		literalFormatString:    $ => token(/\$'([^'\\]|\\.|\'{2})*'/),
-
-		// PascalABC.NET: '''...\n...''' и $'''...\n...''' — многострочная строка
-		// [\s\S] вместо . потому что tree-sitter не поддерживает флаг s (dotall)
-		literalMultilineString: $ => token(/\$?'''[\s\S]*?'''/),
+		literalFormatString:    $ => token(/\$'([^'\\\r\n]|\\.|\'{2})*'/),
 
 		// Поддиапазонный тип (diapason): 1..10, 'a'..'z' (ABCPascal.y: simple_type)
 		declSubrange:    $ => seq(
@@ -1746,8 +1769,17 @@ module.exports = grammar({
 		// function operator implicit<T>(f: System.Func<T>): System.Action;
 		operatorNameIdent: $ => seq(
 			$.kOperator,
+			$.operatorName
+		),
+
+		// PascalABC.NET: шаблонное имя оператора в объявлении метода
+		// (ABCPascal.y: func_meth_name_ident -> operator_name_ident template_arguments)
+		genericOperatorName: $ => seq(
+			$.kOperator,
 			$.operatorName,
-			optional(seq($.kLt, $.genericArgs, $.kGt)),
+			$.kLt,
+			$.genericArgs,
+			$.kGt,
 		),
 
 		declArgs:        $ => seq('(', delimited($.declArg, ';'), ')'),
@@ -1847,6 +1879,19 @@ module.exports = grammar({
 			')'
 		)),
 
+		// ABCPascal.y: identifier_keyword_operatorname (после '.' в выражениях: a.Default, a.Type)
+		_identOrKeyword: $ => choice(
+			$.identifier,
+			$.operatorNameIdent,
+			alias(keywordTokens($), $.identifier)
+		),
+
+		// ABCPascal.y: identifier_or_keyword (в именах модулей, типах System.Type и т.д.)
+		_identOrReserved: $ => choice(
+			$.identifier,
+			alias(choice(keywordTokens($), $.kOperator), $.identifier)
+		),
+
 		// TERMINAL SYMBOLS ----------------------------------------------------
 
 		kProgram:          $ => /program/i,
@@ -1873,7 +1918,7 @@ module.exports = grammar({
 		kRead:             $ => /read/i,
 		kWrite:            $ => /write/i,
 		kDefault:          $ => /default/i,
-		kIndex:            $ => token(prec(1, /index/i)),
+		kIndex:            $ => /index/i,
 
 		kClass:            $ => /class/i,
 		kRecord:           $ => /record/i,
@@ -1992,6 +2037,8 @@ module.exports = grammar({
 		kEvent:            $ => /event/i,
 		kWhere:            $ => /where/i,
 		kExtensionmethod:  $ => /extensionmethod/i,
+		kExplicit:         $ => /explicit/i,
+		kImplicit:         $ => /implicit/i,
 
 		// PascalABC.NET: кириллические идентификаторы (ВерныхОтветов, Оценка, ...)
 		// ABCPascal.lex: [&]?[!]?{ID} — префиксы & и ! ({$HiddenIdents}: !format)

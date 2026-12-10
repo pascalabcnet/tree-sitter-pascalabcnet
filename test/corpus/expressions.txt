@@ -75,3 +75,30 @@ as expression (TestSuite: cast3.pas)
 --------------------------------------------------------------------------------
 
 (root (shortProgram (exprCall entity: (identifier) args: (exprArgs (exprAs lhs: (literalNumber) operator: (kAs) rhs: (identifier))))))
+
+================================================================================
+строки с экранированным апострофом и методы string
+================================================================================
+begin
+  var s := '  Pascal__NET  ';
+  writeln('Исходная строка: ''', s, '''');
+  var p := s.IndexOf('NET');
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalString)) (exprCall entity: (identifier) args: (exprArgs (literalString) (identifier) (literalString))) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprCall entity: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) args: (exprArgs (literalString)))) (kEnd)) (kEndDot)))
+
+================================================================================
+многострочная интерполированная строка
+================================================================================
+begin
+  var text := $'''
+    Меня зовут {name}.
+    Мне {age} лет.
+    ''';
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))

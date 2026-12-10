@@ -548,7 +548,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "identifier"
+                      "name": "_identOrReserved"
                     },
                     {
                       "type": "SYMBOL",
@@ -565,7 +565,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "_identOrReserved"
         }
       ]
     },
@@ -5573,7 +5573,7 @@
             "name": "rhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_ref"
+              "name": "_identOrKeyword"
             }
           }
         ]
@@ -6076,7 +6076,7 @@
             "name": "rhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_ref"
+              "name": "_identOrKeyword"
             }
           }
         ]
@@ -7831,7 +7831,7 @@
             "name": "rhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_typeref"
+              "name": "_identOrReserved"
             }
           }
         ]
@@ -8468,18 +8468,22 @@
         "value": "[0-9]+[bB][iI]"
       }
     },
+    "literalMultilineString": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\$?'''([^']|'[^']|''[^'])*'''"
+        }
+      }
+    },
     "literalFormatString": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\$'([^'\\\\]|\\\\.|\\'{2})*'"
-      }
-    },
-    "literalMultilineString": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\$?'''[\\s\\S]*?'''"
+        "value": "\\$'([^'\\\\\\r\\n]|\\\\.|\\'{2})*'"
       }
     },
     "declSubrange": {
@@ -12129,6 +12133,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "operatorNameIdent"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "genericOperatorName"
                     }
                   ]
                 }
@@ -12259,6 +12267,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "operatorNameIdent"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "genericOperatorName"
                     }
                   ]
                 }
@@ -12714,31 +12726,31 @@
         {
           "type": "SYMBOL",
           "name": "operatorName"
+        }
+      ]
+    },
+    "genericOperatorName": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kOperator"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kLt"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "genericArgs"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kGt"
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "operatorName"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kLt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "genericArgs"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kGt"
         }
       ]
     },
@@ -13497,6 +13509,881 @@
         ]
       }
     },
+    "_identOrKeyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "operatorNameIdent"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "kDefault"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kType"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kClass"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kRecord"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kInterface"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kBegin"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kEnd"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kVar"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kConst"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kResourcestring"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kProcedure"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFunction"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kConstructor"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kDestructor"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kProperty"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kRead"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kWrite"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOut"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kLabel"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kArray"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kSet"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFile"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kString"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kSequence"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOf"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFor"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kTo"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kDownto"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kForeach"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kIn"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kWhile"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kRepeat"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kUntil"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kIf"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kThen"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kElse"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kCase"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kWith"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kGoto"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kTry"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExcept"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFinally"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kRaise"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOn"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kDo"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kIs"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAs"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kNot"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAnd"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOr"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kXor"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kDiv"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kMod"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kShl"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kShr"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kNil"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kTrue"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFalse"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kInherited"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kUnit"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kProgram"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kLibrary"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kUses"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kNamespace"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kImplementation"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kInitialization"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kFinalization"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kPublic"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kPrivate"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kProtected"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kInternal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kStatic"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kVirtual"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAbstract"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOverride"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOverload"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kReintroduce"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kForward"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExternal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kName"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExport"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAuto"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAsync"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kAwait"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kLock"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kLoop"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kYield"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kMatch"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kWhen"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kStep"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kPartial"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kSealed"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kParams"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kEvent"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kWhere"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kSizeof"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kTypeof"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExit"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kIndex"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExtensionmethod"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kNew"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kImplicit"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kExplicit"
+              }
+            ]
+          },
+          "named": true,
+          "value": "identifier"
+        }
+      ]
+    },
+    "_identOrReserved": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "kDefault"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kType"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kClass"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kRecord"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kInterface"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kBegin"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEnd"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kVar"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kConst"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kResourcestring"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kProcedure"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFunction"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kConstructor"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kDestructor"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kProperty"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kRead"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kWrite"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOut"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kLabel"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kArray"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kSet"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFile"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kString"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kSequence"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOf"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFor"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kTo"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kDownto"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kForeach"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kIn"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kWhile"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kRepeat"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kUntil"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kIf"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kThen"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kElse"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kCase"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kWith"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kGoto"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kTry"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExcept"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFinally"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kRaise"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOn"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kDo"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kIs"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAs"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kNot"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAnd"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOr"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kXor"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kDiv"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kMod"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kShl"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kShr"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kNil"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kTrue"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFalse"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kInherited"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kUnit"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kProgram"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kLibrary"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kUses"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kNamespace"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kImplementation"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kInitialization"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kFinalization"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kPublic"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kPrivate"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kProtected"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kInternal"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kStatic"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kVirtual"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAbstract"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOverride"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kOverload"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kReintroduce"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kForward"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExternal"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kName"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExport"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAuto"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAsync"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kAwait"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kLock"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kLoop"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kYield"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kMatch"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kWhen"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kStep"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kPartial"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kSealed"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kParams"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEvent"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kWhere"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kSizeof"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kTypeof"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExit"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kIndex"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExtensionmethod"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kNew"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kImplicit"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kExplicit"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kOperator"
+              }
+            ]
+          },
+          "named": true,
+          "value": "identifier"
+        }
+      ]
+    },
     "kProgram": {
       "type": "PATTERN",
       "value": "program",
@@ -13602,16 +14489,9 @@
       "flags": "i"
     },
     "kIndex": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "index",
-          "flags": "i"
-        }
-      }
+      "type": "PATTERN",
+      "value": "index",
+      "flags": "i"
     },
     "kClass": {
       "type": "PATTERN",
@@ -14129,6 +15009,16 @@
     "kExtensionmethod": {
       "type": "PATTERN",
       "value": "extensionmethod",
+      "flags": "i"
+    },
+    "kExplicit": {
+      "type": "PATTERN",
+      "value": "explicit",
+      "flags": "i"
+    },
+    "kImplicit": {
+      "type": "PATTERN",
+      "value": "implicit",
       "flags": "i"
     },
     "identifier": {
