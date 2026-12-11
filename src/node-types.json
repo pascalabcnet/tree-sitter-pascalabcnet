@@ -10334,6 +10334,10 @@
           {
             "type": "type",
             "named": true
+          },
+          {
+            "type": "typerefOpenTpl",
+            "named": true
           }
         ]
       }
@@ -19991,6 +19995,56 @@
         },
         {
           "type": "typerefTpl",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "typerefOpenTpl",
+    "named": true,
+    "fields": {
+      "entity": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefPtr",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
+          "named": true
+        },
+        {
+          "type": "kNeq",
           "named": true
         }
       ]

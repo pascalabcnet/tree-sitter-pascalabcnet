@@ -831,10 +831,21 @@ module.exports = grammar({
 			')'
 		),
 
+		// PascalABC.NET: List<>, Dictionary<,>, List&<> — открытый generic-тип в typeof()
+		// (ABCPascal.y: empty_template_type_reference)
+		typerefOpenTpl:    $ => seq(
+			field('entity', $._typeref),
+			optional('&'),
+			choice(
+				$.kNeq,                       // <> как единый токен лексера
+				seq($.kLt, repeat(','), $.kGt) // < > или <,>, <,,>
+			)
+		),
+
 		// PascalABC.NET: typeof(T) — объект System.Type для типа T
 		exprTypeof:        $ => seq(
 			$.kTypeof, '(',
-			field('type', $.type),
+			field('type', choice($.type, $.typerefOpenTpl)),
 			')'
 		),
 
