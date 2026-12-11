@@ -138,6 +138,13 @@
           "value": ";"
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "declUses"
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -271,6 +278,20 @@
           {
             "type": "STRING",
             "value": ";"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declUses"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declExport"
+            }
           },
           {
             "type": "CHOICE",
@@ -461,6 +482,20 @@
             "value": ";"
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declUses"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declExport"
+            }
+          },
+          {
             "type": "CHOICE",
             "members": [
               {
@@ -649,6 +684,20 @@
             "value": ";"
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declUses"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declExport"
+            }
+          },
+          {
             "type": "CHOICE",
             "members": [
               {
@@ -784,6 +833,13 @@
         "type": "SEQ",
         "members": [
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declUses"
+            }
+          },
+          {
             "type": "CHOICE",
             "members": [
               {
@@ -819,6 +875,20 @@
           "name": "kInterface"
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "declUses"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "declExport"
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -838,6 +908,13 @@
         {
           "type": "SYMBOL",
           "name": "kImplementation"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "declUses"
+          }
         },
         {
           "type": "CHOICE",
@@ -9962,10 +10039,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "declUses"
-        },
-        {
-          "type": "SYMBOL",
           "name": "defProcShort"
         }
       ]
@@ -11144,10 +11217,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "declUses"
-          },
-          {
-            "type": "SYMBOL",
             "name": "declLabels"
           }
         ]
@@ -11284,7 +11353,7 @@
                                 "members": [
                                   {
                                     "type": "SYMBOL",
-                                    "name": "identifier"
+                                    "name": "inlineExportItem"
                                   },
                                   {
                                     "type": "STRING",
@@ -11301,7 +11370,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "identifier"
+                        "name": "inlineExportItem"
                       }
                     ]
                   }
@@ -11343,6 +11412,144 @@
                   "content": {
                     "type": "SYMBOL",
                     "name": "literalString"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "inlineExportItem": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kAs"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "alias",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "declExport": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kExport"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "PREC",
+                    "value": 0,
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "exportItem"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "exportItem"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "exportItem": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "module",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kDot"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kAs"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "alias",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "identifier"
                   }
                 }
               ]

@@ -1901,6 +1901,25 @@
     }
   },
   {
+    "type": "declExport",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "exportItem",
+          "named": true
+        },
+        {
+          "type": "kExport",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "declField",
     "named": true,
     "fields": {
@@ -3609,7 +3628,7 @@
             "named": false
           },
           {
-            "type": "identifier",
+            "type": "inlineExportItem",
             "named": true
           }
         ]
@@ -4102,10 +4121,6 @@
             "named": true
           },
           {
-            "type": "declUses",
-            "named": true
-          },
-          {
             "type": "declVars",
             "named": true
           },
@@ -4138,10 +4153,6 @@
         },
         {
           "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declUses",
           "named": true
         },
         {
@@ -5320,6 +5331,56 @@
         },
         {
           "type": "kOn",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "exportItem",
+    "named": true,
+    "fields": {
+      "alias": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "module": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kAs",
+          "named": true
+        },
+        {
+          "type": "kDot",
           "named": true
         }
       ]
@@ -13259,6 +13320,42 @@
     }
   },
   {
+    "type": "inlineExportItem",
+    "named": true,
+    "fields": {
+      "alias": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "kAs",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "interface",
     "named": true,
     "fields": {},
@@ -13268,6 +13365,10 @@
       "types": [
         {
           "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declExport",
           "named": true
         },
         {
@@ -17503,10 +17604,6 @@
           "named": true
         },
         {
-          "type": "declUses",
-          "named": true
-        },
-        {
           "type": "declVars",
           "named": true
         },
@@ -17933,6 +18030,10 @@
           "named": true
         },
         {
+          "type": "declExport",
+          "named": true
+        },
+        {
           "type": "declLabels",
           "named": true
         },
@@ -18004,6 +18105,10 @@
           "named": true
         },
         {
+          "type": "declExport",
+          "named": true
+        },
+        {
           "type": "declLabels",
           "named": true
         },
@@ -18072,6 +18177,10 @@
         },
         {
           "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declExport",
           "named": true
         },
         {

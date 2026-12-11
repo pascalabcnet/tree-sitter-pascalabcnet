@@ -417,6 +417,8 @@ function classicUnitBody($, keyword) {
 function simpleUnitBody($, keyword) {
 	return prec(1, seq(
 		keyword, $.moduleName, ';',
+		repeat($.declUses),
+		repeat($.declExport),
 		optional($._definitions),
 		unitEnding($)
 	));
@@ -523,6 +525,7 @@ module.exports = grammar({
 			$.moduleName,
 			optional(seq('(', field('params', delimited1($.identifier)), ')')),
 			';',
+			repeat($.declUses),
 			optional($._definitions),
 			tr($,'block'),
 			$.kEndDot
@@ -547,32 +550,26 @@ module.exports = grammar({
 			optional(tr($, '_statements'))
 		),
 
-		// PascalABC.NET: программа без заголовка — официальный учебный стиль.
-		// Документация прямо описывает этот формат как основной для начинающих:
-		//
-		//   begin
-		//     var a := 5;
-		//     writeln(a);
-		//   end.
-		//
-		// Также допускаются глобальные объявления перед begin:
-		//
-		//   uses SomeUnit;
-		//   var x: integer;
-		//   procedure Foo; begin end;
-		//   begin
-		//     Foo;
-		//   end.
-		//
 		// prec(1) чтобы выигрывать у _definitions когда встречается begin
 		bareProgram:        $ => prec(1, seq(
+			repeat($.declUses),
 			optional($._definitions),
 			tr($, 'block'),
 			$.kEndDot
 		)),
 
-		interface:       $ => seq($.kInterface, optional($._declarations)),
-		implementation:  $ => seq($.kImplementation, optional($._definitions)),
+		interface:       $ => seq(
+			$.kInterface, 
+			repeat($.declUses),
+			repeat($.declExport),
+			optional($._declarations)
+		),
+
+		implementation:  $ => seq(
+			$.kImplementation,
+			repeat($.declUses),
+			optional($._definitions)
+		),
 
 		initialization:  $ => seq($.kInitialization, optional(tr($,'_statements'))),
 		finalization:    $ => seq($.kFinalization, optional(tr($,'_statements'))),
@@ -1386,7 +1383,7 @@ module.exports = grammar({
 			$.declTypes, $.declVars, $.declConsts, $.defProc,
 			alias($.declProcFwd, $.declProc),
 			alias($.declProcExternal, $.declProc),
-			$.declLabels, $.declUses,
+			$.declLabels,
 			// PascalABC.NET: function f(x) := expr; без ; после заголовка
 			$.defProcShort,
 			// Not actually valid syntax, but helps the parser recover:
@@ -1497,7 +1494,7 @@ module.exports = grammar({
 		_declarations:   $ => repeat1(choice(
 			$.declTypes, $.declVars, $.declConsts, $.declProc, $.declProp,
 			alias($.declProcFwd, $.declProc),
-			$.declUses, $.declLabels
+			$.declLabels
 		)),
 		_classDeclarations: $ => repeat1(choice(
 			$.declTypes, $.declConsts, $.declProc, $.declProp,
@@ -1520,7 +1517,7 @@ module.exports = grammar({
 				seq(
 					$.usesItem,
 					$.kExport,
-					field('exports', delimited1($.identifier))
+					field('exports', delimited1($.inlineExportItem))
 				)
 			),
 			';'
@@ -1529,6 +1526,26 @@ module.exports = grammar({
 		usesItem: $ => seq(
 			field('module', $.moduleName),
 			optional(seq($.kIn, field('path', $.literalString)))
+		),
+
+		inlineExportItem: $ => seq(
+			field('name', $.identifier),
+			optional(seq($.kAs, field('alias', $.identifier)))
+		),
+
+		// PascalABC.NET: отдельная секция реэкспорта в interface / simpleUnit
+		// (ABCPascal.y: unit_reexport_nonempty)
+		declExport: $ => seq(
+			$.kExport,
+			delimited1($.exportItem),
+			';'
+		),
+
+		exportItem: $ => seq(
+			field('module', $.identifier),
+			$.kDot,
+			field('name', $.identifier),
+			optional(seq($.kAs, field('alias', $.identifier)))
 		),
 
 		declTypes:       $ => prec.right(seq(
