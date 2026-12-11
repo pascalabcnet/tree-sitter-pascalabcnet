@@ -10148,14 +10148,14 @@
                               "members": [
                                 {
                                   "type": "SYMBOL",
-                                  "name": "_genericName"
+                                  "name": "_funcMethName"
                                 },
                                 {
                                   "type": "SEQ",
                                   "members": [
                                     {
                                       "type": "SYMBOL",
-                                      "name": "_typeref"
+                                      "name": "_funcClassName"
                                     },
                                     {
                                       "type": "SYMBOL",
@@ -10163,17 +10163,9 @@
                                     },
                                     {
                                       "type": "SYMBOL",
-                                      "name": "identifier"
+                                      "name": "_funcMethName"
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "operatorNameIdent"
-                                },
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "genericOperatorName"
                                 }
                               ]
                             }
@@ -10294,14 +10286,14 @@
                               "members": [
                                 {
                                   "type": "SYMBOL",
-                                  "name": "_genericName"
+                                  "name": "_funcMethName"
                                 },
                                 {
                                   "type": "SEQ",
                                   "members": [
                                     {
                                       "type": "SYMBOL",
-                                      "name": "_typeref"
+                                      "name": "_funcClassName"
                                     },
                                     {
                                       "type": "SYMBOL",
@@ -10309,17 +10301,9 @@
                                     },
                                     {
                                       "type": "SYMBOL",
-                                      "name": "identifier"
+                                      "name": "_funcMethName"
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "operatorNameIdent"
-                                },
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "genericOperatorName"
                                 }
                               ]
                             }
@@ -10461,14 +10445,14 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "_genericName"
+                          "name": "_funcMethName"
                         },
                         {
                           "type": "SEQ",
                           "members": [
                             {
                               "type": "SYMBOL",
-                              "name": "_typeref"
+                              "name": "_funcClassName"
                             },
                             {
                               "type": "SYMBOL",
@@ -10476,7 +10460,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "identifier"
+                              "name": "_funcMethName"
                             }
                           ]
                         }
@@ -10648,14 +10632,14 @@
                             "members": [
                               {
                                 "type": "SYMBOL",
-                                "name": "_genericName"
+                                "name": "_funcMethName"
                               },
                               {
                                 "type": "SEQ",
                                 "members": [
                                   {
                                     "type": "SYMBOL",
-                                    "name": "_typeref"
+                                    "name": "_funcClassName"
                                   },
                                   {
                                     "type": "SYMBOL",
@@ -10663,17 +10647,9 @@
                                   },
                                   {
                                     "type": "SYMBOL",
-                                    "name": "identifier"
+                                    "name": "_funcMethName"
                                   }
                                 ]
-                              },
-                              {
-                                "type": "SYMBOL",
-                                "name": "operatorNameIdent"
-                              },
-                              {
-                                "type": "SYMBOL",
-                                "name": "genericOperatorName"
                               }
                             ]
                           }
@@ -10782,14 +10758,14 @@
                             "members": [
                               {
                                 "type": "SYMBOL",
-                                "name": "_genericName"
+                                "name": "_funcMethName"
                               },
                               {
                                 "type": "SEQ",
                                 "members": [
                                   {
                                     "type": "SYMBOL",
-                                    "name": "_typeref"
+                                    "name": "_funcClassName"
                                   },
                                   {
                                     "type": "SYMBOL",
@@ -10797,17 +10773,9 @@
                                   },
                                   {
                                     "type": "SYMBOL",
-                                    "name": "identifier"
+                                    "name": "_funcMethName"
                                   }
                                 ]
-                              },
-                              {
-                                "type": "SYMBOL",
-                                "name": "operatorNameIdent"
-                              },
-                              {
-                                "type": "SYMBOL",
-                                "name": "genericOperatorName"
                               }
                             ]
                           }
@@ -11675,22 +11643,8 @@
       ]
     },
     "declProc": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_declProc"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_declOperator"
-            }
-          ]
-        }
-      ]
+      "type": "SYMBOL",
+      "name": "_declProc"
     },
     "declVar": {
       "type": "CHOICE",
@@ -12983,14 +12937,14 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_genericName"
+                  "name": "_funcMethName"
                 },
                 {
                   "type": "SEQ",
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "_typeref"
+                      "name": "_funcClassName"
                     },
                     {
                       "type": "SYMBOL",
@@ -12998,7 +12952,7 @@
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "identifier"
+                      "name": "_funcMethName"
                     }
                   ]
                 }
@@ -13268,14 +13222,14 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "_genericName"
+                      "name": "_funcMethName"
                     },
                     {
                       "type": "SEQ",
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "_typeref"
+                          "name": "_funcClassName"
                         },
                         {
                           "type": "SYMBOL",
@@ -13283,17 +13237,9 @@
                         },
                         {
                           "type": "SYMBOL",
-                          "name": "identifier"
+                          "name": "_funcMethName"
                         }
                       ]
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "operatorNameIdent"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "genericOperatorName"
                     }
                   ]
                 }
@@ -13402,14 +13348,14 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "_genericName"
+                      "name": "_funcMethName"
                     },
                     {
                       "type": "SEQ",
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "_typeref"
+                          "name": "_funcClassName"
                         },
                         {
                           "type": "SYMBOL",
@@ -13417,17 +13363,9 @@
                         },
                         {
                           "type": "SYMBOL",
-                          "name": "identifier"
+                          "name": "_funcMethName"
                         }
                       ]
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "operatorNameIdent"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "genericOperatorName"
                     }
                   ]
                 }
@@ -13567,14 +13505,14 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "_genericName"
+                          "name": "_funcMethName"
                         },
                         {
                           "type": "SEQ",
                           "members": [
                             {
                               "type": "SYMBOL",
-                              "name": "_typeref"
+                              "name": "_funcClassName"
                             },
                             {
                               "type": "SYMBOL",
@@ -13582,7 +13520,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "identifier"
+                              "name": "_funcMethName"
                             }
                           ]
                         }
@@ -13668,99 +13606,9 @@
         }
       ]
     },
-    "_declOperator": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_procModifiers"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kOperator"
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_operatorName"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "args",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "declArgs"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "FIELD",
-          "name": "type",
-          "content": {
-            "type": "SYMBOL",
-            "name": "type"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_procAttributes"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "_operatorName": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_genericName"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "operatorName"
-        }
-      ]
-    },
     "operatorName": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "kDot"
-        },
         {
           "type": "SYMBOL",
           "name": "kLt"
@@ -13868,6 +13716,79 @@
         {
           "type": "SYMBOL",
           "name": "kIn"
+        }
+      ]
+    },
+    "_funcClassNameItem": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "identifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "kLt"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "genericArgs"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "kGt"
+            }
+          ]
+        }
+      ]
+    },
+    "_funcClassName": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_funcClassNameItem"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_funcClassName"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "kDot"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_funcClassNameItem"
+            }
+          ]
+        }
+      ]
+    },
+    "_funcMethName": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_funcClassNameItem"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "operatorNameIdent"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "genericOperatorName"
         }
       ]
     },

@@ -32,6 +32,7 @@ const PREC = {
 };
 
 // Все ключевые слова PascalABC.NET, допустимые после '.' (ABCPascal.y: keyword)
+// kOperator тут намеренно нет, он не входит в _identOrKeyword
 const keywordTokens = $ => choice(
 	$.kDefault, $.kType, $.kClass, $.kRecord, $.kInterface,
 	$.kBegin, $.kEnd, $.kVar, $.kConst, $.kResourcestring,
@@ -424,17 +425,20 @@ function simpleUnitBody($, keyword) {
 	));
 }
 
+// ABCPascal.y: func_name
+function funcName($) {
+	return prec(1, choice(
+		$._funcMethName,
+		seq($._funcClassName, $.kDot, $._funcMethName)
+	));
+}
+
 // Вспомогательная функция для сборки заголовка процедуры/функции без дублирования
 function procFuncSignature($, kind, withModifiers) {
 	return seq(
 		...(withModifiers ? [optional($._procModifiers)] : []),
 		kind,
-		field('name', prec(1, choice(
-			$._genericName,
-			seq($._typeref, $.kDot, $.identifier),
-			$.operatorNameIdent,
-			$.genericOperatorName
-		))),
+		field('name', funcName($)),
 		field('args', optional($.declArgs)),
 		optional(seq(':', field('type', $.type))),
 	);
@@ -495,7 +499,6 @@ module.exports = grammar({
 		// Паттерн типа: конфликты из-за разных веток в matchArm
 		[$._typeref, $.matchPatternType],
 		[$.matchPatternItem, $.matchPatternType],
-		[$._genericName, $._typeref],
 		[$.defProc, $._declClassBody],
 		[$._declClassBody],
 		// operator name(args): Type — Type может быть typeref или declEnum
@@ -1416,10 +1419,7 @@ module.exports = grammar({
 				optional($.rttiAttributes),
 				optional($._procModifiers),
 				choice($.kConstructor, $.kDestructor),
-				optional(field('name', prec(1, choice(
-					$._genericName,
-					seq($._typeref, $.kDot, $.identifier)
-				)))),
+				optional(field('name', funcName($))),
 				field('args', optional($.declArgs)),
 				optional(seq(':', field('type', $.type))),
 				optional(seq(';', $._shortProcAttributes)),
@@ -1579,9 +1579,7 @@ module.exports = grammar({
 			';'
 		),
 
-		declProc:        $ => seq(
-			choice($._declProc, $._declOperator),
-		),
+		declProc:        $ => $._declProc,
 
 		declVar:         $ => choice(
 			// Стандартное: name: Type [= value | := value];
@@ -1728,10 +1726,7 @@ module.exports = grammar({
 			$.kProperty,
 			// ABCPascal.y: func_name — имя может быть квалифицированным:
 			// property I1.X: byte read 2; (явная реализация интерфейса)
-			field('name', prec(1, choice(
-				$._genericName,
-				seq($._typeref, $.kDot, $.identifier)
-			))),
+			field('name', funcName($)),
 			field('args', optional($.declPropArgs)),
 			':',
 			field('type', $.type),
@@ -1780,10 +1775,7 @@ module.exports = grammar({
 					optional($.rttiAttributes),
 					optional($._procModifiers),
 					choice($.kConstructor, $.kDestructor),
-					optional(field('name', prec(1, choice(
-						$._genericName,
-						seq($._typeref, $.kDot, $.identifier)
-					)))),
+					optional(field('name', funcName($))),
 					field('args', optional($.declArgs)),
 					optional(seq(
 						':',
@@ -1795,24 +1787,8 @@ module.exports = grammar({
 				),
 		),
 
-		_declOperator:   $ => seq(
-			optional($._procModifiers),
-			$.kOperator,
-			field('name', $._operatorName),
-			field('args', optional($.declArgs)),
-			':',
-			field('type', $.type),
-			';',
-			optional($._procAttributes)
-		),
-
-		_operatorName:   $ => choice(
-			$._genericName,
-			// PascalABC.NET: operator+, operator<, operator= и т.д.
-			$.operatorName
-		),
 		operatorName:    $ => choice(
-			$.kDot, $.kLt, $.kEq, $.kNeq, $.kGt, $.kLte, $.kGte,
+			$.kLt, $.kEq, $.kNeq, $.kGt, $.kLte, $.kGte,
 			$.kAdd, $.kSub, $.kMul, $.kFdiv, $.kDiv, $.kMod,
 			$.kAssign,
 			// PascalABC.NET: составные операторы и степень
@@ -1824,10 +1800,26 @@ module.exports = grammar({
 			$.kIn,
 		),
 
+		// ABCPascal.y: func_name_with_template_args (для имени класса в заголовке метода)
+		_funcClassNameItem: $ => choice(
+			$.identifier,
+			seq($.identifier, $.kLt, $.genericArgs, $.kGt)
+		),
+
+		// ABCPascal.y: func_class_name_ident_list
+		_funcClassName: $ => choice(
+			$._funcClassNameItem,
+			seq($._funcClassName, $.kDot, $._funcClassNameItem)
+		),
+
+		_funcMethName: $ => choice(
+			$._funcClassNameItem,
+			$.operatorNameIdent,
+			$.genericOperatorName
+		),
+
 		// PascalABC.NET: имя метода-оператора (ABCPascal.y: operator_name_ident):
 		// class function operator+(a, b: Frac): Frac;
-		// с template-аргументами (ABCPascal.y: operator_name_ident template_arguments):
-		// function operator implicit<T>(f: System.Func<T>): System.Action;
 		operatorNameIdent: $ => seq(
 			$.kOperator,
 			$.operatorName
@@ -1835,6 +1827,7 @@ module.exports = grammar({
 
 		// PascalABC.NET: шаблонное имя оператора в объявлении метода
 		// (ABCPascal.y: func_meth_name_ident -> operator_name_ident template_arguments)
+		// function operator implicit<T>(f: System.Func<T>): System.Action;
 		genericOperatorName: $ => seq(
 			$.kOperator,
 			$.operatorName,
