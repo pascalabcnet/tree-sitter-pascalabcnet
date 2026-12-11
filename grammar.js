@@ -389,6 +389,39 @@ function statements(trailing) {
 	]);
 }
 
+// Завершение модуля (ABCPascal.y: initialization_part tkPoint)
+function unitEnding($) {
+	return choice(
+		seq(tr($, 'block'), $.kEndDot),
+		seq(
+			optional(seq(
+				$.initialization,
+				optional($.finalization)
+			)),
+			$.kEnd, $.kEndDot
+		),
+	);
+}
+
+// Классический модуль с обязательными interface и implementation
+function classicUnitBody($, keyword) {
+	return seq(
+		keyword, $.moduleName, ';',
+		$.interface,
+		$.implementation,
+		unitEnding($)
+	);
+}
+
+// Упрощённый модуль без interface / implementation
+function simpleUnitBody($, keyword) {
+	return prec(1, seq(
+		keyword, $.moduleName, ';',
+		optional($._definitions),
+		unitEnding($)
+	));
+}
+
 // Вспомогательная функция для сборки заголовка процедуры/функции без дублирования
 function procFuncSignature($, kind, withModifiers) {
 	return seq(
@@ -467,16 +500,17 @@ module.exports = grammar({
 		[$._typeref, $.declEnumValue],
 		[$.tupleTarget, $._expr],
 		[$.varAssignDef, $.exprLetVar, $.letBinding],
-		[$.implementation, $.blockTr]
 	],
 
 	rules: {
 		root:               $ => optional(choice(
 			$.program,
 			$.library,
+			$.simpleLibrary,
 			$.unit,
 			$.simpleUnit,    // PascalABC.NET: unit без interface/implementation
 			$.namespaceUnit, // PascalABC.NET: namespace MyLib;
+			$.simpleNamespaceUnit,
 			$.shortProgram,  // PascalABC.NET: ## ...
 			$.bareProgram,   // PascalABC.NET: begin...end. без program
 			prec(-1, $._definitions),   // For include files (lowest priority)
@@ -494,55 +528,14 @@ module.exports = grammar({
 			$.kEndDot
 		),
 
-		library:            $ => seq(
-			$.kLibrary, $.moduleName, ';',
-			optional($._definitions),
-			choice(tr($,'block'), $.kEnd),
-			$.kEndDot
-		),
+		library:             $ => classicUnitBody($, $.kLibrary),
+		simpleLibrary:       $ => simpleUnitBody($, $.kLibrary),
 
-		unit:               $ => seq(
-			$.kUnit, $.moduleName, ';',
-			repeat(choice(
-				$.interface,
-				$.implementation,
-				$.initialization,
-				$.finalization,
-			)),
-			$.kEnd, $.kEndDot
-		),
+		unit:                $ => classicUnitBody($, $.kUnit),
+		simpleUnit:          $ => simpleUnitBody($, $.kUnit),
 
-		// PascalABC.NET: namespace MyLib; — аналог unit, терминология C#/.NET
-		namespaceUnit:      $ => seq(
-			$.kNamespace, $.moduleName, ';',
-			repeat(choice(
-				$.interface,
-				$.implementation,
-				$.initialization,
-				$.finalization,
-			)),
-			$.kEnd, $.kEndDot
-		),
-
-		// PascalABC.NET: упрощённый синтаксис модуля (официальная документация):
-		//   unit Foo; <описания> end.
-		//   unit Foo; <описания> begin <инициализация> end.
-		// Два варианта завершения по аналогии с program/unit:
-		//   blockTr содержит begin...end — после него kEndDot (как в program)
-		//   без begin — явный kEnd + kEndDot (как в unit)
-		simpleUnit:         $ => prec(1, seq(
-			$.kUnit, $.moduleName, ';',
-			optional($._definitions),
-			choice(
-				seq(tr($, 'block'), $.kEndDot),
-				// С initialization/finalization секциями
-				seq(
-					optional($.initialization),
-					optional($.finalization),
-					$.kEnd, $.kEndDot
-				),
-			)
-		)),
+		namespaceUnit:       $ => classicUnitBody($, $.kNamespace),
+		simpleNamespaceUnit: $ => simpleUnitBody($, $.kNamespace),
 
 		// PascalABC.NET: ## или ### — короткая программа без begin/end/program
 		// ## — обычная, ### — с автоподключением модуля SF
@@ -579,13 +572,8 @@ module.exports = grammar({
 		)),
 
 		interface:       $ => seq($.kInterface, optional($._declarations)),
-		implementation:  $ => seq(
-			$.kImplementation,
-			optional($._definitions),
-			// Delphi/PascalABC.NET: begin...statements в конце implementation = блок инициализации
-			// end. принадлежит unit, не блоку — поэтому begin без end
-			optional(seq($.kBegin, optional(tr($, '_statements'))))
-		),
+		implementation:  $ => seq($.kImplementation, optional($._definitions)),
+
 		initialization:  $ => seq($.kInitialization, optional(tr($,'_statements'))),
 		finalization:    $ => seq($.kFinalization, optional(tr($,'_statements'))),
 
@@ -1402,7 +1390,7 @@ module.exports = grammar({
 			// PascalABC.NET: function f(x) := expr; без ; после заголовка
 			$.defProcShort,
 			// Not actually valid syntax, but helps the parser recover:
-			prec(-1,$.blockTr)
+			// prec(-1,$.blockTr)
 		),
 
 		defProc:         $ => seq(

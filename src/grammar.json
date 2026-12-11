@@ -19,6 +19,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "simpleLibrary"
+            },
+            {
+              "type": "SYMBOL",
               "name": "unit"
             },
             {
@@ -28,6 +32,10 @@
             {
               "type": "SYMBOL",
               "name": "namespaceUnit"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "simpleNamespaceUnit"
             },
             {
               "type": "SYMBOL",
@@ -172,40 +180,177 @@
           "value": ";"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_definitions"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "blockTr"
-              },
-              "named": true,
-              "value": "block"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "kEnd"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "interface"
         },
         {
           "type": "SYMBOL",
-          "name": "kEndDot"
+          "name": "implementation"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "blockTr"
+                  },
+                  "named": true,
+                  "value": "block"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "initialization"
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "finalization"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEnd"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            }
+          ]
         }
       ]
+    },
+    "simpleLibrary": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "kLibrary"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "moduleName"
+          },
+          {
+            "type": "STRING",
+            "value": ";"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_definitions"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "blockTr"
+                    },
+                    "named": true,
+                    "value": "block"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEndDot"
+                  }
+                ]
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "initialization"
+                          },
+                          {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "finalization"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEnd"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEndDot"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "unit": {
       "type": "SEQ",
@@ -223,85 +368,77 @@
           "value": ";"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "interface"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "implementation"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "initialization"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "finalization"
-              }
-            ]
-          }
+          "type": "SYMBOL",
+          "name": "interface"
         },
         {
           "type": "SYMBOL",
-          "name": "kEnd"
+          "name": "implementation"
         },
         {
-          "type": "SYMBOL",
-          "name": "kEndDot"
-        }
-      ]
-    },
-    "namespaceUnit": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "kNamespace"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "moduleName"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "interface"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "implementation"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "initialization"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "finalization"
-              }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kEnd"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "kEndDot"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "blockTr"
+                  },
+                  "named": true,
+                  "value": "block"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "initialization"
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "finalization"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEnd"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -363,8 +500,25 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "SYMBOL",
-                        "name": "initialization"
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "initialization"
+                          },
+                          {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "finalization"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ]
+                          }
+                        ]
                       },
                       {
                         "type": "BLANK"
@@ -372,11 +526,187 @@
                     ]
                   },
                   {
+                    "type": "SYMBOL",
+                    "name": "kEnd"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEndDot"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "namespaceUnit": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kNamespace"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "moduleName"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "interface"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "implementation"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "blockTr"
+                  },
+                  "named": true,
+                  "value": "block"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "initialization"
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "finalization"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEnd"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "kEndDot"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "simpleNamespaceUnit": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "kNamespace"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "moduleName"
+          },
+          {
+            "type": "STRING",
+            "value": ";"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_definitions"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "blockTr"
+                    },
+                    "named": true,
+                    "value": "block"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kEndDot"
+                  }
+                ]
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "SYMBOL",
-                        "name": "finalization"
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "initialization"
+                          },
+                          {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "finalization"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ]
+                          }
+                        ]
                       },
                       {
                         "type": "BLANK"
@@ -515,35 +845,6 @@
             {
               "type": "SYMBOL",
               "name": "_definitions"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kBegin"
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_statementsTr"
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              ]
             },
             {
               "type": "BLANK"
@@ -9666,14 +9967,6 @@
         {
           "type": "SYMBOL",
           "name": "defProcShort"
-        },
-        {
-          "type": "PREC",
-          "value": -1,
-          "content": {
-            "type": "SYMBOL",
-            "name": "blockTr"
-          }
         }
       ]
     },

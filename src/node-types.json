@@ -535,10 +535,6 @@
           "named": true
         },
         {
-          "type": "blockTr",
-          "named": true
-        },
-        {
           "type": "declConsts",
           "named": true
         },
@@ -579,153 +575,6 @@
   },
   {
     "type": "block",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "assignment",
-          "named": true
-        },
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "case",
-          "named": true
-        },
-        {
-          "type": "exprAmpersandCall",
-          "named": true
-        },
-        {
-          "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDot",
-          "named": true
-        },
-        {
-          "type": "exprExit",
-          "named": true
-        },
-        {
-          "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNullDot",
-          "named": true
-        },
-        {
-          "type": "exprNullSubscript",
-          "named": true
-        },
-        {
-          "type": "exprParens",
-          "named": true
-        },
-        {
-          "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "for",
-          "named": true
-        },
-        {
-          "type": "foreach",
-          "named": true
-        },
-        {
-          "type": "goto",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "if",
-          "named": true
-        },
-        {
-          "type": "ifElse",
-          "named": true
-        },
-        {
-          "type": "inherited",
-          "named": true
-        },
-        {
-          "type": "kBegin",
-          "named": true
-        },
-        {
-          "type": "kEnd",
-          "named": true
-        },
-        {
-          "type": "label",
-          "named": true
-        },
-        {
-          "type": "lock",
-          "named": true
-        },
-        {
-          "type": "loop",
-          "named": true
-        },
-        {
-          "type": "match",
-          "named": true
-        },
-        {
-          "type": "raise",
-          "named": true
-        },
-        {
-          "type": "repeat",
-          "named": true
-        },
-        {
-          "type": "try",
-          "named": true
-        },
-        {
-          "type": "varDef",
-          "named": true
-        },
-        {
-          "type": "while",
-          "named": true
-        },
-        {
-          "type": "with",
-          "named": true
-        },
-        {
-          "type": "yield",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "blockTr",
     "named": true,
     "fields": {},
     "children": {
@@ -4225,10 +4074,6 @@
         "required": false,
         "types": [
           {
-            "type": "blockTr",
-            "named": true
-          },
-          {
             "type": "declConsts",
             "named": true
           },
@@ -4267,10 +4112,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "blockTr",
-          "named": true
-        },
         {
           "type": "declConsts",
           "named": true
@@ -13169,22 +13010,6 @@
       "required": true,
       "types": [
         {
-          "type": "assignment",
-          "named": true
-        },
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "blockTr",
-          "named": true
-        },
-        {
-          "type": "case",
-          "named": true
-        },
-        {
           "type": "declConsts",
           "named": true
         },
@@ -13217,127 +13042,7 @@
           "named": true
         },
         {
-          "type": "exprAmpersandCall",
-          "named": true
-        },
-        {
-          "type": "exprAwait",
-          "named": true
-        },
-        {
-          "type": "exprCall",
-          "named": true
-        },
-        {
-          "type": "exprDot",
-          "named": true
-        },
-        {
-          "type": "exprExit",
-          "named": true
-        },
-        {
-          "type": "exprNew",
-          "named": true
-        },
-        {
-          "type": "exprNullDot",
-          "named": true
-        },
-        {
-          "type": "exprNullSubscript",
-          "named": true
-        },
-        {
-          "type": "exprParens",
-          "named": true
-        },
-        {
-          "type": "exprSubscript",
-          "named": true
-        },
-        {
-          "type": "exprUnary",
-          "named": true
-        },
-        {
-          "type": "for",
-          "named": true
-        },
-        {
-          "type": "foreach",
-          "named": true
-        },
-        {
-          "type": "goto",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "if",
-          "named": true
-        },
-        {
-          "type": "ifElse",
-          "named": true
-        },
-        {
-          "type": "inherited",
-          "named": true
-        },
-        {
-          "type": "kBegin",
-          "named": true
-        },
-        {
           "type": "kImplementation",
-          "named": true
-        },
-        {
-          "type": "label",
-          "named": true
-        },
-        {
-          "type": "lock",
-          "named": true
-        },
-        {
-          "type": "loop",
-          "named": true
-        },
-        {
-          "type": "match",
-          "named": true
-        },
-        {
-          "type": "raise",
-          "named": true
-        },
-        {
-          "type": "repeat",
-          "named": true
-        },
-        {
-          "type": "try",
-          "named": true
-        },
-        {
-          "type": "varDef",
-          "named": true
-        },
-        {
-          "type": "while",
-          "named": true
-        },
-        {
-          "type": "with",
-          "named": true
-        },
-        {
-          "type": "yield",
           "named": true
         }
       ]
@@ -14696,39 +14401,19 @@
           "named": true
         },
         {
-          "type": "blockTr",
+          "type": "finalization",
           "named": true
         },
         {
-          "type": "declConsts",
+          "type": "implementation",
           "named": true
         },
         {
-          "type": "declLabels",
+          "type": "initialization",
           "named": true
         },
         {
-          "type": "declProc",
-          "named": true
-        },
-        {
-          "type": "declTypes",
-          "named": true
-        },
-        {
-          "type": "declUses",
-          "named": true
-        },
-        {
-          "type": "declVars",
-          "named": true
-        },
-        {
-          "type": "defProc",
-          "named": true
-        },
-        {
-          "type": "defProcShort",
+          "type": "interface",
           "named": true
         },
         {
@@ -16861,6 +16546,10 @@
       "required": true,
       "types": [
         {
+          "type": "block",
+          "named": true
+        },
+        {
           "type": "finalization",
           "named": true
         },
@@ -17124,10 +16813,6 @@
       "types": [
         {
           "type": "block",
-          "named": true
-        },
-        {
-          "type": "blockTr",
           "named": true
         },
         {
@@ -17738,10 +17423,6 @@
           "named": true
         },
         {
-          "type": "blockTr",
-          "named": true
-        },
-        {
           "type": "declConsts",
           "named": true
         },
@@ -17787,6 +17468,14 @@
         },
         {
           "type": "shortProgram",
+          "named": true
+        },
+        {
+          "type": "simpleLibrary",
+          "named": true
+        },
+        {
+          "type": "simpleNamespaceUnit",
           "named": true
         },
         {
@@ -18160,7 +17849,7 @@
     }
   },
   {
-    "type": "simpleUnit",
+    "type": "simpleLibrary",
     "named": true,
     "fields": {},
     "children": {
@@ -18172,7 +17861,145 @@
           "named": true
         },
         {
-          "type": "blockTr",
+          "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declLabels",
+          "named": true
+        },
+        {
+          "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUses",
+          "named": true
+        },
+        {
+          "type": "declVars",
+          "named": true
+        },
+        {
+          "type": "defProc",
+          "named": true
+        },
+        {
+          "type": "defProcShort",
+          "named": true
+        },
+        {
+          "type": "finalization",
+          "named": true
+        },
+        {
+          "type": "initialization",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kEndDot",
+          "named": true
+        },
+        {
+          "type": "kLibrary",
+          "named": true
+        },
+        {
+          "type": "moduleName",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "simpleNamespaceUnit",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declLabels",
+          "named": true
+        },
+        {
+          "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUses",
+          "named": true
+        },
+        {
+          "type": "declVars",
+          "named": true
+        },
+        {
+          "type": "defProc",
+          "named": true
+        },
+        {
+          "type": "defProcShort",
+          "named": true
+        },
+        {
+          "type": "finalization",
+          "named": true
+        },
+        {
+          "type": "initialization",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kEndDot",
+          "named": true
+        },
+        {
+          "type": "kNamespace",
+          "named": true
+        },
+        {
+          "type": "moduleName",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "simpleUnit",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
           "named": true
         },
         {
@@ -20145,6 +19972,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "block",
+          "named": true
+        },
         {
           "type": "finalization",
           "named": true
