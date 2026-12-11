@@ -1155,7 +1155,7 @@
                             "name": "varType",
                             "content": {
                               "type": "SYMBOL",
-                              "name": "typeref"
+                              "name": "type"
                             }
                           }
                         ]
@@ -1297,7 +1297,7 @@
                               "name": "varType",
                               "content": {
                                 "type": "SYMBOL",
-                                "name": "typeref"
+                                "name": "type"
                               }
                             }
                           ]
@@ -1387,7 +1387,7 @@
                       "name": "varType",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "typeref"
+                        "name": "type"
                       }
                     }
                   ]
@@ -2690,7 +2690,7 @@
                             "name": "varType",
                             "content": {
                               "type": "SYMBOL",
-                              "name": "typeref"
+                              "name": "type"
                             }
                           }
                         ]
@@ -2840,7 +2840,7 @@
                               "name": "varType",
                               "content": {
                                 "type": "SYMBOL",
-                                "name": "typeref"
+                                "name": "type"
                               }
                             }
                           ]
@@ -2930,7 +2930,7 @@
                       "name": "varType",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "typeref"
+                        "name": "type"
                       }
                     }
                   ]
@@ -6178,7 +6178,7 @@
                       "name": "varType",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "typeref"
+                        "name": "type"
                       }
                     }
                   ]
@@ -6210,7 +6210,7 @@
               "name": "varType",
               "content": {
                 "type": "SYMBOL",
-                "name": "typeref"
+                "name": "type"
               }
             }
           ]
@@ -7162,7 +7162,7 @@
                       "name": "varType",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "typeref"
+                        "name": "type"
                       }
                     }
                   ]
@@ -9233,7 +9233,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "typeref"
+          "name": "type"
         }
       ]
     },
@@ -16250,10 +16250,6 @@
       "varAssignDef",
       "exprLetVar",
       "letBinding"
-    ],
-    [
-      "implementation",
-      "blockTr"
     ]
   ],
   "precedences": [],

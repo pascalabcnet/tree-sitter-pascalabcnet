@@ -186,7 +186,7 @@ function statements(trailing) {
 				prec(1, seq(
 							optional($.kVar),
 							field('varName', $.identifier),
-							optional(seq(':', field('varType', $.typeref))),
+							optional(seq(':', field('varType', $.type))),
 							$.kAssign, 
 							field('varStart', $._expr)
 						)
@@ -208,14 +208,14 @@ function statements(trailing) {
 				// PascalABC.NET: foreach var x in arr do
 				// PascalABC.NET: foreach var x: integer in arr do
 				seq($.kVar, field('varName', $.identifier),
-					optional(seq(':', field('varType', $.typeref)))
+					optional(seq(':', field('varType', $.type)))
 				),
 				// PascalABC.NET: foreach var (a,b) in dict do — деструктуризация
 				seq($.kVar, '(', field('varName', delimited1($.identifier)), ')'),
 				// PascalABC.NET: foreach x: integer in arr do
 				// (ABCPascal.y: identifier optional_type_specification;
 				//  форма без типа парсится как _expr)
-				seq(field('varName', $.identifier), ':', field('varType', $.typeref))
+				seq(field('varName', $.identifier), ':', field('varType', $.type))
 			)),
 			$.kIn,
 			field('iterable', $._expr),
@@ -954,8 +954,8 @@ module.exports = grammar({
 		_matchPatternParam: $ => choice(
 			$.matchPatternWild,
 			seq($.kVar, field('varName', $.identifier),
-				optional(seq(':', field('varType', $.typeref)))),
-			seq(field('varName', $.identifier), ':', field('varType', $.typeref)),
+				optional(seq(':', field('varType', $.type)))),
+			seq(field('varName', $.identifier), ':', field('varType', $.type)),
 			$.matchPatternDeconstr,
 			$.matchPatternCollection,
 			$.matchPatternTuple,
@@ -1104,7 +1104,7 @@ module.exports = grammar({
 			$.matchPatternWild,                                 // _
 			$._signedLiteral,                                   // литерал или число
 			seq($.kVar, field('varName', $.identifier),         // var x / var x: T
-				optional(seq(':', field('varType', $.typeref)))
+				optional(seq(':', field('varType', $.type)))
 			),
 			$.isPatternDeconstr,                                // вложенный деконструктор
 			$.matchPatternCollection,                           // [1, 2, var x]
@@ -1302,7 +1302,7 @@ module.exports = grammar({
 			$.kClass,       // T: class       — ссылочный тип
 			$.kRecord,      // T: record      — значимый тип
 			$.kConstructor, // T: constructor — тип с конструктором без параметров
-			$.typeref,      // T: IComparable, T: TFoo
+			$.type,         // T: IComparable, T: TFoo
 		),
 
 		// LITERALS -----------------------------------------------------------

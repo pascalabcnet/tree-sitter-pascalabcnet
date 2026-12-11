@@ -11489,7 +11489,7 @@
         "required": false,
         "types": [
           {
-            "type": "typeref",
+            "type": "type",
             "named": true
           }
         ]
@@ -12013,7 +12013,7 @@
         "required": false,
         "types": [
           {
-            "type": "typeref",
+            "type": "type",
             "named": true
           }
         ]
@@ -13302,7 +13302,7 @@
         "required": false,
         "types": [
           {
-            "type": "typeref",
+            "type": "type",
             "named": true
           }
         ]
@@ -15678,7 +15678,7 @@
         "required": false,
         "types": [
           {
-            "type": "typeref",
+            "type": "type",
             "named": true
           }
         ]
@@ -20229,7 +20229,7 @@
           "named": true
         },
         {
-          "type": "typeref",
+          "type": "type",
           "named": true
         }
       ]
