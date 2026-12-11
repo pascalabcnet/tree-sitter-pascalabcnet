@@ -6412,6 +6412,10 @@
             "named": true
           },
           {
+            "type": "kTo",
+            "named": true
+          },
+          {
             "type": "kXor",
             "named": true
           }

@@ -14,6 +14,7 @@ const PREC = {
 
 	// Выражения (от слабых к сильным)
 	EXPR_TERNARY: 5,        // cond ? a : b
+	EXPR_TO: 6,             // a to b (KeyValuePair)
 	EXPR_TUPLE: 8,          // (a, b)
 	EXPR_RANGE: 10,         // 1..10
 	EXPR_COMPARE: 20,       // =, <>, <, >, <=, >=, in, is, not in, ??
@@ -1134,6 +1135,7 @@ module.exports = grammar({
 		exprFromEnd:     $ => prec(PREC.EXPR_POSTFIX, seq('^', $._expr)),
 
 		exprBinary:      $ => choice(
+			op.infix(PREC.EXPR_TO,      $._expr, $.kTo,  $._expr), // PascalABC.NET: a to b (KeyValuePair)
 			op.infix(PREC.EXPR_COMPARE, $._expr, $.kLt,  $._expr),
 			op.infix(PREC.EXPR_COMPARE, $._expr, $.kEq,  $._expr),
 			op.infix(PREC.EXPR_COMPARE, $._expr, $.kNeq, $._expr),
