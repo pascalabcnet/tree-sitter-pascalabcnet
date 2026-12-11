@@ -73,7 +73,7 @@ end;
 
 --------------------------------------------------------------------------------
 
-(root (defProc header: (declProc (kProcedure) name: (identifier) args: (declArgs (declArg name: (identifier) type: (type (typerefFunc from: (identifier) (kArrow) to: (typeref (identifier))))))) body: (block (kBegin) (kEnd))))
+(root (defProc header: (declProc (kProcedure) name: (funcName (identifier)) args: (declArgs (declArg name: (identifier) type: (type (typerefFunc from: (identifier) (kArrow) to: (typeref (identifier))))))) body: (block (kBegin) (kEnd))))
 
 ================================================================================
 лямбда с вложенной распаковкой кортежа

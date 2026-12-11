@@ -2312,35 +2312,11 @@
         ]
       },
       "name": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "genericArgs",
-            "named": true
-          },
-          {
-            "type": "genericOperatorName",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "kDot",
-            "named": true
-          },
-          {
-            "type": "kGt",
-            "named": true
-          },
-          {
-            "type": "kLt",
-            "named": true
-          },
-          {
-            "type": "operatorNameIdent",
+            "type": "funcName",
             "named": true
           }
         ]
@@ -2796,35 +2772,11 @@
         ]
       },
       "name": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "genericArgs",
-            "named": true
-          },
-          {
-            "type": "genericOperatorName",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "kDot",
-            "named": true
-          },
-          {
-            "type": "kGt",
-            "named": true
-          },
-          {
-            "type": "kLt",
-            "named": true
-          },
-          {
-            "type": "operatorNameIdent",
+            "type": "funcName",
             "named": true
           }
         ]
@@ -4171,35 +4123,11 @@
         ]
       },
       "name": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "genericArgs",
-            "named": true
-          },
-          {
-            "type": "genericOperatorName",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "kDot",
-            "named": true
-          },
-          {
-            "type": "kGt",
-            "named": true
-          },
-          {
-            "type": "kLt",
-            "named": true
-          },
-          {
-            "type": "operatorNameIdent",
+            "type": "funcName",
             "named": true
           }
         ]
@@ -5854,14 +5782,6 @@
             "named": true
           },
           {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
-            "named": true
-          },
-          {
             "type": "typerefTpl",
             "named": true
           }
@@ -6769,7 +6689,19 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefNullable",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
             "named": true
           }
         ]
@@ -7966,14 +7898,6 @@
             "named": true
           },
           {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
-            "named": true
-          },
-          {
             "type": "typerefTpl",
             "named": true
           }
@@ -8365,14 +8289,6 @@
           },
           {
             "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
             "named": true
           },
           {
@@ -9395,7 +9311,15 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
             "named": true
           }
         ]
@@ -12084,6 +12008,45 @@
     }
   },
   {
+    "type": "funcName",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "genericArgs",
+          "named": true
+        },
+        {
+          "type": "genericOperatorName",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "kDot",
+          "named": true
+        },
+        {
+          "type": "kGt",
+          "named": true
+        },
+        {
+          "type": "kLt",
+          "named": true
+        },
+        {
+          "type": "operatorNameIdent",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "genericArg",
     "named": true,
     "fields": {
@@ -13368,14 +13331,6 @@
           },
           {
             "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
             "named": true
           },
           {
@@ -15771,7 +15726,15 @@
         "required": true,
         "types": [
           {
-            "type": "typeref",
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typerefDot",
+            "named": true
+          },
+          {
+            "type": "typerefTpl",
             "named": true
           }
         ]
@@ -15871,14 +15834,6 @@
         },
         {
           "type": "typerefDot",
-          "named": true
-        },
-        {
-          "type": "typerefNullable",
-          "named": true
-        },
-        {
-          "type": "typerefPtr",
           "named": true
         },
         {
@@ -16121,14 +16076,6 @@
         },
         {
           "type": "typerefDot",
-          "named": true
-        },
-        {
-          "type": "typerefNullable",
-          "named": true
-        },
-        {
-          "type": "typerefPtr",
           "named": true
         },
         {
@@ -19790,14 +19737,6 @@
             "named": true
           },
           {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
-            "named": true
-          },
-          {
             "type": "typerefTpl",
             "named": true
           }
@@ -19938,14 +19877,6 @@
           "named": true
         },
         {
-          "type": "typerefNullable",
-          "named": true
-        },
-        {
-          "type": "typerefPtr",
-          "named": true
-        },
-        {
           "type": "typerefTpl",
           "named": true
         }
@@ -19966,14 +19897,6 @@
           },
           {
             "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
             "named": true
           },
           {
@@ -20052,14 +19975,6 @@
           },
           {
             "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
             "named": true
           },
           {

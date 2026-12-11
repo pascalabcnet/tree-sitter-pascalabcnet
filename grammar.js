@@ -425,20 +425,12 @@ function simpleUnitBody($, keyword) {
 	));
 }
 
-// ABCPascal.y: func_name
-function funcName($) {
-	return prec(1, choice(
-		$._funcMethName,
-		seq($._funcClassName, $.kDot, $._funcMethName)
-	));
-}
-
 // Вспомогательная функция для сборки заголовка процедуры/функции без дублирования
 function procFuncSignature($, kind, withModifiers) {
 	return seq(
 		...(withModifiers ? [optional($._procModifiers)] : []),
 		kind,
-		field('name', funcName($)),
+		field('name', $.funcName),
 		field('args', optional($.declArgs)),
 		optional(seq(':', field('type', $.type))),
 	);
@@ -484,25 +476,25 @@ module.exports = grammar({
 		// кортеж против кортежного типа, enum против сравнения). GLR держит обе ветки
 		// до ')' / '->', которые и разрешают неоднозначность — как ABCPascal.y, где
 		// параметры парсятся как выражения и переинтерпретируются в ident_list.
-		[$._stmtRef, $.lambdaArgGroup, $._typeref, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
-		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._typeref, $.declEnumValue],
-		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._typeref],
+		[$._stmtRef, $.lambdaArgGroup, $._simpleOrTemplateTyperef, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
+		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._simpleOrTemplateTyperef, $.declEnumValue],
+		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._simpleOrTemplateTyperef],
 		[$._stmtRef, $.lambdaArgGroup],                         // (x, y ...: кортеж-выражение против списка имён параметров
 		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup],
 		[$.lambdaArgs, $.lambdaArgGroup],
 		[$._ref, $._exprAsStatementTr],                
-		[$._stmtRef, $.lambdaArgGroup, $._typeref],             // (y: ((z, ...: вложенная скобка после «name:»                
-		[$._stmtRef, $._typeref],                               // (y: z;: значение против типа после «name:»                         
+		[$._stmtRef, $.lambdaArgGroup, $._simpleOrTemplateTyperef],             // (y: ((z, ...: вложенная скобка после «name:»                
+		[$._stmtRef, $._simpleOrTemplateTyperef],               // (y: z;: значение против типа после «name:»                         
 		[$._stmtRef, $.declEnumValue],                          // (y: (z = 1): сравнение (z = 1) против enum со значением
 		[$.lambdaArgs, $.declArgs],                             // function() ...: лямбда против proc-типа function(args): T
 		[$.lambdaArgGroup, $.declArg],                          // function(x: T; ...: параметры лямбды против параметров процедуры
 		// Паттерн типа: конфликты из-за разных веток в matchArm
-		[$._typeref, $.matchPatternType],
+		[$._simpleOrTemplateTyperef, $.matchPatternType],
 		[$.matchPatternItem, $.matchPatternType],
 		[$.defProc, $._declClassBody],
 		[$._declClassBody],
 		// operator name(args): Type — Type может быть typeref или declEnum
-		[$._typeref, $.declEnumValue],
+		[$._simpleOrTemplateTyperef, $.declEnumValue],
 		[$.tupleTarget, $._expr],
 		[$.varAssignDef, $.exprLetVar, $.letBinding],
 	],
@@ -733,7 +725,7 @@ module.exports = grammar({
 		// new T — создание без аргументов (скобки необязательны)
 		exprNew:           $ => prec.right(PREC.EXPR_NEW, seq(
 			$.kNew,
-			field('type', $._typeref),
+			field('type', $._simpleOrTemplateTyperef),
 			optional(choice(
 				seq('(', field('args', optional($.exprArgs)), ')'),
 				// PascalABC.NET: new T[n](1,2,3) и new T[n,m]((r1),(r2))
@@ -815,20 +807,20 @@ module.exports = grammar({
 		// PascalABC.NET: sizeof(T) — размер типа в байтах
 		exprSizeof:        $ => seq(
 			$.kSizeof, '(',
-			field('type', $.type),
+			field('type', $._simpleOrTemplateTyperef),
 			')'
 		),
 
 		// PascalABC.NET: List<>, Dictionary<,>, List&<> — открытый generic-тип в typeof()
 		// (ABCPascal.y: empty_template_type_reference)
-		typerefOpenTpl:    $ => seq(
-			field('entity', $._typeref),
+		typerefOpenTpl:    $ => prec(1, seq(
+			field('entity', $._simpleOrTemplateTyperef),
 			optional('&'),
 			choice(
 				$.kNeq,                       // <> как единый токен лексера
 				seq($.kLt, repeat(','), $.kGt) // < > или <,>, <,,>
 			)
-		),
+		)),
 
 		// PascalABC.NET: typeof(T) — объект System.Type для типа T
 		exprTypeof:        $ => seq(
@@ -841,7 +833,7 @@ module.exports = grammar({
 		// 0 для числовых, nil для указателей/классов, false для boolean
 		exprDefault:       $ => seq(
 			$.kDefault, '(',
-			field('type', $.type),
+			field('type', $._simpleOrTemplateOrQuestionTyperef),
 			')'
 		),
 
@@ -941,7 +933,7 @@ module.exports = grammar({
 		// Поля могут быть: var x / var x: T / x: T (ABCPascal.y:
 		// pattern_out_param_optional_var), wildcard _, литерал, выражение
 		matchPatternDeconstr:   $ => seq(
-			field('type', $.typeref),
+			field('type', $._simpleOrTemplateTyperef),
 			'(',
 			optional(seq(
 				$._matchPatternParam,
@@ -965,7 +957,7 @@ module.exports = grammar({
 		// Допустимые атомарные значения в паттерне (ABCPascal.y: const_pattern_expression)
 		_matchConstExpr:   $ => choice(
 			$._signedLiteral,
-			$._typeref,
+			$._simpleOrTemplateTyperef,
 			$.exprSizeof,
 			$.exprTypeof,
 		),
@@ -1080,20 +1072,20 @@ module.exports = grammar({
 		// На rhs ограничения аналогично ABCPascal.y
 		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, 
 			choice(
-					$._typeref,
+					$._simpleOrTemplateTyperef,
 					$.declArray,
 					$.isPatternDeconstr,
 					$.matchPatternCollection,
 					$.matchPatternTuple,
 				  )
 		),
-		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  choice($._typeref, $.declArray)),
+		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  choice($._simpleOrTemplateTyperef, $.declArray)),
 
 		// PascalABC.NET: деконструктор в операторе `is` (p is Point(var x, var y))
 		// В отличие от match (где var необязателен), здесь привязка требует `var`
 		// (ABCPascal.y: is_type_expr tkRoundOpen pattern_out_param_list tkRoundClose)
 		isPatternDeconstr: $ => seq(
-			field('type', choice($._typeref, $.declArray)),
+			field('type', choice($._simpleOrTemplateTyperef, $.declArray)),
 			'(',
 			delimited1($._isPatternParam, choice(',', ';')),
 			')'
@@ -1239,23 +1231,36 @@ module.exports = grammar({
 		typeref:         $ => $._typeref,
 
 		_typeref:        $ => choice(
-			$.identifier,
-			alias($.kString, $.identifier),
-			$.typerefDot,
-			$.typerefTpl,
+			$._simpleOrTemplateTyperef,
 			$.typerefPtr,
 			// PascalABC.NET: T? — Nullable тип
 			$.typerefNullable
 		),
 
-		typerefDot: $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._identOrReserved),
-		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
+		typerefDot: $ => op.infix(PREC.TYPE_COMPLEX, $._simpleOrTemplateTyperef, $.kDot, $._identOrReserved),
+		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._simpleOrTemplateTyperef, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
 		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $.type),
 		typerefArgs:     $ => delimited1($._typeArg),
 
 		// PascalABC.NET: T? — постфиксный ? делает тип nullable
 		// нужно выигрывать у typerefDot при T?.Member
-		typerefNullable:   $ => prec(PREC.TYPE_NULLABLE, seq($._typeref, '?')),
+		typerefNullable:   $ => prec(PREC.TYPE_NULLABLE, seq($._simpleOrTemplateTyperef, '?')),
+
+		// ABCPascal.y: simple_or_template_type_reference
+		// (без T? и ^T — для is, as, new, sizeof, typeof)
+		_simpleOrTemplateTyperef: $ => choice(
+			$.identifier,
+			alias($.kString, $.identifier),
+			$.typerefDot,
+			$.typerefTpl,
+		),
+
+		// ABCPascal.y: simple_or_template_or_question_type_reference
+		// для default отдельное
+		_simpleOrTemplateOrQuestionTyperef: $ => choice(
+			$._simpleOrTemplateTyperef,
+			$.typerefNullable
+		),
 
 		// PascalABC.NET: кортежный тип возврата: (T1, T2)
 		//   function DivMod(a,b: integer): (integer, integer)
@@ -1419,7 +1424,7 @@ module.exports = grammar({
 				optional($.rttiAttributes),
 				optional($._procModifiers),
 				choice($.kConstructor, $.kDestructor),
-				optional(field('name', funcName($))),
+				optional(field('name', $.funcName)),
 				field('args', optional($.declArgs)),
 				optional(seq(':', field('type', $.type))),
 				optional(seq(';', $._shortProcAttributes)),
@@ -1726,7 +1731,7 @@ module.exports = grammar({
 			$.kProperty,
 			// ABCPascal.y: func_name — имя может быть квалифицированным:
 			// property I1.X: byte read 2; (явная реализация интерфейса)
-			field('name', funcName($)),
+			field('name', $.funcName),
 			field('args', optional($.declPropArgs)),
 			':',
 			field('type', $.type),
@@ -1775,7 +1780,7 @@ module.exports = grammar({
 					optional($.rttiAttributes),
 					optional($._procModifiers),
 					choice($.kConstructor, $.kDestructor),
-					optional(field('name', funcName($))),
+					optional(field('name', $.funcName)),
 					field('args', optional($.declArgs)),
 					optional(seq(
 						':',
@@ -1817,6 +1822,14 @@ module.exports = grammar({
 			$.operatorNameIdent,
 			$.genericOperatorName
 		),
+
+		// ABCPascal.y: func_name — имя процедуры/функции/свойства/оператора:
+		// простое (MyMethod), generic (Foo<T>), оператор (operator+) или
+		// квалифицированное (TClass<T>.MyMethod, I1.X).
+		funcName: $ => prec(1, choice(
+			$._funcMethName,
+			seq($._funcClassName, $.kDot, $._funcMethName)
+		)),
 
 		// PascalABC.NET: имя метода-оператора (ABCPascal.y: operator_name_ident):
 		// class function operator+(a, b: Frac): Frac;

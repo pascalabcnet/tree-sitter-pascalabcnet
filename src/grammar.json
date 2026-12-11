@@ -4960,7 +4960,7 @@
             "name": "type",
             "content": {
               "type": "SYMBOL",
-              "name": "_typeref"
+              "name": "_simpleOrTemplateTyperef"
             }
           },
           {
@@ -5415,7 +5415,7 @@
           "name": "type",
           "content": {
             "type": "SYMBOL",
-            "name": "type"
+            "name": "_simpleOrTemplateTyperef"
           }
         },
         {
@@ -5425,58 +5425,62 @@
       ]
     },
     "typerefOpenTpl": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "entity",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_typeref"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "&"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "entity",
+            "content": {
               "type": "SYMBOL",
-              "name": "kNeq"
-            },
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "kLt"
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "STRING",
-                    "value": ","
-                  }
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "kGt"
-                }
-              ]
+              "name": "_simpleOrTemplateTyperef"
             }
-          ]
-        }
-      ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "&"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "kNeq"
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "kLt"
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "STRING",
+                      "value": ","
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "kGt"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "exprTypeof": {
       "type": "SEQ",
@@ -5528,7 +5532,7 @@
           "name": "type",
           "content": {
             "type": "SYMBOL",
-            "name": "type"
+            "name": "_simpleOrTemplateOrQuestionTyperef"
           }
         },
         {
@@ -6163,7 +6167,7 @@
           "name": "type",
           "content": {
             "type": "SYMBOL",
-            "name": "typeref"
+            "name": "_simpleOrTemplateTyperef"
           }
         },
         {
@@ -6319,7 +6323,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_typeref"
+          "name": "_simpleOrTemplateTyperef"
         },
         {
           "type": "SYMBOL",
@@ -7056,7 +7060,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_typeref"
+                  "name": "_simpleOrTemplateTyperef"
                 },
                 {
                   "type": "SYMBOL",
@@ -7110,7 +7114,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_typeref"
+                  "name": "_simpleOrTemplateTyperef"
                 },
                 {
                   "type": "SYMBOL",
@@ -7133,7 +7137,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_typeref"
+                "name": "_simpleOrTemplateTyperef"
               },
               {
                 "type": "SYMBOL",
@@ -8739,24 +8743,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "kString"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "typerefDot"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "typerefTpl"
+          "name": "_simpleOrTemplateTyperef"
         },
         {
           "type": "SYMBOL",
@@ -8779,7 +8766,7 @@
             "name": "lhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_typeref"
+              "name": "_simpleOrTemplateTyperef"
             }
           },
           {
@@ -8812,7 +8799,7 @@
             "name": "entity",
             "content": {
               "type": "SYMBOL",
-              "name": "_typeref"
+              "name": "_simpleOrTemplateTyperef"
             }
           },
           {
@@ -8921,7 +8908,7 @@
         "members": [
           {
             "type": "SYMBOL",
-            "name": "_typeref"
+            "name": "_simpleOrTemplateTyperef"
           },
           {
             "type": "STRING",
@@ -8929,6 +8916,45 @@
           }
         ]
       }
+    },
+    "_simpleOrTemplateTyperef": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "kString"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "typerefDot"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "typerefTpl"
+        }
+      ]
+    },
+    "_simpleOrTemplateOrQuestionTyperef": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_simpleOrTemplateTyperef"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "typerefNullable"
+        }
+      ]
     },
     "tupleTypeRef": {
       "type": "PREC",
@@ -10141,34 +10167,8 @@
                           "type": "FIELD",
                           "name": "name",
                           "content": {
-                            "type": "PREC",
-                            "value": 1,
-                            "content": {
-                              "type": "CHOICE",
-                              "members": [
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "_funcMethName"
-                                },
-                                {
-                                  "type": "SEQ",
-                                  "members": [
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "_funcClassName"
-                                    },
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "kDot"
-                                    },
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "_funcMethName"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
+                            "type": "SYMBOL",
+                            "name": "funcName"
                           }
                         },
                         {
@@ -10279,34 +10279,8 @@
                           "type": "FIELD",
                           "name": "name",
                           "content": {
-                            "type": "PREC",
-                            "value": 1,
-                            "content": {
-                              "type": "CHOICE",
-                              "members": [
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "_funcMethName"
-                                },
-                                {
-                                  "type": "SEQ",
-                                  "members": [
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "_funcClassName"
-                                    },
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "kDot"
-                                    },
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "_funcMethName"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
+                            "type": "SYMBOL",
+                            "name": "funcName"
                           }
                         },
                         {
@@ -10438,34 +10412,8 @@
                   "type": "FIELD",
                   "name": "name",
                   "content": {
-                    "type": "PREC",
-                    "value": 1,
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcMethName"
-                        },
-                        {
-                          "type": "SEQ",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_funcClassName"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "kDot"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_funcMethName"
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                    "type": "SYMBOL",
+                    "name": "funcName"
                   }
                 },
                 {
@@ -10625,34 +10573,8 @@
                         "type": "FIELD",
                         "name": "name",
                         "content": {
-                          "type": "PREC",
-                          "value": 1,
-                          "content": {
-                            "type": "CHOICE",
-                            "members": [
-                              {
-                                "type": "SYMBOL",
-                                "name": "_funcMethName"
-                              },
-                              {
-                                "type": "SEQ",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "_funcClassName"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "kDot"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "_funcMethName"
-                                  }
-                                ]
-                              }
-                            ]
-                          }
+                          "type": "SYMBOL",
+                          "name": "funcName"
                         }
                       },
                       {
@@ -10751,34 +10673,8 @@
                         "type": "FIELD",
                         "name": "name",
                         "content": {
-                          "type": "PREC",
-                          "value": 1,
-                          "content": {
-                            "type": "CHOICE",
-                            "members": [
-                              {
-                                "type": "SYMBOL",
-                                "name": "_funcMethName"
-                              },
-                              {
-                                "type": "SEQ",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "_funcClassName"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "kDot"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "_funcMethName"
-                                  }
-                                ]
-                              }
-                            ]
-                          }
+                          "type": "SYMBOL",
+                          "name": "funcName"
                         }
                       },
                       {
@@ -12930,34 +12826,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "PREC",
-            "value": 1,
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_funcMethName"
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_funcClassName"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "kDot"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_funcMethName"
-                    }
-                  ]
-                }
-              ]
-            }
+            "type": "SYMBOL",
+            "name": "funcName"
           }
         },
         {
@@ -13215,34 +13085,8 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_funcMethName"
-                    },
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcClassName"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "kDot"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcMethName"
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "type": "SYMBOL",
+                "name": "funcName"
               }
             },
             {
@@ -13341,34 +13185,8 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "PREC",
-                "value": 1,
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_funcMethName"
-                    },
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcClassName"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "kDot"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcMethName"
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "type": "SYMBOL",
+                "name": "funcName"
               }
             },
             {
@@ -13498,34 +13316,8 @@
                   "type": "FIELD",
                   "name": "name",
                   "content": {
-                    "type": "PREC",
-                    "value": 1,
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_funcMethName"
-                        },
-                        {
-                          "type": "SEQ",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_funcClassName"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "kDot"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_funcMethName"
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                    "type": "SYMBOL",
+                    "name": "funcName"
                   }
                 },
                 {
@@ -13791,6 +13583,36 @@
           "name": "genericOperatorName"
         }
       ]
+    },
+    "funcName": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_funcMethName"
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_funcClassName"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kDot"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_funcMethName"
+              }
+            ]
+          }
+        ]
+      }
     },
     "operatorNameIdent": {
       "type": "SEQ",
@@ -16174,21 +15996,21 @@
     [
       "_stmtRef",
       "lambdaArgGroup",
-      "_typeref",
+      "_simpleOrTemplateTyperef",
       "declEnumValue"
     ],
     [
       "_stmtRef",
       "lambdaArgs",
       "lambdaArgGroup",
-      "_typeref",
+      "_simpleOrTemplateTyperef",
       "declEnumValue"
     ],
     [
       "_stmtRef",
       "lambdaArgs",
       "lambdaArgGroup",
-      "_typeref"
+      "_simpleOrTemplateTyperef"
     ],
     [
       "_stmtRef",
@@ -16210,11 +16032,11 @@
     [
       "_stmtRef",
       "lambdaArgGroup",
-      "_typeref"
+      "_simpleOrTemplateTyperef"
     ],
     [
       "_stmtRef",
-      "_typeref"
+      "_simpleOrTemplateTyperef"
     ],
     [
       "_stmtRef",
@@ -16229,16 +16051,12 @@
       "declArg"
     ],
     [
-      "_typeref",
+      "_simpleOrTemplateTyperef",
       "matchPatternType"
     ],
     [
       "matchPatternItem",
       "matchPatternType"
-    ],
-    [
-      "_genericName",
-      "_typeref"
     ],
     [
       "defProc",
@@ -16248,7 +16066,7 @@
       "_declClassBody"
     ],
     [
-      "_typeref",
+      "_simpleOrTemplateTyperef",
       "declEnumValue"
     ],
     [
