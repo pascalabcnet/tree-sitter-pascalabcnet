@@ -1066,7 +1066,15 @@ module.exports = grammar({
 		exprDeref:       $ => op.postfix(PREC.EXPR_UNARY, $._expr, $.kHat),
 
 		// На rhs ограничения аналогично ABCPascal.y
-		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, choice($._typeref, $.declArray, $.isPatternDeconstr)),
+		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, 
+			choice(
+					$._typeref,
+					$.declArray,
+					$.isPatternDeconstr,
+					$.matchPatternCollection,
+					$.matchPatternTuple,
+				  )
+		),
 		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  choice($._typeref, $.declArray)),
 
 		// PascalABC.NET: деконструктор в операторе `is` (p is Point(var x, var y))

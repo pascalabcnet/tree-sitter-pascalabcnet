@@ -8002,6 +8002,14 @@
             "named": true
           },
           {
+            "type": "matchPatternCollection",
+            "named": true
+          },
+          {
+            "type": "matchPatternTuple",
+            "named": true
+          },
+          {
             "type": "typerefDot",
             "named": true
           },

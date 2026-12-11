@@ -6546,6 +6546,14 @@
                 {
                   "type": "SYMBOL",
                   "name": "isPatternDeconstr"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "matchPatternCollection"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "matchPatternTuple"
                 }
               ]
             }
