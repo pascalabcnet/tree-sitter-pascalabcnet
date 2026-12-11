@@ -618,6 +618,10 @@
           "named": true
         },
         {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
           "type": "exprNullDot",
           "named": true
         },
@@ -1021,6 +1025,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -2864,6 +2872,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -5029,6 +5041,10 @@
           "named": true
         },
         {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
           "type": "exprNullDot",
           "named": true
         },
@@ -5173,6 +5189,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -10758,6 +10778,10 @@
           "named": true
         },
         {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
           "type": "exprNullDot",
           "named": true
         },
@@ -10902,6 +10926,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -11568,6 +11596,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -12454,6 +12486,10 @@
             "named": true
           },
           {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
             "type": "exprNullDot",
             "named": true
           },
@@ -12762,6 +12798,10 @@
             "named": true
           },
           {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
             "type": "exprNullDot",
             "named": true
           },
@@ -12889,6 +12929,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -13109,6 +13153,10 @@
         },
         {
           "type": "exprNew",
+          "named": true
+        },
+        {
+          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -14519,6 +14567,10 @@
             "named": true
           },
           {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
             "type": "exprNullDot",
             "named": true
           },
@@ -14824,6 +14876,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -15286,6 +15342,10 @@
           "named": true
         },
         {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
           "type": "exprNullDot",
           "named": true
         },
@@ -15442,6 +15502,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {
@@ -17754,6 +17818,10 @@
           "named": true
         },
         {
+          "type": "exprNewAnon",
+          "named": true
+        },
+        {
           "type": "exprNullDot",
           "named": true
         },
@@ -18583,6 +18651,10 @@
         },
         {
           "type": "exprNew",
+          "named": true
+        },
+        {
+          "type": "exprNewAnon",
           "named": true
         },
         {
@@ -20284,6 +20356,10 @@
             "named": true
           },
           {
+            "type": "exprNewAnon",
+            "named": true
+          },
+          {
             "type": "exprNullDot",
             "named": true
           },
@@ -20589,6 +20665,10 @@
           },
           {
             "type": "exprNew",
+            "named": true
+          },
+          {
+            "type": "exprNewAnon",
             "named": true
           },
           {

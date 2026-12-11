@@ -4795,6 +4795,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "exprNewAnon"
+        },
+        {
+          "type": "SYMBOL",
           "name": "exprAwait"
         },
         {
@@ -4837,10 +4841,6 @@
         {
           "type": "SYMBOL",
           "name": "exprTuple"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "exprNewAnon"
         },
         {
           "type": "SYMBOL",

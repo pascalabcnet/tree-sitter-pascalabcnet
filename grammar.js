@@ -701,6 +701,7 @@ module.exports = grammar({
 			$.exprAmpersandCall,
 			// PascalABC.NET: new T(args) / new T[n]
 			$.exprNew,
+			$.exprNewAnon,
 			$.exprAwait,
 			// PascalABC.NET: exit / exit(value)
 			$.exprExit,
@@ -716,7 +717,6 @@ module.exports = grammar({
 			$.lambda,
 			$.exprVertArray,
 			$.exprTuple,
-			$.exprNewAnon,
 			// PascalABC.NET: default(T), sizeof(T), typeof(T)
 			$.exprDefault,
 			$.exprSizeof,
