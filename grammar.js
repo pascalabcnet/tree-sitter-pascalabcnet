@@ -344,11 +344,13 @@ function statements(trailing) {
 			field('body', lastStatement($))
 		))],
 
-		[rn('raise'),       $ => seq(
+		// ABCPascal.y: raise_stmt - голый raise (re-raise) и raise с исключением;
+		// prec.right: при `raise (e)` скобки принадлежат выражению-исключению
+		[rn('raise'),       $ => prec.right(seq(
 			$.kRaise,
-			field('exception', $._expr),
+			optional(field('exception', $._expr)),
 			...semicolon
-		)],
+		))],
 
 		[rn('_exprAsStatement'),   $ => choice(
 			seq($._stmtRef, ...semicolon),

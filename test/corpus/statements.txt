@@ -132,3 +132,17 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (varTupleInlineTarget (kVar) (identifier) (kVar) (identifier) (kVar) (identifier)) operator: (kAssign) rhs: (exprTuple (literalNumber) (literalNumber) (literalNumber))) (kEnd)) (kEndDot)))
+
+================================================================================
+голый raise (re-raise) и raise с исключением (TestSuite: formatter_tests/input/PABCSystem1.pas)
+================================================================================
+
+begin
+  raise e;
+  if b then raise;
+  raise;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (raise (kRaise) exception: (identifier)) (if (kIf) condition: (identifier) (kThen) then: (raise (kRaise))) (raise (kRaise)) (kEnd)) (kEndDot)))
