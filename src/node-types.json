@@ -4219,10 +4219,6 @@
             "named": true
           },
           {
-            "type": "operatorName",
-            "named": true
-          },
-          {
             "type": "operatorNameIdent",
             "named": true
           },
@@ -4254,6 +4250,10 @@
           },
           {
             "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "block",
             "named": true
           },
           {
@@ -4487,6 +4487,10 @@
       "types": [
         {
           "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "block",
           "named": true
         },
         {

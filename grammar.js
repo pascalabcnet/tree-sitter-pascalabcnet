@@ -455,7 +455,7 @@ function shortProcFuncRule($, withModifiers) {
 			procFuncSignature($, $.kProcedure, withModifiers),
 			optional(seq(';', $._shortProcAttributes)),
 			$.kAssign,
-			field('shortBody', $._nonEmptyStatementWithoutBlock)
+			field('shortBody', $._nonEmptyStatement)
 		),
 	);
 }
@@ -1423,21 +1423,8 @@ module.exports = grammar({
 				optional(seq(':', field('type', $.type))),
 				optional(seq(';', $._shortProcAttributes)),
 				$.kAssign,
-				field('shortBody', $._nonEmptyStatementWithoutBlock)
-			),
-			// Оператор: тело — выражение
-			seq(
-				optional($.rttiAttributes),
-				optional($._procModifiers),
-				$.kOperator,
-				field('name', $._operatorName),
-				field('args', optional($.declArgs)),
-				optional(seq(':', field('type', $.type))),
-				optional(seq(';', $._shortProcAttributes)),
-				$.kAssign,
-				field('shortBody', $._expr),
-				';'
-			),
+				field('shortBody', $._nonEmptyStatement)
+			)
 		),
 
 		// ABCPascal.y: decl_sect_list_proc_func_only для ## и ###
