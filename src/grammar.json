@@ -8112,7 +8112,7 @@
     },
     "typerefFunc": {
       "type": "PREC_RIGHT",
-      "value": 0,
+      "value": 1,
       "content": {
         "type": "SEQ",
         "members": [
@@ -8314,7 +8314,7 @@
             "name": "operand",
             "content": {
               "type": "SYMBOL",
-              "name": "_typeref"
+              "name": "type"
             }
           }
         ]

@@ -1212,7 +1212,8 @@ module.exports = grammar({
 
 		// PascalABC.NET: T1->T2 — функциональный тип (тип лямбды)
 		// Правоассоциативен: integer->integer->boolean = integer->(integer->boolean)
-		typerefFunc:     $ => prec.right(0, seq(
+		// prec.right(1) — выше typeref (0), чтобы ^integer->boolean читалось как ^(integer->boolean)
+		typerefFunc:     $ => prec.right(1, seq(
 			field('from', choice($._typeref, $.tupleTypeRef, $.typerefVoid)),
 			$.kArrow,
 			field('to', choice($._typeArg, $.typerefVoid))
@@ -1235,11 +1236,11 @@ module.exports = grammar({
 
 		typerefDot: $ => op.infix(PREC.TYPE_COMPLEX, $._typeref, $.kDot, $._identOrReserved),
 		typerefTpl:      $ => op.args(PREC.TYPE_COMPLEX, $._typeref, seq(optional('&'), $.kLt), $.typerefArgs, $.kGt),
-		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $._typeref),
+		typerefPtr:      $ => op.prefix(PREC.TYPE_COMPLEX, $.kHat, $.type),
 		typerefArgs:     $ => delimited1($._typeArg),
 
 		// PascalABC.NET: T? — постфиксный ? делает тип nullable
-		// prec(2) чтобы выигрывать у typerefDot при T?.Member
+		// нужно выигрывать у typerefDot при T?.Member
 		typerefNullable:   $ => prec(PREC.TYPE_NULLABLE, seq($._typeref, '?')),
 
 		// PascalABC.NET: кортежный тип возврата: (T1, T2)

@@ -19905,23 +19905,7 @@
         "required": true,
         "types": [
           {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "typerefDot",
-            "named": true
-          },
-          {
-            "type": "typerefNullable",
-            "named": true
-          },
-          {
-            "type": "typerefPtr",
-            "named": true
-          },
-          {
-            "type": "typerefTpl",
+            "type": "type",
             "named": true
           }
         ]
