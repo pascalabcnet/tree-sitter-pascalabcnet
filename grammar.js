@@ -1196,6 +1196,7 @@ module.exports = grammar({
 		),
 
 		_structuredType: $ => choice(
+			$.declRecord,
 			$.declArray,
 			$.declSet,
 			$.declFile,
@@ -1626,13 +1627,18 @@ module.exports = grammar({
 			))
 		)),
 
+		// record не поддерживает атрибуты, но может быть анонимным внутри класса
+		declRecord:      $ => seq(
+			$.kRecord,
+			field('parent', optional(seq('(', delimited($.typeref), ')'))),
+			optional($.whereClause),
+			$._declClass
+		),
+
 		declClass:       $ => seq(
 			// PascalABC.NET атрибуты класса
 			repeat($._classAttribute),
-			choice(
-				$.kClass, 
-				$.kRecord
-			),
+			$.kClass,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			// PascalABC.NET: where T: constraint;
 			optional($.whereClause),

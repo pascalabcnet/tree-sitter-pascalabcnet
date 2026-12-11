@@ -116,7 +116,7 @@ type
   end;
 
 --------------------------------------------------------------------------------
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPrivate) (declField (kStatic) name: (identifier) (kAssign) initValue: (identifier))) (declSection (kPublic) (declField (kStatic) name: (identifier) type: (type (typeref (identifier))) defaultValue: (kAssign) initValue: (literalNumber))) (declSection (kPublic) (defProcShort (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kStatic) (kAsync) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kAsync) (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit)))) (declSection (kPrivate) (defProc header: (declProc (kStatic) (kFunction) name: (identifier) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber)) (kEnd)))) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (identifier) (kWrite) setter: (identifier))) (kEnd))) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (exprDefault (kDefault) type: (type (typeref (identifier)))))) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kClass) (declSection (kPrivate) (declField (kStatic) name: (identifier) (kAssign) initValue: (identifier))) (declSection (kPublic) (declField (kStatic) name: (identifier) type: (type (typeref (identifier))) defaultValue: (kAssign) initValue: (literalNumber))) (declSection (kPublic) (defProcShort (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kStatic) (kAsync) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit))) (defProcShort (kAsync) (kStatic) (kProcedure) name: (identifier) (kAssign) shortBody: (exprExit (kExit)))) (declSection (kPrivate) (defProc header: (declProc (kStatic) (kFunction) name: (identifier) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber)) (kEnd)))) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (identifier) (kWrite) setter: (identifier))) (kEnd))) (declType name: (identifier) (kEq) type: (type (declRecord (kRecord) (declSection (kPublic) (declProp (kStatic) (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (exprDefault (kDefault) type: (type (typeref (identifier)))))) (kEnd))))))
 ================================================================================
 поддиапазонный тип 1..3 / 'a'..'z' (TestSuite: dynarrays1.pas)
 ================================================================================
@@ -162,7 +162,7 @@ end;
 
 --------------------------------------------------------------------------------
 
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProc header: (declProc (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declRecord (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProc header: (declProc (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd))))))
 
 ================================================================================
 конструктор без имени и параметров (TestSuite: class1.pas)
@@ -210,7 +210,7 @@ end;
 
 --------------------------------------------------------------------------------
 
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (defProc header: (declProc (kClass) (kFunction) name: (operatorNameIdent (kOperator) (operatorName (kAdd))) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (defProc header: (declProc (kClass) (kProcedure) name: (operatorNameIdent (kOperator) (operatorName (kAssignAdd))) args: (declArgs (declArg (kVar) name: (identifier) type: (type (typeref (identifier)))) (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declRecord (kRecord) (defProc header: (declProc (kClass) (kFunction) name: (operatorNameIdent (kOperator) (operatorName (kAdd))) args: (declArgs (declArg name: (identifier) name: (identifier) type: (type (typeref (identifier))))) type: (type (typeref (identifier)))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (defProc header: (declProc (kClass) (kProcedure) name: (operatorNameIdent (kOperator) (operatorName (kAssignAdd))) args: (declArgs (declArg (kVar) name: (identifier) type: (type (typeref (identifier)))) (declArg name: (identifier) type: (type (typeref (identifier)))))) body: (block (kBegin) (assignment lhs: (identifier) operator: (kAssign) rhs: (identifier)) (kEnd))) (kEnd))))))
 
 ================================================================================
 короткий конструктор без имени (TestSuite: records9.pas, foreach9.pas)
@@ -224,7 +224,7 @@ end;
 
 --------------------------------------------------------------------------------
 
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProcShort (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) (kAssign) shortBody: (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier))) (defProcShort (kConstructor) (kAssign) shortBody: (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber))) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declRecord (kRecord) (declField name: (identifier) type: (type (typeref (identifier)))) (defProcShort (kConstructor) args: (declArgs (declArg name: (identifier) type: (type (typeref (identifier))))) (kAssign) shortBody: (assignment lhs: (exprDot lhs: (identifier) operator: (kDot) rhs: (identifier)) operator: (kAssign) rhs: (identifier))) (defProcShort (kConstructor) (kAssign) shortBody: (assignment lhs: (identifier) operator: (kAssign) rhs: (literalNumber))) (kEnd))))))
 
 ================================================================================
 имя-оператор с template-аргументами (TestSuite: implicitexplicit3.pas)
@@ -274,7 +274,7 @@ type
 
 --------------------------------------------------------------------------------
 
-(root (declTypes (kType) (declType name: (identifier) (kEq) type: (declClass (kRecord) parent: (typeref (identifier)) (declProp (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (literalNumber)) (declProp (kProperty) name: (genericDot lhs: (identifier) operator: (kDot) rhs: (identifier)) type: (type (typeref (identifier))) (kRead) getter: (literalNumber)) (kEnd)))))
+(root (declTypes (kType) (declType name: (identifier) (kEq) type: (type (declRecord (kRecord) parent: (typeref (identifier)) (declProp (kProperty) name: (identifier) type: (type (typeref (identifier))) (kRead) getter: (literalNumber)) (declProp (kProperty) name: (genericDot lhs: (identifier) operator: (kDot) rhs: (identifier)) type: (type (typeref (identifier))) (kRead) getter: (literalNumber)) (kEnd))))))
 
 ================================================================================
 auto property с инициализатором (TestSuite: autoproperty6.pas)

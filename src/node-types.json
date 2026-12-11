@@ -1929,10 +1929,6 @@
           "named": true
         },
         {
-          "type": "kRecord",
-          "named": true
-        },
-        {
           "type": "kSealed",
           "named": true
         },
@@ -3175,6 +3171,84 @@
       "types": [
         {
           "type": "declArg",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declRecord",
+    "named": true,
+    "fields": {
+      "parent": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "declConsts",
+          "named": true
+        },
+        {
+          "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declProp",
+          "named": true
+        },
+        {
+          "type": "declSection",
+          "named": true
+        },
+        {
+          "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "defProc",
+          "named": true
+        },
+        {
+          "type": "defProcShort",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kRecord",
+          "named": true
+        },
+        {
+          "type": "whereClause",
           "named": true
         }
       ]
@@ -4573,6 +4647,10 @@
         },
         {
           "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declRecord",
           "named": true
         },
         {
@@ -16509,6 +16587,10 @@
             "named": true
           },
           {
+            "type": "declRecord",
+            "named": true
+          },
+          {
             "type": "declSequence",
             "named": true
           },
@@ -19570,6 +19652,10 @@
           "named": true
         },
         {
+          "type": "declRecord",
+          "named": true
+        },
+        {
           "type": "declSequence",
           "named": true
         },
@@ -19614,6 +19700,10 @@
         },
         {
           "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declRecord",
           "named": true
         },
         {
@@ -19696,6 +19786,10 @@
         },
         {
           "type": "declProcRef",
+          "named": true
+        },
+        {
+          "type": "declRecord",
           "named": true
         },
         {
@@ -19825,6 +19919,10 @@
           },
           {
             "type": "declProcRef",
+            "named": true
+          },
+          {
+            "type": "declRecord",
             "named": true
           },
           {
