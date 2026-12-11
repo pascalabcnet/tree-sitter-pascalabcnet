@@ -14251,7 +14251,7 @@
     "fields": {
       "name": {
         "multiple": true,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": ",",
@@ -14273,16 +14273,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "lambdaUnpackedTuple",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -14294,7 +14284,15 @@
       "required": false,
       "types": [
         {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "lambdaArgGroup",
+          "named": true
+        },
+        {
+          "type": "lambdaUnpackedTuple",
           "named": true
         }
       ]

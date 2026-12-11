@@ -446,7 +446,11 @@ module.exports = grammar({
 		// до ')' / '->', которые и разрешают неоднозначность — как ABCPascal.y, где
 		// параметры парсятся как выражения и переинтерпретируются в ident_list.
 		[$._stmtRef, $.lambdaArgGroup, $._typeref, $.declEnumValue], // (y: (z, ...: expr / имя параметра / кортежный тип / enum-тип
+		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._typeref, $.declEnumValue],
+		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup, $._typeref],
 		[$._stmtRef, $.lambdaArgGroup],                         // (x, y ...: кортеж-выражение против списка имён параметров
+		[$._stmtRef, $.lambdaArgs, $.lambdaArgGroup],
+		[$.lambdaArgs, $.lambdaArgGroup],
 		[$._ref, $._exprAsStatementTr],                
 		[$._stmtRef, $.lambdaArgGroup, $._typeref],             // (y: ((z, ...: вложенная скобка после «name:»                
 		[$._stmtRef, $._typeref],                               // (y: z;: значение против типа после «name:»                         
@@ -1021,9 +1025,20 @@ module.exports = grammar({
 		//   (x: string)
 		//   (x, y: integer; z: real)
 		//   (x; y: integer)
+		//   (\(a, b), c)
+		//   (\(y1, y2), \(x, z))
 		lambdaArgs:      $ => seq(
 			'(',
-			delimited($.lambdaArgGroup, ';'),
+			optional(choice(
+				// 1. Стандартные группы параметров через ';' (без распаковки)
+				delimited1($.lambdaArgGroup, ';'),
+				// 2. Список параметров через ',' с распаковкой кортежей (минимум 2 элемента, без ';')
+				seq(
+					choice($.identifier, $.lambdaUnpackedTuple),
+					',',
+					delimited1(choice($.identifier, $.lambdaUnpackedTuple))
+				)
+			)),
 			')'
 		),
 
@@ -1031,10 +1046,7 @@ module.exports = grammar({
 			seq(
 				field('name', delimited1($.identifier)),
 				optional(seq(':', field('type', $.type)))
-			),
-			// PascalABC.NET: (\ (a, b), c) -> ...
-			// Распакованные кортежи внутри скобок не могут иметь явной аннотации типа `: T`
-			$.lambdaUnpackedTuple
+			)
 		),
 
 		// PascalABC.NET: распаковка кортежа в параметрах лямбды \(a, b) или \(a, \(b, c))
