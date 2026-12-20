@@ -5,7 +5,7 @@
     <AssemblyName>PascalABCNet.TreeSitter</AssemblyName>
     <RootNamespace>PascalABCNet.TreeSitter</RootNamespace>
     <PackageId>PascalABCNet.TreeSitter</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.0.1</Version>
     <Title>.NET bindings and PascalABC.NET grammar for tree-sitter</Title>
     <Description>Tree-sitter parser for PascalABC.NET plus .NET bindings (fork of TreeSitter.DotNet by Marius Greuel)</Description>
     <Authors>PascalABC.NET team</Authors>
@@ -15,8 +15,21 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/pascalabcnet/tree-sitter-pascalabcnet</PackageProjectUrl>
     <RepositoryUrl>https://github.com/pascalabcnet/tree-sitter-pascalabcnet.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Вендорный код без XML-документации: не требуем комментарии к каждому члену -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
   </PropertyGroup>
+
+  <!-- SourceLink: переход из стека трассировки к исходникам на GitHub -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
 
   <!-- Вендоренные исходники биндингов TreeSitter.DotNet (namespace TreeSitter) -->
   <ItemGroup>
@@ -28,8 +41,17 @@
     <None Include="..\..\..\LICENSE" Pack="True" PackagePath="\" />
     <None Include="..\..\..\LICENSE-MIT-THIRD-PARTY" Pack="True" PackagePath="\" />
     <None Include="..\..\..\NOTICE" Pack="True" PackagePath="\" />
-    <!-- Нативка: tree-sitter runtime + парсер PascalABC.NET по RID (build/runtimes/<rid>/native) -->
-    <None Include="..\..\..\build\runtimes\**\*" Pack="True" PackagePath="runtimes\%(RecursiveDir)" Visible="false" />
+    <!-- Нативка в пакет: только runtime + парсер PascalABC.NET по RID.
+         Фикстуры (tree-sitter-bash и т.п.), .exp/.lib/.pdb из сборки не берём.
+         PackagePath задан с именем файла: если оставить только каталог, NuGet
+         добавит к нему Link и путь удвоится. -->
+    <TSPackageNative Include="..\..\..\build\runtimes\**\tree-sitter.dll;..\..\..\build\runtimes\**\tree-sitter-pascalabcnet.dll;..\..\..\build\runtimes\**\libtree-sitter.so;..\..\..\build\runtimes\**\libtree-sitter-pascalabcnet.so;..\..\..\build\runtimes\**\libtree-sitter.dylib;..\..\..\build\runtimes\**\libtree-sitter-pascalabcnet.dylib" />
+    <None Include="@(TSPackageNative)" Pack="True" PackagePath="runtimes\%(RecursiveDir)%(Filename)%(Extension)" Link="runtimes\%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
   </ItemGroup>
+
+  <!-- Без нативки пакет бесполезен: падаем на pack, а не публикуем пустышку -->
+  <Target Name="CheckNativeInPackage" BeforeTargets="GenerateNuspec">
+    <Error Condition="'@(TSPackageNative)' == ''" Text="Не найдены нативные библиотеки в build/runtimes/*/native (соберите нативку перед dotnet pack)." />
+  </Target>
 
 </Project>
