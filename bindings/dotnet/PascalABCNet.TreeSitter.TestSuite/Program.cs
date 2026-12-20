@@ -2,15 +2,21 @@
 //
 // Программы для тестов берутся из папки TestSuite репо pascalabcnet/pascalabcnet
 // (передача каталога аргументом или переменной окружения TESTSUITE_DIR).
-// Для каждого .pas считается, разбирается ли он деревом tree-sitter без
-// ERROR/MISSING узлов. Режим baseline: статистика печатается всегда, код
-// выхода 0 (ошибки разбора — рабочий список по доработке грамматики);
-// --strict: любой ERROR-узел даёт код выхода 1;
+// Контракт разбора:
+//   - все .pas вне TestSuite\errors\syntax (в т.ч. errors\semantic — они
+//     семантические, но синтаксически корректные) должны разбираться без
+//     ERROR/MISSING узлов;
+//   - .pas из TestSuite\errors\syntax (синтаксически некорректные программы)
+//     должны НЕ разбираться чисто: в дереве обязан быть ERROR или MISSING.
+// Режим baseline: статистика и нарушения контракта печатаются всегда, код
+// выхода 0 (нарушения — рабочий список по доработке грамматики);
+// --strict: любое нарушение контракта даёт код выхода 1 (падения разбора —
+// всегда код 1);
 // --by-context: топ контекстов ERROR-узлов (ближайший не-ERROR родитель)
 // с числом узлов и файлов — локализация «что чинить первой»;
 // --stat-nodes: суммарное число ERROR и MISSING узлов (метрика руководства);
 // --list-all: печатать все проблемные файлы (иначе первые 25);
-// --out <файл>: записать полный список «путь<TAB>статус» в файл (для diff);
+// --out <файл>: записать полный список нарушений «путь<TAB>статус» в файл (для diff);
 // --native <dll>: грузить грамматику из указанной DLL (сравнение версий).
 
 using System.Collections.Concurrent;
@@ -34,6 +40,8 @@ if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))
     Console.Error.WriteLine("Использование: TestSuiteHarness <каталог TestSuite> [--strict] [--by-context] [--stat-nodes]");
     Console.Error.WriteLine("                  [--list-all] [--out <файл>] [--native <dll>]");
     Console.Error.WriteLine("  (или задайте TESTSUITE_DIR)");
+    Console.Error.WriteLine("  Контракт: все .pas вне errors\\syntax разбираются чисто, файлы из");
+    Console.Error.WriteLine("  errors\\syntax — нет (ERROR или MISSING). --strict проверяет контракт.");
     return 2;
 }
 
@@ -65,13 +73,22 @@ var files = Directory.EnumerateFiles(dir, "*.pas", SearchOption.AllDirectories).
 Console.WriteLine($"TestSuite: {dir}");
 Console.WriteLine($"Файлов .pas: {files.Count}");
 
-var ok = 0;
-var withErrors = 0;
-var withMissing = 0;
+// Счётчики контракта: файлы вне errors\syntax должны быть чистыми,
+// файлы из errors\syntax — с ERROR/MISSING.
+var expectedClean = 0;
+var cleanOk = 0;
+var cleanWithErrors = 0;
+var cleanWithMissing = 0;
+var syntaxExpected = 0;
+var syntaxRejected = 0;
+var syntaxRejectedWithMissingOnly = 0;
+var syntaxParsedClean = 0;
 var crashed = 0;
 long errorNodes = 0;
 long missingNodes = 0;
-var failures = new ConcurrentBag<(string Path, string Status)>();
+var cleanFailures = new ConcurrentBag<(string Path, string Status)>();
+var missedSyntax = new ConcurrentBag<(string Path, string Status)>();
+var crashes = new ConcurrentBag<(string Path, string Status)>();
 var errorNodesByContext = new ConcurrentDictionary<string, long>();
 var filesByContext = new ConcurrentDictionary<string, int>();
 
@@ -81,17 +98,22 @@ Parallel.ForEach(files,
     (file, state, parser) =>
     {
         var rel = Path.GetRelativePath(dir, file);
+        var expectSyntaxError = IsExpectedSyntaxError(rel);
+        if (expectSyntaxError)
+            Interlocked.Increment(ref syntaxExpected);
+        else
+            Interlocked.Increment(ref expectedClean);
         try
         {
             using var tree = parser.Parse(File.ReadAllText(file))!;
             var expr = tree.RootNode.Expression;
             if (byContext)
             {
-                foreach (var kv in CountErrorContexts(tree.RootNode))
-                {
+                var contexts = CountErrorContexts(tree.RootNode);
+                foreach (var kv in contexts)
                     errorNodesByContext.AddOrUpdate(kv.Key, kv.Value, (_, old) => old + kv.Value);
-                    filesByContext.AddOrUpdate(kv.Key, 1, (_, old) => old + 1);
-                }
+                foreach (var ctx in contexts.Keys)
+                    filesByContext.AddOrUpdate(ctx, 1, (_, old) => old + 1);
             }
             if (statNodes)
             {
@@ -99,43 +121,70 @@ Parallel.ForEach(files,
                 Interlocked.Add(ref errorNodes, e);
                 Interlocked.Add(ref missingNodes, m);
             }
-            if (expr.Contains("(ERROR"))
+            var hasError = expr.Contains("(ERROR");
+            var hasMissing = expr.Contains("(MISSING");
+            var clean = !hasError && !hasMissing;
+            if (expectSyntaxError)
             {
-                Interlocked.Increment(ref withErrors);
-                failures.Add((rel, "ERROR"));
-            }
-            else if (expr.Contains("(MISSING"))
-            {
-                Interlocked.Increment(ref withMissing);
-                failures.Add((rel, "MISSING"));
+                if (clean)
+                {
+                    Interlocked.Increment(ref syntaxParsedClean);
+                    missedSyntax.Add((rel, "CLEAN (ожидалась синтаксическая ошибка)"));
+                }
+                else
+                {
+                    Interlocked.Increment(ref syntaxRejected);
+                    if (!hasError)
+                        Interlocked.Increment(ref syntaxRejectedWithMissingOnly);
+                }
             }
             else
             {
-                Interlocked.Increment(ref ok);
+                if (clean)
+                {
+                    Interlocked.Increment(ref cleanOk);
+                }
+                else if (hasError)
+                {
+                    Interlocked.Increment(ref cleanWithErrors);
+                    cleanFailures.Add((rel, "ERROR"));
+                }
+                else
+                {
+                    Interlocked.Increment(ref cleanWithMissing);
+                    cleanFailures.Add((rel, "MISSING"));
+                }
             }
         }
         catch (Exception e)
         {
             Interlocked.Increment(ref crashed);
-            failures.Add((rel, $"CRASH {e.GetType().Name}: {e.Message}"));
+            crashes.Add((rel, $"CRASH {e.GetType().Name}: {e.Message}"));
         }
         return parser;
     },
     parser => parser.Dispose());
 
-var sorted = failures.OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
+var sortedCleanFailures = cleanFailures.OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
+var sortedMissedSyntax = missedSyntax.OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
+var sortedCrashes = crashes.OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
+var violations = sortedCleanFailures
+    .Concat(sortedCrashes)
+    .Concat(sortedMissedSyntax)
+    .OrderBy(f => f.Path, StringComparer.Ordinal)
+    .ToList();
 
 if (outFile != null)
 {
-    File.WriteAllLines(outFile, sorted.Select(f => $"{f.Path}\t{f.Status}"));
-    Console.WriteLine($"Полный список записан: {Path.GetFullPath(outFile)} ({sorted.Count} строк)");
+    File.WriteAllLines(outFile, violations.Select(f => $"{f.Path}\t{f.Status}"));
+    Console.WriteLine($"Полный список нарушений записан: {Path.GetFullPath(outFile)} ({violations.Count} строк)");
 }
 
 Console.WriteLine();
-Console.WriteLine($"OK (чистое дерево):        {ok}");
-Console.WriteLine($"ERROR-узлы:                {withErrors}");
-Console.WriteLine($"MISSING-узлы (без ERROR):  {withMissing}");
-Console.WriteLine($"Падения разбора:           {crashed}");
+Console.WriteLine("Контракт разбора:");
+Console.WriteLine($"  Вне errors\\syntax: файлов {expectedClean}, чисто {cleanOk}, ERROR {cleanWithErrors}, MISSING {cleanWithMissing}");
+Console.WriteLine($"  errors\\syntax:     файлов {syntaxExpected}, отклонено {syntaxRejected} (из них только MISSING: {syntaxRejectedWithMissingOnly}), разобрано чисто {syntaxParsedClean}");
+Console.WriteLine($"  Падения разбора:   {crashed}");
 if (statNodes)
 {
     Console.WriteLine();
@@ -143,16 +192,9 @@ if (statNodes)
     Console.WriteLine($"Узлов MISSING:             {missingNodes}");
 }
 
-if (sorted.Count > 0 && outFile == null)
-{
-    Console.WriteLine();
-    Console.WriteLine("Файлы с проблемами:");
-    var shown = listAll ? sorted : sorted.Take(25).ToList();
-    foreach (var f in shown)
-        Console.WriteLine($"  {f.Path}: {f.Status}");
-    if (!listAll && sorted.Count > 25)
-        Console.WriteLine($"  ... и ещё {sorted.Count - 25} (--list-all или --out <файл>)");
-}
+PrintGroup("Файлы вне errors\\syntax, не разобранные чисто (ERROR/MISSING):", sortedCleanFailures);
+PrintGroup("Файлы из errors\\syntax, разобранные чисто (ожидалась ошибка):", sortedMissedSyntax);
+PrintGroup("Падения разбора:", sortedCrashes);
 
 if (byContext && !errorNodesByContext.IsEmpty)
 {
@@ -175,16 +217,32 @@ if (crashed > 0)
     return 1;
 }
 
-if (strict && withErrors > 0)
+if (strict && violations.Count > 0)
 {
     Console.WriteLine();
-    Console.WriteLine($"FAIL (--strict): {withErrors} файлов с ERROR-узлами");
+    Console.WriteLine($"FAIL (--strict): нарушений контракта {violations.Count} "
+        + $"({sortedCleanFailures.Count} файлов вне errors\\syntax не разобраны чисто, "
+        + $"{sortedMissedSyntax.Count} файлов из errors\\syntax разобраны чисто)");
     return 1;
 }
 
 Console.WriteLine();
-Console.WriteLine(strict ? "OK (--strict)" : "OK (baseline-режим)");
+Console.WriteLine(strict ? "OK (--strict, контракт выполнен)" : "OK (baseline-режим)");
 return 0;
+
+// Печать группы нарушений (в --out режиме список уже записан в файл).
+void PrintGroup(string title, List<(string Path, string Status)> items)
+{
+    if (items.Count == 0 || outFile != null)
+        return;
+    Console.WriteLine();
+    Console.WriteLine($"{title} ({items.Count})");
+    var shown = listAll ? items : items.Take(25).ToList();
+    foreach (var f in shown)
+        Console.WriteLine($"  {f.Path}: {f.Status}");
+    if (!listAll && items.Count > 25)
+        Console.WriteLine($"  ... и ещё {items.Count - 25} (--list-all или --out <файл>)");
+}
 
 // Значение опции вида "--name value"; null, если опции нет.
 string? OptionValue(string name)
@@ -194,6 +252,16 @@ string? OptionValue(string name)
 }
 
 bool IsOptionWithValue(string arg) => arg is "--out" or "--native";
+
+// Файл из TestSuite\errors\syntax — синтаксически некорректная программа:
+// разбор обязан дать ERROR или MISSING, а не чистое дерево.
+static bool IsExpectedSyntaxError(string relPath)
+{
+    var parts = relPath.Split(new[] { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar }, StringSplitOptions.RemoveEmptyEntries);
+    return parts.Length >= 3
+        && parts[0].Equals("errors", StringComparison.OrdinalIgnoreCase)
+        && parts[1].Equals("syntax", StringComparison.OrdinalIgnoreCase);
+}
 
 static string Md5(string path)
 {
