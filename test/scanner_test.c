@@ -140,7 +140,7 @@ static void test_skip_brace_or_directive(void)
 static void test_scan_pp_else_block(void)
 {
     MockLexer m;
-    const bool valid[2] = { true, true };
+    const bool valid[4] = { true, true, true, true };
 
     // Сложный блок: вложенные {$ifdef}/{$ifndef}, строки, многострочные строки и комментарии
     const char *code =
@@ -194,6 +194,73 @@ static void test_scan_lambda_arrow(void)
     assert(scan_lambda_arrow(&m.base) == false);
 }
 
+static void test_scan_format_token(void)
+{
+    MockLexer m;
+    const bool valid[4] = { true, true, true, true };
+
+    // 1. Обычная форматная строка
+    init_mock(&m, "$'Hello {name}' rest");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    assert(strcmp(m.input + m.pos, " rest") == 0);
+
+    // 2. Экранированный апостроф ''
+    init_mock(&m, "$'it''s {x}'!");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    assert(strcmp(m.input + m.pos, "!") == 0);
+
+    // 3. Пустая форматная строка
+    init_mock(&m, "$'' next");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    assert(strcmp(m.input + m.pos, " next") == 0);
+
+    // 4. Допустимые фигурные скобки
+    const char *valid_formats[] = {
+        "$'{{'", "$'{{{{'", "$'Hello {{{{{a}}}}}'", "$'{{1 {0}'",
+        "$'}'", "$'{{0}} {1}'", "$'{a+1},{b:000}'"
+    };
+    for (size_t i = 0; i < sizeof(valid_formats) / sizeof(valid_formats[0]); i++) {
+        init_mock(&m, valid_formats[i]);
+        assert(scan_format_token(&m.base, valid));
+        assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    }
+
+    // 5. Недопустимые фигурные скобки
+    const char *invalid_formats[] = {
+        "$'{{1} {0}'", "$'{1}}'", "$'{1}} {0}'", "$'{{{'", "$'{}'",
+        "$'{a'", "$'a}b{c}'"
+    };
+    for (size_t i = 0; i < sizeof(invalid_formats) / sizeof(invalid_formats[0]); i++) {
+        init_mock(&m, invalid_formats[i]);
+        assert(!scan_format_token(&m.base, valid));
+    }
+
+    // 6. Многострочная форматная строка
+    init_mock(&m, "$'''\n{name} и {'quoted'}: {age:000}\n''' rest");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_MULTILINE_STRING);
+    assert(strcmp(m.input + m.pos, " rest") == 0);
+
+    // 7. Выражение в { } перенесено на другую строку
+    init_mock(&m, "$'''\n{{text}} {age +\n1}\n'''");
+    assert(!scan_format_token(&m.base, valid));
+
+    // 8. Некорректные скобки в многострочной форматной строке
+    init_mock(&m, "$'''{1}}'''");
+    assert(!scan_format_token(&m.base, valid));
+
+    // 9. Не форматная строка (hex-литерал)
+    init_mock(&m, "$FF");
+    assert(!scan_format_token(&m.base, valid));
+
+    // 10. Не '$' в начале
+    init_mock(&m, "'abc'");
+    assert(!scan_format_token(&m.base, valid));
+}
+
 int main(void)
 {
     test_skip_string_literal();
@@ -201,6 +268,7 @@ int main(void)
     test_skip_brace_or_directive();
     test_scan_pp_else_block();
     test_scan_lambda_arrow();
+    test_scan_format_token();
     printf("All scanner unit tests passed!\n");
     return 0;
 }

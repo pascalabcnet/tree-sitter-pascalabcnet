@@ -9457,6 +9457,15 @@
         {
           "type": "SYMBOL",
           "name": "literalMultilineString"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "literalFormatMultilineString"
+          },
+          "named": true,
+          "value": "literalMultilineString"
         }
       ]
     },
@@ -9642,15 +9651,8 @@
         "value": 1,
         "content": {
           "type": "PATTERN",
-          "value": "\\$?'''[^']([^']|'[^']|''[^'])*'''"
+          "value": "'''[^']([^']|'[^']|''[^'])*'''"
         }
-      }
-    },
-    "literalFormatString": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\$'([^'\\\\\\r\\n]|\\\\.|\\'{2})*'"
       }
     },
     "declSubrange": {
@@ -18007,6 +18009,14 @@
     {
       "type": "SYMBOL",
       "name": "ppElseBlock"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "literalFormatString"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "literalFormatMultilineString"
     }
   ],
   "inline": [],

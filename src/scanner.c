@@ -1,6 +1,8 @@
 // Внешний сканер для:
 // 0: lambdaArrow ('->' или '→')
 // 1: ppElseBlock ('{$ELSE} ... {$ENDIF}' с учётом вложенности)
+// 2: literalFormatString ($'...' с проверкой скобок {})
+// 3: literalFormatMultilineString ($'''...''' с проверкой скобок и однострочности выражений)
 
 // Токен lambdaArrow вынесен в external, потому что '->' уже занят обычным токеном
 // kArrow (функциональные типы T1->T2): сканер отдаёт lambdaArrow только
@@ -11,7 +13,9 @@
 
 enum TokenType {
     LAMBDA_ARROW,
-    PP_ELSE_BLOCK
+    PP_ELSE_BLOCK,
+    LITERAL_FORMAT_STRING,
+    LITERAL_FORMAT_MULTILINE_STRING
 };
 
 void *tree_sitter_pascalabcnet_external_scanner_create(void) { return NULL; }
@@ -101,6 +105,168 @@ static void skip_string_literal(TSLexer *lexer)
             lexer->advance(lexer, false);
         }
     }
+}
+
+// Состояние проверки фигурных скобок форматной строки.
+// Как в SemanticRulesForYacc.NewFormatString: если в строке есть '{', то все
+// скобки должны быть корректны ({{, }}, { expr }); без '{' одиночные '}' допустимы.
+typedef struct {
+    bool saw_brace;
+    bool invalid;
+    bool in_expr;
+    bool expr_nonempty;
+} FormatBraces;
+
+static void format_braces_init(FormatBraces *st)
+{
+    st->saw_brace = false;
+    st->invalid = false;
+    st->in_expr = false;
+    st->expr_nonempty = false;
+}
+
+// Обрабатывает один символ форматной строки (не кавычку) и сдвигает lexer.
+static void format_process_char(TSLexer *lexer, FormatBraces *st)
+{
+    int32_t c = lexer->lookahead;
+    if (st->in_expr) {
+        if (c == '}') {
+            if (!st->expr_nonempty)
+                st->invalid = true;
+            st->in_expr = false;
+            lexer->advance(lexer, false);
+        } else {
+            st->expr_nonempty = true;
+            lexer->advance(lexer, false);
+        }
+        return;
+    }
+
+    if (c == '{') {
+        st->saw_brace = true;
+        lexer->advance(lexer, false);
+        if (lexer->lookahead == '{') {
+            lexer->advance(lexer, false); // {{ — литеральная {
+        } else {
+            st->in_expr = true;
+            st->expr_nonempty = false;
+        }
+        return;
+    }
+
+    if (c == '}') {
+        lexer->advance(lexer, false);
+        if (lexer->lookahead == '}') {
+            lexer->advance(lexer, false); // }} — литеральная }
+        } else {
+            st->invalid = true; // одиночная } вне выражения
+        }
+        return;
+    }
+
+    lexer->advance(lexer, false);
+}
+
+// Остаток однострочной форматной строки после открывающей кавычки.
+static bool scan_single_format_rest(TSLexer *lexer)
+{
+    FormatBraces st;
+    format_braces_init(&st);
+
+    while (lexer->lookahead != 0) {
+        int32_t c = lexer->lookahead;
+        if (c == '\'') {
+            lexer->advance(lexer, false);
+            if (lexer->lookahead == '\'') {
+                lexer->advance(lexer, false); // '' — экранированный апостроф
+                continue;
+            }
+            if (st.in_expr || (st.saw_brace && st.invalid))
+                return false;
+            lexer->result_symbol = LITERAL_FORMAT_STRING;
+            return true;
+        }
+        if (c == '\r' || c == '\n')
+            return false;
+        if (c == '\\') {
+            lexer->advance(lexer, false);
+            if (lexer->lookahead == 0 || lexer->lookahead == '\r' || lexer->lookahead == '\n')
+                return false;
+            lexer->advance(lexer, false);
+            continue;
+        }
+        format_process_char(lexer, &st);
+    }
+    return false;
+}
+
+// Остаток многострочной форматной строки после открывающих '''.
+static bool scan_multiline_format_rest(TSLexer *lexer)
+{
+    FormatBraces st;
+    format_braces_init(&st);
+    int quote_run = 0;
+
+    while (lexer->lookahead != 0) {
+        int32_t c = lexer->lookahead;
+        if (c == '\'') {
+            if (st.in_expr)
+                st.expr_nonempty = true;
+            quote_run++;
+            lexer->advance(lexer, false);
+            if (quote_run == 3) {
+                if (st.in_expr || (st.saw_brace && st.invalid))
+                    return false;
+                lexer->mark_end(lexer);
+                lexer->result_symbol = LITERAL_FORMAT_MULTILINE_STRING;
+                return true;
+            }
+            continue;
+        }
+        quote_run = 0;
+        if (st.in_expr && (c == '\r' || c == '\n'))
+            return false; // выражение в { } должно быть на одной строке
+        format_process_char(lexer, &st);
+    }
+    return false;
+}
+
+// Разбирает '$' и отдаёт literalFormatString или literalFormatMultilineString.
+// Предполагается, что lexer->lookahead == '$'.
+static bool scan_format_token(TSLexer *lexer, const bool *valid_symbols)
+{
+    if (lexer->lookahead != '$')
+        return false;
+    lexer->advance(lexer, false);
+    if (lexer->lookahead != '\'')
+        return false;
+    lexer->advance(lexer, false); // первая кавычка
+
+    if (lexer->lookahead == '\'') {
+        lexer->advance(lexer, false); // вторая кавычка
+        lexer->mark_end(lexer);       // возможный конец $''
+        if (lexer->lookahead == '\'') {
+            lexer->advance(lexer, false); // третья кавычка
+            if (lexer->lookahead == '\'') {
+                // $'''' — это $'' плюс следующая строка
+                if (!valid_symbols[LITERAL_FORMAT_STRING])
+                    return false;
+                lexer->result_symbol = LITERAL_FORMAT_STRING;
+                return true;
+            }
+            if (!valid_symbols[LITERAL_FORMAT_MULTILINE_STRING])
+                return false;
+            return scan_multiline_format_rest(lexer);
+        }
+        if (!valid_symbols[LITERAL_FORMAT_STRING])
+            return false;
+        lexer->result_symbol = LITERAL_FORMAT_STRING;
+        return true;
+    }
+
+    if (!valid_symbols[LITERAL_FORMAT_STRING])
+        return false;
+    return scan_single_format_rest(lexer);
 }
 
 // Пропускает однострочный комментарий // ... до конца строки.
@@ -248,6 +414,13 @@ bool tree_sitter_pascalabcnet_external_scanner_scan(void *payload, TSLexer *lexe
     if (valid_symbols[PP_ELSE_BLOCK] && lexer->lookahead == '{') {
         if (scan_pp_else_block(lexer))
             return true;
+    }
+
+    if (lexer->lookahead == '$' &&
+        (valid_symbols[LITERAL_FORMAT_STRING] || valid_symbols[LITERAL_FORMAT_MULTILINE_STRING])) {
+        if (scan_format_token(lexer, valid_symbols))
+            return true;
+        return false;
     }
 
     if (!valid_symbols[LAMBDA_ARROW])

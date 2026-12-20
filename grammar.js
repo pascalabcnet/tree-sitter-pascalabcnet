@@ -493,7 +493,9 @@ module.exports = grammar({
 
 	externals: $ => [
 		$.lambdaArrow,
-		$.ppElseBlock
+		$.ppElseBlock,
+		$.literalFormatString,
+		$.literalFormatMultilineString
 	],
 
 	conflicts: $ => [
@@ -1357,6 +1359,7 @@ module.exports = grammar({
 			// PascalABC.NET
 			$.literalFormatString,
 			$.literalMultilineString,
+			alias($.literalFormatMultilineString, $.literalMultilineString),
 		),
 		// Литерал строки; #-коды могут чередоваться с ней (literal_list в ABCPascal.y)
 		literalString:   $ => choice(
@@ -1388,14 +1391,12 @@ module.exports = grammar({
 		// PascalABC.NET: 123bi — BigInteger литерал
 		literalBigInt:          $ => token(/[0-9]+[bB][iI]/),
 
-		// PascalABC.NET: '''...\n...''' и $'''...\n...''' — многострочная строка
+		// PascalABC.NET: '''...\n...''' — многострочная строка
 		// После открывающих ''' первый символ обязан быть [^'], чтобы не захватывать ''''
-		literalMultilineString: $ => token(prec(1, /\$?'''[^']([^']|'[^']|''[^'])*'''/)),
+		literalMultilineString: $ => token(prec(1, /'''[^']([^']|'[^']|''[^'])*'''/)),
 
-		// PascalABC.NET: $'Hello {name}' — форматная строка
-		// Интерполяция внутри {} — единый токен (полный разбор требует C-сканера)
-		// '' внутри строки = экранированный апостроф
-		literalFormatString:    $ => token(/\$'([^'\\\r\n]|\\.|\'{2})*'/),
+		// PascalABC.NET: $'Hello {name}' и $'''...''' — форматные строки
+		// (внешний сканер проверяет скобки {} и однострочность выражения)
 
 		// Поддиапазонный тип (diapason): 1..10, 'a'..'z' (ABCPascal.y: simple_type)
 		declSubrange:    $ => seq(
