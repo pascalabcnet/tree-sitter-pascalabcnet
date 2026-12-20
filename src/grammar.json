@@ -12406,6 +12406,13 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_classAttribute"
+          }
+        },
+        {
           "type": "SYMBOL",
           "name": "kInterface"
         },

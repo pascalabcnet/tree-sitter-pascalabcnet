@@ -2266,11 +2266,31 @@
           "named": true
         },
         {
+          "type": "kAbstract",
+          "named": true
+        },
+        {
+          "type": "kAuto",
+          "named": true
+        },
+        {
           "type": "kEnd",
           "named": true
         },
         {
           "type": "kInterface",
+          "named": true
+        },
+        {
+          "type": "kPartial",
+          "named": true
+        },
+        {
+          "type": "kSealed",
+          "named": true
+        },
+        {
+          "type": "kStatic",
           "named": true
         },
         {

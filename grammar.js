@@ -1681,6 +1681,8 @@ module.exports = grammar({
 		),
 
 		declIntf:        $ => seq(
+			// для совместимости с ABCPascal.y здесь разрешены артибуты классов
+			repeat($._classAttribute),
 			$.kInterface,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			optional($.whereClause),
