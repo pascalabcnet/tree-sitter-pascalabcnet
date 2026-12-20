@@ -8986,6 +8986,10 @@
           "named": true
         },
         {
+          "type": "exprFromEnd",
+          "named": true
+        },
+        {
           "type": "exprIfThen",
           "named": true
         },

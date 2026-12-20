@@ -2315,6 +2315,24 @@
               "value": ";"
             }
           ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "exprParensFromEnd"
+              },
+              "named": true,
+              "value": "exprParens"
+            },
+            {
+              "type": "STRING",
+              "value": ";"
+            }
+          ]
         }
       ]
     },
@@ -3904,6 +3922,20 @@
             {
               "type": "SYMBOL",
               "name": "_stmtRef"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "exprParensFromEnd"
+              },
+              "named": true,
+              "value": "exprParens"
             }
           ]
         }
@@ -8525,6 +8557,45 @@
           }
         ]
       }
+    },
+    "exprParensFromEnd": {
+      "type": "PREC_LEFT",
+      "value": 60,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "exprFromEndStmt"
+            },
+            "named": true,
+            "value": "exprFromEnd"
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
+    },
+    "exprFromEndStmt": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "^"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_ref"
+        }
+      ]
     },
     "exprBrackets": {
       "type": "SEQ",

@@ -354,6 +354,8 @@ function statements(trailing) {
 
 		[rn('_exprAsStatement'),   $ => choice(
 			seq($._stmtRef, ...semicolon),
+			// (^expr); — инструкция-выражение: синтаксис допустим, ошибка компилятора семантическая
+			seq(alias($.exprParensFromEnd, $.exprParens), ...semicolon),
 		)],
 
 		[rn('goto'),        $ => seq($.kGoto, $._labelName, ...semicolon)],
@@ -1182,6 +1184,10 @@ module.exports = grammar({
 		),
 
 		exprParens:      $ => prec.left(PREC.EXPR_POSTFIX, seq('(', $._addrExpr, ')')),
+		// (^ref) только как инструкция-выражение (см. _exprAsStatement)
+		exprParensFromEnd: $ => prec.left(PREC.EXPR_POSTFIX, seq('(', alias($.exprFromEndStmt, $.exprFromEnd), ')')),
+		// Операнд только _ref, чтобы ^ не съедал `as`
+		exprFromEndStmt: $ => seq('^', $._ref),
 
 		// Set or array literal
 		exprBrackets:       $ => seq(
