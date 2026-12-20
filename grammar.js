@@ -88,6 +88,30 @@ function delimited(rule, delimiter = ',') {
 	return optional(delimited1(rule, delimiter));
 }
 
+// _classAttrs<mask>: оставшиеся атрибуты класса/интерфейса без повторов
+function classAttributeRules() {
+	const attrs = [
+		['kAuto', 1],
+		['kSealed', 2],
+		['kPartial', 4],
+		['kAbstract', 8],
+		['kStatic', 16],
+	];
+	const rules = {};
+	for (let mask = 0; mask < 31; mask++) {
+		rules['_classAttrs' + mask] = $ => {
+			const alts = [];
+			for (const [name, bit] of attrs) {
+				if (mask & bit) continue;
+				const next = mask | bit;
+				alts.push(next === 31 ? $[name] : seq($[name], optional($['_classAttrs' + next])));
+			}
+			return choice(...alts);
+		};
+	}
+	return rules;
+}
+
 // Preprocessor wrapper.
 // This just supports a single `if[def] ... [else[if] ...]* endif` right now.
 // It is inteded for code like this:
@@ -1334,8 +1358,18 @@ module.exports = grammar({
 			$.literalFormatString,
 			$.literalMultilineString,
 		),
-		literalString:   $ => repeat1($._literalString),
-		_literalString:  $ => choice(/'([^']|'{2})*'/, $.literalChar),
+		// Литерал строки; #-коды могут чередоваться с ней (literal_list в ABCPascal.y)
+		literalString:   $ => choice(
+			/'([^']|'{2})*'/,
+			seq($.literalChar, optional($._literalStringRest)),
+			seq(/'([^']|'{2})*'/, $.literalChar, optional($._literalStringRest)),
+		),
+		// Скрытая рекурсия, чтобы не плодить кучу узлов в дереве literalString
+		_literalStringRest: $ => choice(
+			/'([^']|'{2})*'/,
+			seq($.literalChar, optional($._literalStringRest)),
+			seq(/'([^']|'{2})*'/, $.literalChar, optional($._literalStringRest)),
+		),
 		literalChar:     $ => seq('#', token.immediate(/[0-9][0-9_]*/)),
 		literalNumber:   $ => choice(
 			$._literalInt, 
@@ -1478,14 +1512,8 @@ module.exports = grammar({
 			$.kInternal, $.kPublic, $.kProtected, $.kPrivate
 		),
 
-		// PascalABC.NET атрибуты классов
-		_classAttribute: $ => choice(
-			$.kSealed,
-			$.kPartial,
-			$.kAbstract,
-			$.kAuto,
-			$.kStatic
-		),
+		// Атрибуты класса/интерфейса без повторов в любом порядке
+		...classAttributeRules(),
 
 		// PascalABC.NET: static/class — модификатор статического члена класса.
 		_classOrStatic: $ => choice($.kClass, $.kStatic),
@@ -1672,7 +1700,7 @@ module.exports = grammar({
 
 		declClass:       $ => seq(
 			// PascalABC.NET атрибуты класса
-			repeat($._classAttribute),
+			optional($._classAttrs0),
 			$.kClass,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			// PascalABC.NET: where T: constraint;
@@ -1682,7 +1710,7 @@ module.exports = grammar({
 
 		declIntf:        $ => seq(
 			// для совместимости с ABCPascal.y здесь разрешены артибуты классов
-			repeat($._classAttribute),
+			optional($._classAttrs0),
 			$.kInterface,
 			field('parent', optional(seq('(',delimited($.typeref),')'))),
 			optional($.whereClause),
