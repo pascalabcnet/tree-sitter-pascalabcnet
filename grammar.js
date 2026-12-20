@@ -497,7 +497,7 @@ module.exports = grammar({
 		[$._declClassBody],
 		// operator name(args): Type — Type может быть typeref или declEnum
 		[$._simpleOrTemplateTyperef, $.declEnumValue],
-		[$.tupleTarget, $._expr],
+		[$.tupleTarget, $._addrExpr],
 		[$.varAssignDef, $.exprLetVar, $.letBinding],
 	],
 
@@ -668,6 +668,13 @@ module.exports = grammar({
 		// EXPRESSIONS ---------------------------------------------------------
 
 		_expr:           $ => choice(
+			$.exprFromEnd,
+			$._addrExpr,
+		),
+
+		// Выражение, которое в ABCPascal.y является addressed_value: всё то же,
+		// что _expr, кроме префиксного ^ (index).
+		_addrExpr:       $ => choice(
 			$._ref, 
 			$.exprBinary, 
 			$.exprUnary,
@@ -1072,7 +1079,7 @@ module.exports = grammar({
 		exprDeref:       $ => op.postfix(PREC.EXPR_UNARY, $._expr, $.kHat),
 
 		// На rhs ограничения аналогично ABCPascal.y
-		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._expr, $.kIs, 
+		exprIs:          $ => op.infix(PREC.EXPR_COMPARE, $._addrExpr, $.kIs, 
 			choice(
 					$._simpleOrTemplateTyperef,
 					$.declArray,
@@ -1081,7 +1088,7 @@ module.exports = grammar({
 					$.matchPatternTuple,
 				  )
 		),
-		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._expr, $.kAs,  choice($._simpleOrTemplateTyperef, $.declArray)),
+		exprAs:          $ => op.infix(PREC.EXPR_MUL, $._addrExpr, $.kAs,  choice($._simpleOrTemplateTyperef, $.declArray)),
 
 		// PascalABC.NET: деконструктор в операторе `is` (p is Point(var x, var y))
 		// В отличие от match (где var необязателен), здесь привязка требует `var`
@@ -1128,13 +1135,12 @@ module.exports = grammar({
 		)),
 
 		// Аргументы индексатора: обычные выражения, срезы, диапазоны или ^n (from-end)
-		subscriptArgs:   $ => delimited1(choice($.sliceArg, $.exprFromEnd, $._expr)),
-		_sliceExpr:      $ => choice($.exprFromEnd, $._expr),
+		subscriptArgs:   $ => delimited1(choice($.sliceArg, $._expr)),
 		sliceArg:        $ => seq(
-			optional(field('start', $._sliceExpr)),
+			optional(field('start', $._expr)),
 			':',
-			optional(field('stop',  $._sliceExpr)),
-			optional(seq(':', optional(field('step', $._sliceExpr))))
+			optional(field('stop',  $._expr)),
+			optional(seq(':', optional(field('step', $._expr))))
 		),
 		// PascalABC.NET: ^n — индекс с конца (C#-style Index from end)
 		exprFromEnd:     $ => prec(PREC.EXPR_POSTFIX, seq('^', $._expr)),
@@ -1175,7 +1181,7 @@ module.exports = grammar({
 			op.prefix(PREC.EXPR_UNARY,  $.kAt,   $._expr),
 		),
 
-		exprParens:      $ => prec.left(PREC.EXPR_POSTFIX, seq('(', $._expr, ')')),
+		exprParens:      $ => prec.left(PREC.EXPR_POSTFIX, seq('(', $._addrExpr, ')')),
 
 		// Set or array literal
 		exprBrackets:       $ => seq(

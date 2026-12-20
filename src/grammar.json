@@ -4809,6 +4809,19 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "exprFromEnd"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_addrExpr"
+        }
+      ]
+    },
+    "_addrExpr": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "_ref"
         },
         {
@@ -7065,7 +7078,7 @@
             "name": "lhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_expr"
+              "name": "_addrExpr"
             }
           },
           {
@@ -7119,7 +7132,7 @@
             "name": "lhs",
             "content": {
               "type": "SYMBOL",
-              "name": "_expr"
+              "name": "_addrExpr"
             }
           },
           {
@@ -7524,10 +7537,6 @@
                         },
                         {
                           "type": "SYMBOL",
-                          "name": "exprFromEnd"
-                        },
-                        {
-                          "type": "SYMBOL",
                           "name": "_expr"
                         }
                       ]
@@ -7554,26 +7563,9 @@
             },
             {
               "type": "SYMBOL",
-              "name": "exprFromEnd"
-            },
-            {
-              "type": "SYMBOL",
               "name": "_expr"
             }
           ]
-        }
-      ]
-    },
-    "_sliceExpr": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "exprFromEnd"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_expr"
         }
       ]
     },
@@ -7588,7 +7580,7 @@
               "name": "start",
               "content": {
                 "type": "SYMBOL",
-                "name": "_sliceExpr"
+                "name": "_expr"
               }
             },
             {
@@ -7608,7 +7600,7 @@
               "name": "stop",
               "content": {
                 "type": "SYMBOL",
-                "name": "_sliceExpr"
+                "name": "_expr"
               }
             },
             {
@@ -7634,7 +7626,7 @@
                       "name": "step",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "_sliceExpr"
+                        "name": "_expr"
                       }
                     },
                     {
@@ -8525,7 +8517,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "_expr"
+            "name": "_addrExpr"
           },
           {
             "type": "STRING",
@@ -16095,7 +16087,7 @@
     ],
     [
       "tupleTarget",
-      "_expr"
+      "_addrExpr"
     ],
     [
       "varAssignDef",

@@ -114,3 +114,19 @@ end.
 --------------------------------------------------------------------------------
 
 (root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprLetVar (kVar) name: (identifier) (kAssign) value: (exprBinary lhs: (exprLetVar (kVar) name: (identifier) (kAssign) value: (exprBinary lhs: (literalNumber) operator: (kAdd) rhs: (literalNumber))) operator: (kAdd) rhs: (literalNumber)))) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprWithLet (letBinding (kVar) name: (identifier) (kAssign) value: (literalNumber)) (letBinding (kVar) name: (identifier) (kAssign) value: (literalNumber)) expr: (exprBinary lhs: (identifier) operator: (kAdd) rhs: (identifier)))) (kEnd)) (kEndDot)))
+
+================================================================================
+^p — индекс с конца (SystemIndex) в обычном выражении (TestSuite: errors/semantic/err0245_ptr.pas)
+================================================================================
+begin
+  var p: ^integer;
+  new(p);
+  p^ := 2;
+  var i1: integer;
+  i1 := ^p;
+  var a := ^p + 1;
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (varDef (kVar) (identifier) type: (type (typeref (typerefPtr operator: (kHat) operand: (type (typeref (identifier))))))) (exprCall entity: (identifier) args: (exprArgs (identifier))) (assignment lhs: (exprUnary operand: (identifier) operator: (kHat)) operator: (kAssign) rhs: (literalNumber)) (varDef (kVar) (identifier) type: (type (typeref (identifier)))) (assignment lhs: (identifier) operator: (kAssign) rhs: (exprFromEnd (identifier))) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (exprBinary lhs: (exprFromEnd (identifier)) operator: (kAdd) rhs: (literalNumber))) (kEnd)) (kEndDot)))
