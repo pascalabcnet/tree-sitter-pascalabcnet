@@ -15,7 +15,7 @@ full-line completion для LSP-сервера PascalABC.NET.
 ## Структура
 
     grammar.js                  грамматика (единственный источник истины)
-    src/                        parser.c (сгенерирован), scanner.c (внешние токены ppElseBlock и lambdaArrow)
+    src/                        parser.c (сгенерирован), scanner.c (внешние токены: lambdaArrow, ppElseBlock, literalFormatString, literalFormatMultilineString)
     test/corpus/                корпусные тесты (tree-sitter test)
     test/scanner_test.c         unit тесты сканнера
     external/                   субмодули: tree-sitter runtime + грамматики-фикстуры
@@ -58,9 +58,9 @@ Linux/macOS:
    правка грамматики, меняющая дерево, краснеет здесь и требует осознанного
    обновления ожидаемого дерева (`npx tree-sitter test -u` для чистых
    разборов). Примеры в корпусе взяты из TestSuite основного репозитория.
-2. Unit тесты сканнера (`test/scanner_test.c/`) - `cl /nologo /W4 /utf-8 /I src test\scanner_test.c /Fo:test\ Fe:test\scanner_test.exe test\scanner_test.exe`. 
-   Тесты реализации функций сканирования отдельных токенов, таких как 
-   ppElseBlock ({$ELSE}...{$ENDIF}) и lambdaArrow (->).
+2. Unit тесты сканнера (`test/scanner_test.c`) — `cl /nologo /W4 /utf-8 /I src test\scanner_test.c /Fo:test\ /Fe:test\scanner_test.exe` (Windows; Linux/macOS — `cc -Wall -Wextra -I src test/scanner_test.c -o test/scanner_test`).
+   Тесты функций сканирования отдельных токенов: `ppElseBlock` (`{$ELSE}...{$ENDIF}`),
+   `lambdaArrow` (`->`/`→`), форматных строк `$'...'`/`$'''...'''`.
 3. Тесты биндингов — `dotnet test bindings/dotnet/PascalABCNet.TreeSitter.Tests`.
    Вендорные тесты TreeSitter.DotNet (marshaling узлов, деревьев, квери) на
    грамматиках-фикстурах (JavaScript, C, JSON, Python, HTML, Rust, bash, C++,
@@ -77,12 +77,44 @@ Linux/macOS:
    ERROR или MISSING). Печатает статистику и два списка нарушений:
    ложные ошибки разбора и пропущенные синтаксические ошибки. Режим baseline:
    нарушения — рабочий список по доработке грамматики, код выхода 0;
-   `--strict` — любое нарушение контракта (или падение разбора) даёт код
-   выхода 1; `--by-context` — топ контекстов ERROR-узлов (правила грамматики,
-   внутри которых ломается разбор) для локализации «что чинить первой».
+   `--strict` — код выхода 1, если хотя бы один файл вне `errors\syntax`
+   не разобран чисто (позитивные тесты; пропущенные ошибки в `errors\syntax`
+   пока остаются soft-списком); падения разбора — код 1 всегда. В CI харнес
+   запускается с `--strict`; `--by-context` — топ контекстов ERROR-узлов
+   (только вне `errors\syntax`) для локализации «что чинить первой».
 
 Как работать над покрытием грамматики (пошаговая инструкция):
 [docs/improving-coverage.md](docs/improving-coverage.md).
+
+## Известные отличия от компилятора
+
+Tree-sitter — синтаксический парсер без символьных таблиц и контекста
+выражений, поэтому часть проверок оригинального парсера/компилятора он не
+воспроизводит. Сейчас парсер чисто разбирает 25 файлов из
+`TestSuite/errors/syntax` (в харнесе они остаются soft-списком, `--strict`
+на них не падает):
+
+- **Семантика/контекст (15):**
+  - захват имён вложенными записями — `err0348_ur`–`err0352_ur`,
+    `err0355_named_local_record`–`err0358_named_local_record4` (9);
+  - `yield` вне функции и old-style инициализаторы в функциях с `yield` —
+    `err0220`, `err0353_arr_rec_init_in_yield`,
+    `err0354_arr_rec_init_in_yield` (3);
+  - `Result` в короткой лямбде — `err0301` (1);
+  - `nil` в поле анонимного класса — `err0308` (1);
+  - `is`-паттерн в неподдерживаемом контексте — `err0501` (1).
+- **Директивы препроцессора (7):** грамматика не валидирует содержимое
+  `{$...}` — `err_directive_empty`, `err_directive_extra_else`,
+  `err_directive_extra_endif`, `err_directive_missing_ifdef_argument`,
+  `err_directive_package_comma`, `err_directive_platform_invalid`,
+  `err_reference_missing_argument`.
+- **Синтаксические ограничения средней сложности (3):** `?.` в
+  инициализаторе переменной модуля и в `property ... read` (`err0248`,
+  `err0377`), `var` как вложенная одиночная инструкция (`err0403`).
+
+Все остальные файлы вне `errors\syntax` разбираются чисто, остальные файлы
+`errors\syntax` отвергаются. При закрытии очередной дыры
+список нужно сокращать (см. docs/improving-coverage.md).
 
 ## Использование из C#
 

@@ -70,8 +70,8 @@ jobs:
           sparse-checkout: TestSuite
           sparse-checkout-cone-mode: false
       
-      - name: Харнес TestSuite (baseline)
-        run: dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- external/TestSuite-src/TestSuite
+      - name: "Харнес TestSuite (--strict, только позитивные тесты)"
+        run: dotnet run --project bindings/dotnet/PascalABCNet.TreeSitter.TestSuite -c Release -- external/TestSuite-src/TestSuite --strict
         
       - name: Нативные библиотеки (артефакты)
         uses: actions/upload-artifact@v4

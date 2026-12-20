@@ -10,8 +10,9 @@
 //     должны НЕ разбираться чисто: в дереве обязан быть ERROR или MISSING.
 // Режим baseline: статистика и нарушения контракта печатаются всегда, код
 // выхода 0 (нарушения — рабочий список по доработке грамматики);
-// --strict: любое нарушение контракта даёт код выхода 1 (падения разбора —
-// всегда код 1);
+// --strict: код выхода 1, если файл вне errors\syntax не разобран чисто
+// (позитивные тесты); пропущенные ошибки в errors\syntax остаются soft-списком;
+// падения разбора — всегда код 1;
 // --by-context: топ контекстов ERROR-узлов (ближайший не-ERROR родитель)
 // с числом узлов и файлов — локализация «что чинить первой»;
 // --stat-nodes: суммарное число ERROR и MISSING узлов (метрика руководства);
@@ -41,7 +42,7 @@ if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))
     Console.Error.WriteLine("                  [--list-all] [--out <файл>] [--native <dll>]");
     Console.Error.WriteLine("  (или задайте TESTSUITE_DIR)");
     Console.Error.WriteLine("  Контракт: все .pas вне errors\\syntax разбираются чисто, файлы из");
-    Console.Error.WriteLine("  errors\\syntax — нет (ERROR или MISSING). --strict проверяет контракт.");
+    Console.Error.WriteLine("  errors\\syntax — нет (ERROR или MISSING). --strict проверяет позитивные тесты.");
     return 2;
 }
 
@@ -219,17 +220,18 @@ if (crashed > 0)
     return 1;
 }
 
-if (strict && violations.Count > 0)
+if (strict && sortedCleanFailures.Count > 0)
 {
     Console.WriteLine();
-    Console.WriteLine($"FAIL (--strict): нарушений контракта {violations.Count} "
-        + $"({sortedCleanFailures.Count} файлов вне errors\\syntax не разобраны чисто, "
-        + $"{sortedMissedSyntax.Count} файлов из errors\\syntax разобраны чисто)");
+    Console.WriteLine($"FAIL (--strict): {sortedCleanFailures.Count} файлов вне errors\\syntax не разобраны чисто "
+        + $"(пропущенных ошибок в errors\\syntax: {sortedMissedSyntax.Count}, они пока soft)");
     return 1;
 }
 
 Console.WriteLine();
-Console.WriteLine(strict ? "OK (--strict, контракт выполнен)" : "OK (baseline-режим)");
+Console.WriteLine(strict
+    ? $"OK (--strict: позитивные тесты чисты; мягких пропусков в errors\\syntax: {sortedMissedSyntax.Count})"
+    : "OK (baseline-режим)");
 return 0;
 
 // Печать группы нарушений (в --out режиме список уже записан в файл).
