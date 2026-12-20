@@ -107,7 +107,9 @@ Parallel.ForEach(files,
         {
             using var tree = parser.Parse(File.ReadAllText(file))!;
             var expr = tree.RootNode.Expression;
-            if (byContext)
+            // Контексты считаем только для файлов, которые обязаны разбираться чисто:
+            // ERROR-узлы в errors\syntax — ожидаемый результат контракта
+            if (byContext && !expectSyntaxError)
             {
                 var contexts = CountErrorContexts(tree.RootNode);
                 foreach (var kv in contexts)
@@ -199,7 +201,7 @@ PrintGroup("Падения разбора:", sortedCrashes);
 if (byContext && !errorNodesByContext.IsEmpty)
 {
     Console.WriteLine();
-    Console.WriteLine("Ошибки по контекстам (ближайший не-ERROR родитель):");
+    Console.WriteLine("Ошибки по контекстам вне errors\\syntax (ближайший не-ERROR родитель):");
     var rows = errorNodesByContext
         .Select(kv => (Ctx: kv.Key, Nodes: kv.Value, Files: filesByContext[kv.Key]))
         .OrderByDescending(r => r.Nodes)
