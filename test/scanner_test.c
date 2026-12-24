@@ -68,12 +68,22 @@ static void test_skip_string_literal(void)
     skip_string_literal(&m.base);
     assert(strcmp(m.input + m.pos, " rest") == 0);
 
-    // 2. Многострочная строка с переводами строк и {$endif} внутри
-    init_mock(&m, "'''line1\n{$endif}\nline2''' after");
+    // 2. Многострочная строка: после ''' только пробелы и перевод строки
+    init_mock(&m, "'''  \nline1\n{$endif}\nline2''' after");
     skip_string_literal(&m.base);
     assert(strcmp(m.input + m.pos, " after") == 0);
 
-    // 3. Пустая строка
+    // 3. ''' без перевода строки — обычная строка с экранированными апострофами
+    init_mock(&m, "'''abc''' after");
+    skip_string_literal(&m.base);
+    assert(strcmp(m.input + m.pos, " after") == 0);
+
+    // 4. Многострочная строка с CRLF после открывающих кавычек
+    init_mock(&m, "'''  \r\nline1\nline2''' after");
+    skip_string_literal(&m.base);
+    assert(strcmp(m.input + m.pos, " after") == 0);
+
+    // 5. Пустая строка
     init_mock(&m, "'' next");
     skip_string_literal(&m.base);
     assert(strcmp(m.input + m.pos, " next") == 0);
@@ -89,7 +99,13 @@ static void test_skip_comments(void)
     skip_slash_comment(&m.base);
     assert(strcmp(m.input + m.pos, "\ncode") == 0);
 
-    // 2. Блочный комментарий (* ... *)
+    // 2. Комментарий с CRLF заканчивается перед CR (как DotChr в ABCPascal.lex)
+    init_mock(&m, "// comment\r\ncode");
+    mock_advance(&m.base, false); // имитируем прочитанный первый '/'
+    skip_slash_comment(&m.base);
+    assert(strcmp(m.input + m.pos, "\r\ncode") == 0);
+
+    // 3. Блочный комментарий (* ... *)
     init_mock(&m, "(* block * comment {$endif} *) end");
     mock_advance(&m.base, false); // имитируем прочитанную '('
     skip_paren_comment(&m.base);

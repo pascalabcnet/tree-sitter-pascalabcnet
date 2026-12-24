@@ -1363,15 +1363,15 @@ module.exports = grammar({
 		),
 		// Литерал строки; #-коды могут чередоваться с ней (literal_list в ABCPascal.y)
 		literalString:   $ => choice(
-			/'([^']|'{2})*'/,
+			/'([^'\n]|'{2})*'/,
 			seq($.literalChar, optional($._literalStringRest)),
-			seq(/'([^']|'{2})*'/, $.literalChar, optional($._literalStringRest)),
+			seq(/'([^'\n]|'{2})*'/, $.literalChar, optional($._literalStringRest)),
 		),
 		// Скрытая рекурсия, чтобы не плодить кучу узлов в дереве literalString
 		_literalStringRest: $ => choice(
-			/'([^']|'{2})*'/,
+			/'([^'\n]|'{2})*'/,
 			seq($.literalChar, optional($._literalStringRest)),
-			seq(/'([^']|'{2})*'/, $.literalChar, optional($._literalStringRest)),
+			seq(/'([^'\n]|'{2})*'/, $.literalChar, optional($._literalStringRest)),
 		),
 		literalChar:     $ => seq('#', token.immediate(/[0-9][0-9_]*/)),
 		literalNumber:   $ => choice(
@@ -1392,8 +1392,8 @@ module.exports = grammar({
 		literalBigInt:          $ => token(/[0-9]+[bB][iI]/),
 
 		// PascalABC.NET: '''...\n...''' — многострочная строка
-		// После открывающих ''' первый символ обязан быть [^'], чтобы не захватывать ''''
-		literalMultilineString: $ => token(prec(1, /'''[^']([^']|'[^']|''[^'])*'''/)),
+		// ABCPascal.lex: после ''' только пробелы, затем перевод строки
+		literalMultilineString: $ => token(prec(1, /'''[ ]*\r?\n([^']|'[^']|''[^'])*'''/)),
 
 		// PascalABC.NET: $'Hello {name}' и $'''...''' — форматные строки
 		// (внешний сканер проверяет скобки {} и однострочность выражения)

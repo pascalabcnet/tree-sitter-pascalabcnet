@@ -61,6 +61,23 @@ static bool match_directive_prefix(TSLexer *lexer, const char *target)
     return !is_ident_char(lexer->lookahead);
 }
 
+// Остаток многострочной строки до закрывающих ''' (ABCPascal.lex).
+static void skip_multiline_string_body(TSLexer *lexer)
+{
+    int quotes = 0;
+    while (lexer->lookahead != 0) {
+        if (lexer->lookahead == '\'') {
+            quotes++;
+            lexer->advance(lexer, false);
+            if (quotes == 3)
+                return;
+        } else {
+            quotes = 0;
+            lexer->advance(lexer, false);
+        }
+    }
+}
+
 // Пропускает однострочную ('...') и многострочную ('''...''') строку.
 // Предполагается, что lexer->lookahead == '\''.
 static void skip_string_literal(TSLexer *lexer)
@@ -70,24 +87,29 @@ static void skip_string_literal(TSLexer *lexer)
     if (lexer->lookahead == '\'') {
         lexer->advance(lexer, false); // съедаем вторую '\''
         if (lexer->lookahead == '\'') {
-            // Многострочная строка '''...'''
-            lexer->advance(lexer, false);
-            int quotes = 0;
-            while (lexer->lookahead != 0) {
-                if (lexer->lookahead == '\'') {
-                    quotes++;
+            lexer->advance(lexer, false); // съедаем третью '\''
+
+            // ABCPascal.lex: после ''' допустимы только пробелы, затем перевод строки
+            while (lexer->lookahead == ' ')
+                lexer->advance(lexer, false);
+
+            if (lexer->lookahead == '\r') {
+                lexer->advance(lexer, false);
+                if (lexer->lookahead == '\n') {
                     lexer->advance(lexer, false);
-                    if (quotes == 3)
-                        return;
-                } else {
-                    quotes = 0;
-                    lexer->advance(lexer, false);
+                    skip_multiline_string_body(lexer);
+                    return;
                 }
+            } else if (lexer->lookahead == '\n') {
+                lexer->advance(lexer, false);
+                skip_multiline_string_body(lexer);
+                return;
             }
+            // Не многострочный литерал: ''' — это '', дальше обычная строка
+        } else {
+            // Пустая строка '' уже полностью прочитана
             return;
         }
-        // Пустая строка '' уже полностью прочитана
-        return;
     }
 
     // Однострочная строка '...' с экранированием через ''
@@ -274,7 +296,7 @@ static bool scan_format_token(TSLexer *lexer, const bool *valid_symbols)
 static void skip_slash_comment(TSLexer *lexer)
 {
     lexer->advance(lexer, false); // съедаем второй '/'
-    while (lexer->lookahead != 0 && lexer->lookahead != '\n')
+    while (lexer->lookahead != 0 && lexer->lookahead != '\r' && lexer->lookahead != '\n')
         lexer->advance(lexer, false);
 }
 

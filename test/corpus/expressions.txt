@@ -104,6 +104,20 @@ end.
 (root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))
 
 ================================================================================
+''' без перевода строки после открывающих кавычек — обычная строка
+================================================================================
+begin
+  var a := '''abc''';
+  var b := '''
+hello
+''';
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalString)) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))
+
+================================================================================
 объявление переменных внутри выражений (exprLetVar и exprWithLet)
 ================================================================================
 begin
