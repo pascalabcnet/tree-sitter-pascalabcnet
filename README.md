@@ -38,8 +38,13 @@ Linux/macOS:
     make -C native all fixtures
 
 Результат — `build/runtimes/<rid>/native/`: `tree-sitter` (runtime),
-`tree-sitter-pascalabcnet` (парсер) и фикстуры для тестов. Флаг fixtures
-нужен только для тестов; для релизной сборки достаточно `all`/без флага.
+`tree-sitter-pascalabcnet` (парсер) и фикстуры для тестов. RID берётся по
+архитектуре хоста: `win-x64`/`win-arm64`, `linux-x64`/`linux-arm64`,
+`osx-x64`/`osx-arm64`. Флаг fixtures нужен только для тестов; для релизной
+сборки достаточно `all`/без флага. В CI (`.github/workflows/ci.yml`) нативка
+собирается на всех шести платформах — по раннеру на RID
+(`windows-latest`, `windows-11-arm`, `ubuntu-latest`, `ubuntu-24.04-arm`,
+`macos-15-intel`, `macos-latest`) — и все шесть попадают в NuGet-пакет.
 
 Перегенерация parser.c после правки grammar.js (нужен Node.js, ~6 минут):
 
@@ -127,6 +132,31 @@ Tree-sitter — синтаксический парсер без символь�
     using var parser = new TreeSitter.Parser(language);
     using var tree = parser.Parse("var f := (x, y) -> x + y;");
     Console.WriteLine(tree.RootNode.Expression);
+
+## Публикация пакета (NuGet)
+
+Пакет `PascalABCNet.TreeSitter` публикуется в nuget.org из CI по тегу.
+
+Версионирование — SemVer, единственный источник версии для пакета —
+`<Version>` в `bindings/dotnet/PascalABCNet.TreeSitter/PascalABCNet.TreeSitter.csproj`
+(зеркала `package.json` и `tree-sitter.json` держим синхронно, но на публикацию
+не влияют). Выпуск:
+
+1. Поднять `<Version>` в csproj (например `0.2.0`), закоммитить.
+2. Поставить тег `v0.2.0` и запушить его: `git push origin v0.2.0`.
+3. CI (`.github/workflows/ci.yml`) прогонит все тесты, сверит тег с `<Version>`
+   (при расхождении упадёт), соберёт нативку под win-x64, win-arm64, linux-x64,
+   linux-arm64, osx-x64 и osx-arm64, упакует и опубликует `.nupkg` + `.snupkg`
+   в nuget.org.
+
+Локальная сборка пакета (нужна собранная нативка в `build/runtimes`):
+
+    dotnet pack bindings/dotnet/PascalABCNet.TreeSitter -c Release -o out
+
+В пакете: `lib/netstandard2.0/PascalABCNet.TreeSitter.dll` (+ XML-документация),
+`runtimes/<rid>/native/tree-sitter` и `tree-sitter-pascalabcnet` по каждой
+собранной платформе, README/LICENSE/NOTICE; `.snupkg` с SourceLink.
+Фикстуры для тестов (`tree-sitter-bash` и т.п.) в пакет не попадают.
 
 ## Лицензия
 
