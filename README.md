@@ -1,5 +1,7 @@
 # tree-sitter-pascalabcnet
 
+[![NuGet](https://img.shields.io/nuget/v/PascalABCNet.TreeSitter)](https://www.nuget.org/packages/PascalABCNet.TreeSitter)
+
 Tree-sitter грамматика языка PascalABC.NET + .NET-биндинги + нативный парсер.
 
 Используется для быстрого отказоустойчивого разбора исходников PascalABC.NET
@@ -123,8 +125,13 @@ Tree-sitter — синтаксический парсер без символь�
 
 ## Использование из C#
 
-Пакет `PascalABCNet.TreeSitter` (нативка + биндинги, зависимость на внешние
-пакеты не нужна):
+Пакет `PascalABCNet.TreeSitter`
+([nuget.org](https://www.nuget.org/packages/PascalABCNet.TreeSitter)):
+нативка + биндинги, зависимость на внешние пакеты не нужна. Установка:
+
+    dotnet add package PascalABCNet.TreeSitter
+
+Код:
 
     using PascalABCNet.TreeSitter;
 
