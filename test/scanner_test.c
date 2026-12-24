@@ -260,6 +260,28 @@ static void test_scan_format_token(void)
     assert(m.base.result_symbol == LITERAL_FORMAT_MULTILINE_STRING);
     assert(strcmp(m.input + m.pos, " rest") == 0);
 
+    // 6b. $''' без перевода строки — однострочная форматная строка
+    init_mock(&m, "$'''abc''' rest");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    assert(strcmp(m.input + m.pos, " rest") == 0);
+
+    // 6c. Пробелы и CRLF после открывающих ''' допустимы
+    init_mock(&m, "$'''  \r\nline {x}\r\n''' rest");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_MULTILINE_STRING);
+    assert(strcmp(m.input + m.pos, " rest") == 0);
+
+    // 6d. Табуляция после ''' не делает строку многострочной
+    init_mock(&m, "$'''\t\nabc''' rest");
+    assert(!scan_format_token(&m.base, valid));
+
+    // 6e. Обратный слеш не экранирует закрывающую кавычку (как FORMATSTRINGNUM)
+    init_mock(&m, "$'a\\' rest");
+    assert(scan_format_token(&m.base, valid));
+    assert(m.base.result_symbol == LITERAL_FORMAT_STRING);
+    assert(strcmp(m.input + m.pos, " rest") == 0);
+
     // 7. Выражение в { } перенесено на другую строку
     init_mock(&m, "$'''\n{{text}} {age +\n1}\n'''");
     assert(!scan_format_token(&m.base, valid));

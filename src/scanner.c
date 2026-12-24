@@ -205,18 +205,12 @@ static bool scan_single_format_rest(TSLexer *lexer)
             }
             if (st.in_expr || (st.saw_brace && st.invalid))
                 return false;
+            lexer->mark_end(lexer);
             lexer->result_symbol = LITERAL_FORMAT_STRING;
             return true;
         }
         if (c == '\r' || c == '\n')
             return false;
-        if (c == '\\') {
-            lexer->advance(lexer, false);
-            if (lexer->lookahead == 0 || lexer->lookahead == '\r' || lexer->lookahead == '\n')
-                return false;
-            lexer->advance(lexer, false);
-            continue;
-        }
         format_process_char(lexer, &st);
     }
     return false;
@@ -276,9 +270,34 @@ static bool scan_format_token(TSLexer *lexer, const bool *valid_symbols)
                 lexer->result_symbol = LITERAL_FORMAT_STRING;
                 return true;
             }
-            if (!valid_symbols[LITERAL_FORMAT_MULTILINE_STRING])
+
+            // ABCPascal.lex: $'''...''' — только если после ''' пробелы и перевод строки
+            while (lexer->lookahead == ' ')
+                lexer->advance(lexer, false);
+
+            if (lexer->lookahead == '\r') {
+                lexer->advance(lexer, false);
+                if (lexer->lookahead == '\n') {
+                    lexer->advance(lexer, false);
+                    if (!valid_symbols[LITERAL_FORMAT_MULTILINE_STRING])
+                        return false;
+                    return scan_multiline_format_rest(lexer);
+                }
+                // CR не перед LF — однострочная форматная строка такое не допускает
                 return false;
-            return scan_multiline_format_rest(lexer);
+            }
+            if (lexer->lookahead == '\n') {
+                lexer->advance(lexer, false);
+                if (!valid_symbols[LITERAL_FORMAT_MULTILINE_STRING])
+                    return false;
+                return scan_multiline_format_rest(lexer);
+            }
+
+            // Не многострочная: продолжаем как однострочная $'...';
+            // уже съеденные '' считаются экранированным апострофом в содержимом
+            if (!valid_symbols[LITERAL_FORMAT_STRING])
+                return false;
+            return scan_single_format_rest(lexer);
         }
         if (!valid_symbols[LITERAL_FORMAT_STRING])
             return false;

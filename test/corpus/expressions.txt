@@ -118,6 +118,20 @@ end.
 (root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalString)) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))
 
 ================================================================================
+$'''abc''' без перевода строки — однострочная форматная строка
+================================================================================
+begin
+  var s := $'''abc''';
+  var t := $'''
+{x}
+''';
+end.
+
+--------------------------------------------------------------------------------
+
+(root (bareProgram (block (kBegin) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalFormatString)) (assignment lhs: (varAssignDef (kVar) (identifier)) operator: (kAssign) rhs: (literalMultilineString)) (kEnd)) (kEndDot)))
+
+================================================================================
 объявление переменных внутри выражений (exprLetVar и exprWithLet)
 ================================================================================
 begin
