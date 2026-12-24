@@ -1,22 +1,15 @@
 @echo off
-rem Сборка нативных библиотек для Windows (x64): tree-sitter runtime,
-rem парсер PascalABC.NET и (опционально) тестовые фикстуры.
+rem Сборка нативных библиотек для Windows (RID по архитектуре хоста:
+rem win-x64 / win-arm64): tree-sitter runtime, парсер PascalABC.NET
+rem и (опционально) тестовые фикстуры.
 rem Использование: scripts\build-native.cmd [--with-fixtures]
 setlocal
 cd /d "%~dp0.."
 
-set RID=win-x64
+rem Найти MSVC и получить RID (win-x64 / win-arm64) в окружение
+call "%~dp0vcvars-env.cmd" || exit /b 1
 set OUT=build\runtimes\%RID%\native
 if not exist "%OUT%" mkdir "%OUT%"
-
-rem Найти MSVC (VS с компонентом VC Tools x64)
-set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
-if not exist "%VSWHERE%" (echo [build] vswhere.exe не найден & exit /b 1)
-set "VCVARS="
-for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find VC\Auxiliary\Build\vcvars64.bat`) do set "VCVARS=%%i"
-if not defined VCVARS (echo [build] vcvars64.bat не найден & exit /b 1)
-call "%VCVARS%" >nul
-where cl >nul 2>&1 || (echo [build] cl.exe не найден после vcvars64.bat & exit /b 1)
 
 rem 1) tree-sitter runtime (13 исходников lib/src, без lib.c-амальгамации)
 cl /nologo /O2 /utf-8 /LD /I external\tree-sitter\lib\include /I external\tree-sitter\lib\src ^

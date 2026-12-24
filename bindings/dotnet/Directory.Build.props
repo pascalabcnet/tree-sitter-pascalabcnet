@@ -5,10 +5,12 @@
     <LangVersion>12.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <!-- RID нативных библиотек по умолчанию; переопределяется -p:NativeRid=... -->
-    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">win-x64</NativeRid>
-    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">linux-x64</NativeRid>
-    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</NativeRid>
+    <!-- RID нативных библиотек по умолчанию — по архитектуре процесса (как в
+         загрузчике биндингов); переопределяется -p:NativeRid=... -->
+    <_NativeArchName>$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</_NativeArchName>
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">win-$(_NativeArchName)</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">linux-$(_NativeArchName)</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">osx-$(_NativeArchName)</NativeRid>
     <NativeDir>$(MSBuildThisFileDirectory)..\..\build\runtimes\$(NativeRid)\native\</NativeDir>
   </PropertyGroup>
 

@@ -22,11 +22,24 @@ jobs:
         run: npx tree-sitter test
 
   test:
-    name: Нативка + тесты (${{ matrix.os }})
+    name: Нативка + тесты (${{ matrix.rid }})
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        include:
+          # Все платформы, которые едут в NuGet-пакет: на каждый RID свой раннер
+          - os: windows-latest
+            rid: win-x64
+          - os: windows-11-arm
+            rid: win-arm64
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: ubuntu-24.04-arm
+            rid: linux-arm64
+          - os: macos-15-intel
+            rid: osx-x64
+          - os: macos-latest
+            rid: osx-arm64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -43,13 +56,11 @@ jobs:
         if: runner.os != 'Windows'
         run: make -C native all fixtures
 
-      - name: Настройка MSVC (Windows)
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
-
       - name: Юнит-тесты сканера (Windows)
         if: runner.os == 'Windows'
+        shell: cmd
         run: |
+          call scripts\vcvars-env.cmd
           cl /nologo /W4 /utf-8 /I src test\scanner_test.c /Fo:test\ /Fe:test\scanner_test.exe
           test\scanner_test.exe
 
@@ -76,7 +87,7 @@ jobs:
       - name: Нативные библиотеки (артефакты)
         uses: actions/upload-artifact@v4
         with:
-          name: natives-${{ matrix.os }}
+          name: natives-${{ matrix.rid }}
           path: build/runtimes/
 
   pack:
